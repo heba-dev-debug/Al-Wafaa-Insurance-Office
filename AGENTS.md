@@ -21,5 +21,5 @@ This is the management system of Al-Wafaa Insurance Office (Palestine, Arabic RT
 - Customer contact is WhatsApp only (message or call). SMS exists in code but stays disabled (D-22).
 - All times in `Asia/Hebron` (D-12). Phone fields use `PhoneInput` with the country code (D-13).
 - No real customer data outside production: no Excel files, `data/` or `private/` on GitHub, no real names in mocks or seeds (D-32).
-- Before committing or pushing, show the change and wait for the person's OK.
+- Sync both ways, always (the owner's standing instruction): `git pull` before starting any work and read what changed (the other person's commits, docs, design), then build on it. After every change, commit and push without waiting to be asked. Docs and design go straight to `main`; once code starts (task 0.4), code follows the branch and PR flow in `docs/CONTRIBUTING.md`, and the push is to the branch.
 - User-facing text in Palestinian Arabic (screens may use clear Modern Standard Arabic); code, names and comments in English.
