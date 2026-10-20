@@ -242,7 +242,7 @@ export type PortalView = {
 };
 ```
 
-> الأنواع الباقية (`StaffMember`، `AuditEntry`، `LicenseRow`، `Cashbox`، `ManagerDashboard`، `ReportPage`، `ImportRowView`…) بتنكتب بنفس الطريقة بـ 1.16، وكل وحدة بتضيف أنواع قسمها.
+> الأنواع الباقية (`StaffMember`، `AuditEntry`، `LicenseRow`، `Cashbox`، `ManagerDashboard`، `ReportPage`، `ImportRowView`…) بتنكتب بنفس الطريقة مع كل قسم، وكل وحدة بتضيف أنواع قسمها.
 
 ---
 
