@@ -1,0 +1,20 @@
+# GitHub asks these people to review automatically.
+# B (Dana) — every screen: components, portal, login, mocks
+/components/        @dana-mariam
+/app/(portal)/      @dana-mariam
+/app/login/         @dana-mariam
+/app/activate/      @dana-mariam
+/lib/mocks/         @dana-mariam
+/design/            @dana-mariam
+/brand/             @dana-mariam
+
+# A (Heba) — database, server, permissions, money, engines, contracts
+/supabase/          @heba-dev-debug
+/lib/               @heba-dev-debug
+/app/(staff)/       @heba-dev-debug
+/middleware.ts      @heba-dev-debug
+/scripts/           @heba-dev-debug
+/.github/           @heba-dev-debug
+/docs/DATABASE.md   @heba-dev-debug
+/docs/DATA-IMPORT.md @heba-dev-debug
+/docs/BACKUP.md     @heba-dev-debug

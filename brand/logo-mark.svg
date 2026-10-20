@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="مكتب الوفاء للتأمين">
+  <rect width="48" height="48" rx="12" fill="#0E2433"/>
+  <g fill="none" stroke="#C9A45C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 10 14 14v7.5c0 6.2 4.2 11 10 12.7 5.8-1.7 10-6.5 10-12.7V14z"/>
+    <path d="m19.6 22 3 3 5.8-5.8"/>
+  </g>
+</svg>

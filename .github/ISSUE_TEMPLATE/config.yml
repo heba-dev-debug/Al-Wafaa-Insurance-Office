@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: الخطة والقرارات
+    url: https://github.com/heba-dev-debug/Al-Wafaa-Insurance-Office/blob/main/docs/PLAN.md
+    about: قبل ما تفتح Issue، شوف إذا المهمة أو القرار موجودين

@@ -1,0 +1,127 @@
+# مكتب الوفاء للتأمين: نظام إدارة المكتب
+
+نظام إلكتروني لإدارة **مكتب الوفاء للتأمين** بدل ملفات Excel والدفاتر الورقية. فيه العملاء ومركباتهم وعقاراتهم، وبوالص كل أنواع التأمين، ورخص المركبات والرخص الشخصية، والذمم والدفعات مربوطة بالدفتر والصفحة والسند. وكمان بيستورد بيانات Excel الحالية، وبيذكّر العملاء على **واتساب** قبل ما تنتهي وثائقهم، وبيعطي الموظفين قائمة متابعة يومية لحد التجديد. وفيه تقارير، وسجل لكل تعديل، وبوابة يشوف فيها العميل وثائقه.
+
+- **المتطلبات الكاملة:** [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md). وفكرة المكتب الأصلية زي ما وصلت: [docs/ORIGINAL-SPEC.md](docs/ORIGINAL-SPEC.md).
+- **المبدأ الأول:** الخصوصية والدقة التامة قبل أي ميزة. ولا شيكل بيضيع، ولا سجل بينمسح (D-15، D-16، D-17).
+- **التواصل مع العملاء:** واتساب بس، رسالة أو مكالمة. الـSMS جاهز بالنظام بس معطّل (D-22).
+- **الوصول:** من أي مكان وأي جهاز، للموظفين وللعملاء (D-26، D-27).
+- **اللغة:** عربي (RTL). الإنجليزي بعد الإطلاق (D-11).
+- **الشكل:** التصميم المعتمد من المكتب [design/wafaa-prototype.html](design/wafaa-prototype.html) (D-10).
+
+## الفريق
+
+| | مين | GitHub | شو بتعمل |
+|---|---|---|---|
+| **A** | **هبة** | `@heba-dev-debug` | قاعدة البيانات، السيرفر، الصلاحيات، محرّك التنبيهات، الاستيراد، النسخ الاحتياطي، والنشر |
+| **B** | **دانة** | `@dana-mariam` | كل الشاشات: المكوّنات، صفحات الموظفين، بوابة العميل، ومعالج الاستيراد |
+
+> الشغل مقسوم بين A و B، وبينهم "عقد" بـ `lib/`، وكل مهمة بـ Issue و PR صغير. التفاصيل بـ [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
+
+## الحالة الحالية
+
+| | |
+|---|---|
+| فكرة المكتب والقرارات الأساسية | ✅ ([docs/ORIGINAL-SPEC.md](docs/ORIGINAL-SPEC.md)، [docs/DECISIONS.md](docs/DECISIONS.md)) |
+| المتطلبات | ✅ ([docs/REQUIREMENTS.md](docs/REQUIREMENTS.md)) |
+| التصميم | ✅ معتمد من المكتب (21 شاشة بـ [design/wafaa-prototype.html](design/wafaa-prototype.html)) |
+| تحليل ملفات Excel والدفاتر | ⏳ بيستنى نسخة من المكتب ([docs/DATA-IMPORT.md](docs/DATA-IMPORT.md)) |
+| أسئلة المكتب | 🔄 ([docs/CLIENT-QUESTIONS.md](docs/CLIENT-QUESTIONS.md)) |
+| قاعدة البيانات | ⬜ (المسودة بـ [docs/DATABASE.md](docs/DATABASE.md)) |
+| البرمجة | ⬜ |
+
+الخطة الكاملة بـ [docs/PLAN.md](docs/PLAN.md).
+
+## التقنيات
+
+| الجزء | التقنية |
+|---|---|
+| الواجهة والسيرفر | [Next.js](https://nextjs.org) 16 (App Router) + TypeScript |
+| التنسيق | Tailwind CSS v4، والألوان والخط (IBM Plex Sans Arabic) من `design/base.css` |
+| قاعدة البيانات وتسجيل الدخول | [Supabase](https://supabase.com) (PostgreSQL + Auth + RLS)، منطقة Frankfurt |
+| الملفات (صور السندات والبوالص والرخص) | Supabase Storage، bucket خاص بروابط مؤقتة |
+| المهام المجدولة | `pg_cron` جوّا القاعدة (التنبيهات اليومية) |
+| واتساب | زر برسالة جاهزة من أول يوم (مجاني)، والإرسال التلقائي عبر WhatsApp Cloud API لما يتوثّق حساب المكتب (D-22) |
+| Excel | SheetJS بالمتصفح للقراءة والتصدير (D-31) |
+| الاستضافة | Cloudflare Workers عبر OpenNext، والنشر من GitHub Actions |
+| النسخ الاحتياطي | GitHub Actions نسخة يومية مشفّرة مع تجربة استرجاع، و Supabase Pro (D-33) |
+
+## ابدأ من هون 👋
+
+**أول مرة بالمشروع؟** اقرأ بالترتيب: هاد الملف ← [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) ← [docs/DECISIONS.md](docs/DECISIONS.md) ← [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) ← دورك بـ [docs/PLAN.md](docs/PLAN.md).
+
+### إذا إنت A (قاعدة البيانات، السيرفر، المحرّكات)
+← **[docs/BACKEND.md](docs/BACKEND.md)**، و [docs/DATABASE.md](docs/DATABASE.md)، و [docs/DATA-IMPORT.md](docs/DATA-IMPORT.md)، و [docs/BACKUP.md](docs/BACKUP.md)
+
+### إذا إنت B (الشاشات)
+← **[docs/FRONTEND.md](docs/FRONTEND.md)**، و [design/README.md](design/README.md)
+
+## التشغيل على جهازك
+
+> ⏳ المشروع لسا ما انعمل (مهمة 0.4). هاي الأوامر بتشتغل بعدها.
+
+المتطلبات: Node.js 20 أو أحدث، و Git. وعلى **Windows**: [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe)، لأن أداة Cloudflare (`workerd`) بتحتاجه.
+
+```bash
+git clone https://github.com/heba-dev-debug/Al-Wafaa-Insurance-Office.git
+```
+```bash
+cd Al-Wafaa-Insurance-Office
+```
+```bash
+npm install
+```
+```bash
+cp .env.example .env.local
+```
+وعبّي المفاتيح من Supabase (اطلبها من A)، وبعدين:
+```bash
+npm run dev
+```
+بيفتح على `http://localhost:3000`.
+
+**لتشوف التصميم:** افتح `design/wafaa-prototype.html` بالمتصفح (دبل كليك)، واكبس "دخول" وتنقّل من القائمة.
+
+## هيكل المجلدات (المخطّط)
+
+```
+app/(staff)/      شاشات الموظفين: شغل اليوم، العملاء، البوالص، الرخص، المالية، الأرشيف…   ← A (الربط والصلاحيات)
+app/(portal)/     بوابة العميل والرابط الخاص                                            ← B
+app/login/        تسجيل الدخول والتحقق بخطوتين                                          ← B (+A للمنطق)
+components/       المكوّنات المشتركة                                                     ← B
+components/staff/ مكوّنات شاشات الموظفين                                                ← B
+components/portal/ مكوّنات بوابة العميل                                                 ← B
+lib/              الاتصال بـ Supabase، والعقد (queries + actions)، والصلاحيات            ← A
+lib/mocks/        بيانات وهمية لحد ما يجهز A                                            ← B
+supabase/         migrations + seed + اختبارات                                          ← A
+design/           التصميم المعتمد و base.css
+brand/            اللوجو والألوان
+docs/             التوثيق
+private/          أجوبة المكتب وملفاته الخاصة، ⛔ مش على GitHub
+data/             ملفات Excel الحقيقية، ⛔ مش على GitHub
+```
+
+## التوثيق
+
+| الملف | شو فيه |
+|---|---|
+| [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) | **شو طالب المكتب:** كل الأقسام بالتفصيل (R-1 لـ R-19) |
+| [docs/ORIGINAL-SPEC.md](docs/ORIGINAL-SPEC.md) | فكرة المكتب زي ما وصلت، بدون تعديل بالمضمون |
+| [docs/PLAN.md](docs/PLAN.md) | المراحل والمهام، ومين مسؤول عن كل مهمة |
+| [docs/BACKEND.md](docs/BACKEND.md) | **خطة A:** أسبوع بأسبوع، مرتبة حسب اللي بيستناه B، والعقد |
+| [docs/FRONTEND.md](docs/FRONTEND.md) | **خطة B:** أسبوع بأسبوع، بطاقة لكل مهمة، وشو ممنوع يكتب |
+| [docs/DATABASE.md](docs/DATABASE.md) | الجداول والعلاقات والحالات والصلاحيات والدوال والاختبارات، وأشكال البيانات |
+| [docs/DATA-IMPORT.md](docs/DATA-IMPORT.md) | نقل بيانات Excel خطوة بخطوة، والمطابقة شيكل بشيكل |
+| [docs/BACKUP.md](docs/BACKUP.md) | النسخ الاحتياطي والاسترجاع وتجربته |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | كل القرارات وليش |
+| [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) | طريقة الشغل: Git، الفروع، الـ PR، قاعدة البيانات |
+| [docs/CLIENT-QUESTIONS.md](docs/CLIENT-QUESTIONS.md) | الأسئلة للمكتب، وشو انجاوب منها |
+| [docs/LAUNCH.md](docs/LAUNCH.md) | قائمة جاهزية الإطلاق |
+
+## قواعد مهمة
+
+1. **ما في مفاتيح سرية بالكود.** كلها بـ `.env.local`.
+2. **بيانات العملاء ما بتطلع برّا الإنتاج.** ولا ملف Excel ولا `data/` ولا `private/` على GitHub، ولا أسماء حقيقية بالبيانات التجريبية (D-32).
+3. **أي تعديل على قاعدة البيانات بملف migration.** ما في تعديل يدوي من لوحة Supabase.
+4. **الفلوس دقيقة:** المتبقي محسوب دايمًا، والدفعة ما بتنمسح ولا بتتعدّل، والتصحيح بقيد عكسي (D-15).
+5. **السيرفر هو اللي بيقرر** المبالغ والحالات والصلاحيات، مش المتصفح (D-36).

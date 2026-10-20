@@ -1,0 +1,81 @@
+/*
+ * Al-Wafaa Insurance Office: design tokens (D-10).
+ * Source of truth for colors, type and spacing. Task 0.5 copies these into app/globals.css (@theme).
+ * Taken from the approved prototype: design/wafaa-prototype.html.
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap");
+
+:root {
+  /* Brand */
+  --ink: #0e2433;          /* sidebar, headings, primary buttons, dark KPI card */
+  --ink-2: #16344a;        /* links, hover on ink */
+  --ink-3: #1c3e56;        /* active nav item, avatars on ink */
+  --gold: #c9a45c;         /* accent: brand mark, badge, highlights on ink. Never body text on white */
+  --gold-text: #8a6526;    /* gold when it must be text on white (passes 4.5:1) */
+
+  /* Surfaces */
+  --ground: #f6f4ef;       /* page background */
+  --card: #ffffff;         /* cards, tables, inputs */
+  --table-head: #faf8f3;   /* table header row */
+  --line: #e8e3d8;         /* card borders */
+  --line-2: #eeeae1;       /* row separators */
+  --field-border: #dcd6c9; /* inputs and secondary buttons */
+
+  /* Text */
+  --text: #1b2733;
+  --muted: #5b6672;        /* secondary text (passes 4.5:1 on white and ground) */
+  --on-ink: #ffffff;
+  --on-ink-muted: #b9c6d2;
+  --nav-text: #c3cfd9;
+
+  /* Status (D-10): always paired with a text label, never color alone */
+  --danger-bg: #fdecea;  --danger: #a0281b;   /* expired, overdue, failed */
+  --warn-bg: #fef1e0;    --warn: #93410a;     /* expiring soon, partial */
+  --ok-bg: #e7f4ec;      --ok: #0b5d36;       /* active, paid, renewed, WhatsApp */
+  --neutral-bg: #f1efea; --neutral: #4a5560;  /* normal, later */
+  --info-bg: #e8eef4;    --info: #1c3e56;     /* information, channel */
+  --note-warn-bg: #fef6ea; --note-warn-border: #f6ddb5; --note-warn-text: #6e3a06;
+  --note-info-bg: #eef3f7; --note-info-border: #d3dfe9;
+
+  /* Type */
+  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --text-xs: 12px;   /* tags, captions */
+  --text-sm: 13px;   /* labels, table header */
+  --text-base: 14px; /* body, table cells */
+  --text-md: 15px;   /* nav, card titles */
+  --text-lg: 18px;   /* section titles (h2) */
+  --text-xl: 28px;   /* page title (h1) */
+  --text-kpi: 32px;  /* KPI numbers */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Shape and space */
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --radius-small: 8px;
+  --radius-pill: 999px;
+  --control-height: 44px;  /* buttons and inputs: touch target */
+  --control-height-sm: 36px;
+  --page-pad: 40px;        /* 16px on phones */
+  --gap: 24px;
+  --gap-sm: 16px;
+  --sidebar-width: 256px;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+}
+
+/* Money and numbers line up and read left to right inside RTL text. */
+.num {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}

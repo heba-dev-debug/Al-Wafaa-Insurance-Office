@@ -1,0 +1,41 @@
+name: مهمة من الخطة
+description: مهمة من docs/PLAN.md
+title: "[1.2] "
+labels: ["task"]
+body:
+  - type: input
+    id: number
+    attributes:
+      label: رقم المهمة بالخطة
+      placeholder: "5.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: owner
+    attributes:
+      label: مين
+      options: [A, B, A+B]
+    validations:
+      required: true
+  - type: input
+    id: requirement
+    attributes:
+      label: المتطلب والقرارات
+      placeholder: "R-7، D-15، D-29"
+  - type: textarea
+    id: done
+    attributes:
+      label: متى بتعتبر خلصت؟
+      description: شوف "متى المهمة تعتبر منتهية" بـ docs/CONTRIBUTING.md
+      placeholder: |
+        - [ ] مطابقة لشاشة "تسجيل دفعة" بالتصميم
+        - [ ] المتبقي من السيرفر، وصح بالأرقام
+        - [ ] موبايل 375px
+        - [ ] متجرّبة كـ office و followup
+    validations:
+      required: true
+  - type: textarea
+    id: depends
+    attributes:
+      label: بتعتمد على شي؟ وشو البديل لحد ما يجهز؟
+      placeholder: "بتعتمد على 1.7 (جداول المالية) — البديل: lib/mocks/receivables.ts"

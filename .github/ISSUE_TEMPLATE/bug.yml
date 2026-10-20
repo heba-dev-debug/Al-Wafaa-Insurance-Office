@@ -1,0 +1,46 @@
+name: مشكلة (Bug)
+description: إشي مش شغّال صح
+title: "[مشكلة] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: شو صار؟
+      placeholder: بصفحة الدفعة، المتبقي بعد دفعة 700 طالع 600 بدل 500
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: كيف أكرّرها؟
+      placeholder: |
+        1. افتح ملف عميل عليه ذمة 2,600 مدفوع منها 1,400
+        2. سجّل دفعة 700
+        3. المتبقي طالع 600
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: شو كان المفروض يصير؟
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: بأي جزء؟
+      options: [الفلوس, التنبيهات والمتابعة, العملاء والوثائق, الاستيراد, الصلاحيات, البحث والتقارير, البوابة, الشكل]
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: وين؟
+      multiple: true
+      options: [موبايل, كمبيوتر, localhost, الإنتاج]
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: صورة / رسالة الخطأ
+      description: ⛔ بدون بيانات عملاء حقيقية. غطّي الأسماء والأرقام إذا الصورة من الإنتاج

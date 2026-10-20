@@ -1,0 +1,47 @@
+name: طلب من الشخص الثاني
+description: بدك إشي من A (باك) أو B (فرونت) عشان تكمّل
+title: "[طلب] "
+labels: ["request"]
+body:
+  - type: dropdown
+    id: to
+    attributes:
+      label: الطلب موجّه لـ
+      options:
+        - A — الباك إند (needs-backend)
+        - B — الفرونت إند (needs-frontend)
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: شو بدك بالزبط؟
+      description: الدالة أو الحقل أو المكوّن، ومثال على شكله إذا بتقدر
+      placeholder: |
+        بملف العميل بدي أعرض آخر 3 دفعات. بدي getCustomer() ترجع كمان:
+        lastPayments: [{ paidAt: "2026-10-08", amount: { amount: "700.00", currency: "ILS" } }]
+    validations:
+      required: true
+  - type: input
+    id: task
+    attributes:
+      label: لأي مهمة بالخطة؟
+      placeholder: "4.3"
+  - type: textarea
+    id: fallback
+    attributes:
+      label: شو البديل اللي شغّال عليه هلق؟
+      description: قاعدة المشروع إنه ما حدا بيوقف. شو بتستخدم لحد ما يجهز الطلب؟
+      placeholder: بيانات وهمية بملف mock بنفس الشكل
+    validations:
+      required: true
+  - type: dropdown
+    id: when
+    attributes:
+      label: متى بتحتاجه؟
+      options:
+        - مش مستعجل — عندي بديل
+        - هالأسبوع
+        - بوقفني — ما عندي بديل
+    validations:
+      required: true
