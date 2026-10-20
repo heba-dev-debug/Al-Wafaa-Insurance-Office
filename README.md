@@ -13,10 +13,12 @@
 
 | | مين | GitHub | شو بتعمل |
 |---|---|---|---|
-| **A** | **هبة** | `@heba-dev-debug` | قاعدة البيانات، السيرفر، الصلاحيات، محرّك التنبيهات، الاستيراد، النسخ الاحتياطي، والنشر |
-| **B** | **دانة** | `@dana-mariam` | كل الشاشات: المكوّنات، صفحات الموظفين، بوابة العميل، ومعالج الاستيراد |
+| **A** | **هبة** | `@heba-dev-debug` | الإعداد والنشر، الموظفين والصلاحيات وسجل التعديلات، **الفلوس** (الذمم، الدفعات، كشف الحساب، الصندوق)، الأرشيف والملفات، **استيراد Excel**، النسخ الاحتياطي والأمان |
+| **B** | **دانة** | `@dana-mariam` | نظام التصميم والدخول، **العملاء والمركبات**، **البوالص والرخص**، **التنبيهات والمتابعة وواتساب**، البحث واللوحات والتقارير، **بوابة العميل** |
 
-> الشغل مقسوم بين A و B، وبينهم "عقد" بـ `lib/`، وكل مهمة بـ Issue و PR صغير. التفاصيل بـ [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
+> **التقسيم حسب الأقسام (D-43):** كل وحدة ماسكة أقسامها **كاملة**، من قاعدة البيانات للشاشة. واللي بتخلّص أقسامها بتكمّل من أقسام الثانية عادي. وكل مهمة بـ Issue و PR صغير ([docs/CONTRIBUTING.md](docs/CONTRIBUTING.md)).
+>
+> **الصلاحيات:** الاثنتين بنفس الصلاحيات على كل إشي من يوم الصفر، وكل الأسرار بخزنة مشتركة. ما في خطوة بتستنى شخص معيّن (D-44، [docs/ACCOUNTS.md](docs/ACCOUNTS.md)).
 
 ## الحالة الحالية
 
@@ -50,11 +52,13 @@
 
 **أول مرة بالمشروع؟** اقرأ بالترتيب: هاد الملف ← [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) ← [docs/DECISIONS.md](docs/DECISIONS.md) ← [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) ← دورك بـ [docs/PLAN.md](docs/PLAN.md).
 
-### إذا إنت A (قاعدة البيانات، السيرفر، المحرّكات)
-← **[docs/BACKEND.md](docs/BACKEND.md)**، و [docs/DATABASE.md](docs/DATABASE.md)، و [docs/DATA-IMPORT.md](docs/DATA-IMPORT.md)، و [docs/BACKUP.md](docs/BACKUP.md)
+**الاثنتين:** [docs/BUILD.md](docs/BUILD.md) (كيف بنبني أي قسم) و [docs/ACCOUNTS.md](docs/ACCOUNTS.md) (الحسابات).
 
-### إذا إنت B (الشاشات)
-← **[docs/FRONTEND.md](docs/FRONTEND.md)**، و [design/README.md](design/README.md)
+### إذا إنتِ A (هبة)
+← **[docs/PLAN-A.md](docs/PLAN-A.md)**، و [docs/DATABASE.md](docs/DATABASE.md)، و [docs/DATA-IMPORT.md](docs/DATA-IMPORT.md)، و [docs/BACKUP.md](docs/BACKUP.md)
+
+### إذا إنتِ B (دانة)
+← **[docs/PLAN-B.md](docs/PLAN-B.md)**، و [docs/DATABASE.md](docs/DATABASE.md)، و [design/README.md](design/README.md)
 
 ## التشغيل على جهازك
 
@@ -74,7 +78,7 @@ npm install
 ```bash
 cp .env.example .env.local
 ```
-وعبّي المفاتيح من Supabase (اطلبها من A)، وبعدين:
+وعبّي المفاتيح من الخزنة المشتركة ([docs/ACCOUNTS.md](docs/ACCOUNTS.md))، وبعدين:
 ```bash
 npm run dev
 ```
@@ -85,21 +89,23 @@ npm run dev
 ## هيكل المجلدات (المخطّط)
 
 ```
-app/(staff)/      شاشات الموظفين: شغل اليوم، العملاء، البوالص، الرخص، المالية، الأرشيف…   ← A (الربط والصلاحيات)
-app/(portal)/     بوابة العميل والرابط الخاص                                            ← B
-app/login/        تسجيل الدخول والتحقق بخطوتين                                          ← B (+A للمنطق)
-components/       المكوّنات المشتركة                                                     ← B
-components/staff/ مكوّنات شاشات الموظفين                                                ← B
-components/portal/ مكوّنات بوابة العميل                                                 ← B
-lib/              الاتصال بـ Supabase، والعقد (queries + actions)، والصلاحيات            ← A
-lib/mocks/        بيانات وهمية لحد ما يجهز A                                            ← B
-supabase/         migrations + seed + اختبارات                                          ← A
+app/(staff)/      شاشات الموظفين، مجلد لكل قسم (customers/، policies/، finance/…)
+app/(portal)/     بوابة العميل والرابط الخاص
+app/login/        تسجيل الدخول والتحقق بخطوتين
+components/       المكوّنات المشتركة (نظام التصميم)
+components/staff/ مكوّنات الشاشات، مجلد لكل قسم
+components/portal/ مكوّنات بوابة العميل
+lib/queries/      القراءة، ملف لكل قسم
+lib/actions/      الكتابة، ملف لكل قسم
+lib/auth/         الدخول والصلاحيات
+supabase/         migrations + seed + اختبارات
 design/           التصميم المعتمد و base.css
 brand/            اللوجو والألوان
 docs/             التوثيق
 private/          أجوبة المكتب وملفاته الخاصة، ⛔ مش على GitHub
 data/             ملفات Excel الحقيقية، ⛔ مش على GitHub
 ```
+كل قسم صاحبته بتكتب ملفاته بكل هالمجلدات. مين ماسك أي قسم: [docs/PLAN.md](docs/PLAN.md).
 
 ## التوثيق
 
@@ -108,8 +114,10 @@ data/             ملفات Excel الحقيقية، ⛔ مش على GitHub
 | [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) | **شو طالب المكتب:** كل الأقسام بالتفصيل (R-1 لـ R-19) |
 | [docs/ORIGINAL-SPEC.md](docs/ORIGINAL-SPEC.md) | فكرة المكتب زي ما وصلت، بدون تعديل بالمضمون |
 | [docs/PLAN.md](docs/PLAN.md) | المراحل والمهام، ومين مسؤول عن كل مهمة |
-| [docs/BACKEND.md](docs/BACKEND.md) | **خطة A:** أسبوع بأسبوع، مرتبة حسب اللي بيستناه B، والعقد |
-| [docs/FRONTEND.md](docs/FRONTEND.md) | **خطة B:** أسبوع بأسبوع، بطاقة لكل مهمة، وشو ممنوع يكتب |
+| [docs/PLAN-A.md](docs/PLAN-A.md) | **خطة A (هبة):** أقسامها أسبوع بأسبوع، وبطاقة لكل شاشة |
+| [docs/PLAN-B.md](docs/PLAN-B.md) | **خطة B (دانة):** أقسامها أسبوع بأسبوع، وبطاقة لكل شاشة |
+| [docs/BUILD.md](docs/BUILD.md) | **كيف بنبني أي قسم:** الترتيب، الصفحات والمكوّنات، جلب البيانات، قواعد العرض، الممنوعات، واتساب |
+| [docs/ACCOUNTS.md](docs/ACCOUNTS.md) | **الحسابات والأسرار:** مين عضو وين، والخزنة المشتركة، وشو بنعمل إذا تسرّب مفتاح |
 | [docs/DATABASE.md](docs/DATABASE.md) | الجداول والعلاقات والحالات والصلاحيات والدوال والاختبارات، وأشكال البيانات |
 | [docs/DATA-IMPORT.md](docs/DATA-IMPORT.md) | نقل بيانات Excel خطوة بخطوة، والمطابقة شيكل بشيكل |
 | [docs/BACKUP.md](docs/BACKUP.md) | النسخ الاحتياطي والاسترجاع وتجربته |
@@ -120,7 +128,7 @@ data/             ملفات Excel الحقيقية، ⛔ مش على GitHub
 
 ## قواعد مهمة
 
-1. **ما في مفاتيح سرية بالكود.** كلها بـ `.env.local`.
+1. **ما في مفاتيح سرية بالكود ولا بأي ملف بالمستودع.** بالخزنة المشتركة، و GitHub Secrets، و `.env.local` على الجهاز ([docs/ACCOUNTS.md](docs/ACCOUNTS.md)).
 2. **بيانات العملاء ما بتطلع برّا الإنتاج.** ولا ملف Excel ولا `data/` ولا `private/` على GitHub، ولا أسماء حقيقية بالبيانات التجريبية (D-32).
 3. **أي تعديل على قاعدة البيانات بملف migration.** ما في تعديل يدوي من لوحة Supabase.
 4. **الفلوس دقيقة:** المتبقي محسوب دايمًا، والدفعة ما بتنمسح ولا بتتعدّل، والتصحيح بقيد عكسي (D-15).

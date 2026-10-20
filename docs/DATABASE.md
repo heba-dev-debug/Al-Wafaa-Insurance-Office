@@ -1,6 +1,6 @@
 # قاعدة البيانات (مسودة)
 
-هاي **مسودة** لـ A يبلّش منها بالمرحلة 1، مكتوبة على المتطلبات الكاملة ([REQUIREMENTS.md](REQUIREMENTS.md)) والقرارات ([DECISIONS.md](DECISIONS.md)). كل تعديل بملف migration (شوف [CONTRIBUTING.md](CONTRIBUTING.md#قاعدة-البيانات)).
+هاي **مسودة** للاثنتين: كل وحدة بتاخد جداول أقسامها منها (D-43)، مكتوبة على المتطلبات الكاملة ([REQUIREMENTS.md](REQUIREMENTS.md)) والقرارات ([DECISIONS.md](DECISIONS.md)). كل تعديل بملف migration (شوف [CONTRIBUTING.md](CONTRIBUTING.md#قاعدة-البيانات)).
 
 > ⚠️ **الحقول النهائية بتتأكد بعد تحليل ملفات Excel والدفاتر** (─1.2، ─1.3). أي حقل موجود عند المكتب ومش هون، بينضاف قبل 1.3.
 
@@ -32,7 +32,7 @@
 
 ## العقد مع الواجهة: `lib/queries` (قراءة)
 
-> **الفكرة:** A بيكتب الأنواع والتوقيعات **أول** (1.16)، وكل دالة مش جاهزة بترجع بيانات تجريبية أو `not_implemented`. B بيبني الشاشات عليها، و A بيبدّل الداخل بالحقيقي بدون ما يتغيّر إشي عند B.
+> **الفكرة:** كل قسم إله ملف `lib/queries/<القسم>.ts` و `lib/actions/<القسم>.ts`، بتكتبه صاحبة القسم. الأقسام الثانية بتستعمل هاي الدوال بس، وأي تغيير عليها = `contract-change`.
 > **كل دالة بتفحص الصلاحية أول إشي** (`requirePermission`)، والقاعدة بتفحصها كمان (RLS).
 > **كل قائمة بترجع صفحة** (`Page<T>`)، مش كل السجلات (D-35).
 
@@ -109,7 +109,7 @@
 
 ## أشكال البيانات: `lib/queries/types.ts` (مقترح)
 
-B بيبني الـ mocks عليها من أول يوم، فأي تغيير فيها = `contract-change`.
+الأنواع مشتركة بين الأقسام، فأي تغيير فيها = `contract-change`.
 
 ```ts
 export type Money = { amount: string; currency: "ILS" | "JOD" | "USD" }; // amount نص من القاعدة ("1250.00")، ما بينجمع بـ JS (D-15)
@@ -242,7 +242,7 @@ export type PortalView = {
 };
 ```
 
-> الأنواع الباقية (`StaffMember`، `AuditEntry`، `LicenseRow`، `Cashbox`، `ManagerDashboard`، `ReportPage`، `ImportRowView`…) بتنكتب بنفس الطريقة بـ 1.16، وأي واحد بيحتاجه B قبل، بيطلبه بـ Issue.
+> الأنواع الباقية (`StaffMember`، `AuditEntry`، `LicenseRow`، `Cashbox`، `ManagerDashboard`، `ReportPage`، `ImportRowView`…) بتنكتب بنفس الطريقة بـ 1.16، وكل وحدة بتضيف أنواع قسمها.
 
 ---
 
