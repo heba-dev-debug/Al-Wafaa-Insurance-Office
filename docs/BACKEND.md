@@ -167,8 +167,6 @@ scripts/                  staff:owner، backup-counts.sql، clear-test-data.sql
 | 7.3-7.4 | `getManagerDashboard`، `getExpiringBoard` من views مجمّعة | ⬜ |
 | 7.5 | `report_*` لكل تقرير بـ R-14، بالفلاتر والصفحات والمجاميع | ⬜ |
 | 7.6-7.7 | `logExport`، وتصدير كل البيانات على دفعات | ⬜ |
-| 7.9 | **المساعد** (D-41): `lib/assistant/` (`askAssistant` Server Action بـ `@anthropic-ai/sdk`، `claude-opus-5-5`، streaming، الدليل كـ system ثابت مع `cache_control`، دور الموظف بعده)، `assistant_logs`، الحد اليومي والسقف الشهري، ومعالجة `stop_reason: "refusal"` والأخطاء برسالة عربية. `ANTHROPIC_API_KEY` على الـ Worker بس | ⬜ |
-| 7.11 | `getAssistantInsights` (الأسئلة الأكثر، واللي بدون جواب) | ⬜ |
 
 ### الأسبوع 12-13: الاستيراد (المرحلة 8)
 **التفاصيل بـ [DATA-IMPORT.md](DATA-IMPORT.md).**
