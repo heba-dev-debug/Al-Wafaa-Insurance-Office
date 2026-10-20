@@ -278,6 +278,7 @@ export type ActionErrorCode =
 | `lib/actions/followup.ts` | `logWhatsappAttempt(followUpId, kind)`، `recordContactResult(input)`، `assignFollowUp`، `closeFollowUp(reason)` | `followup` |
 | `lib/actions/public.ts` | `confirmReminder(token, answer: "received" \| "renew")` | — (بالـ token) |
 | `lib/actions/reports.ts` | `logExport(key, filters, rowCount)` | `export` |
+| `lib/assistant/ask.ts` | `askAssistant({ question, history })` بترجع stream للجواب (D-41) | أي موظف (والبوابة بالـ token) |
 | `lib/actions/import.ts` | `createImportJob(file, mapping)`، `pushImportRows(jobId, rows)` (500 بالمرة)، `validateImport(jobId)`، `resolveRow(rowId, action)`، `commitImport(jobId)` | `import` |
 | `lib/actions/settings.ts` | الأنواع والشركات والمصادر والدفاتر، `saveReminderSchedule`، `saveOfficeSettings` | `settings` |
 
@@ -361,6 +362,12 @@ export type RecordPaymentResult = { paymentId: string; number: string; remaining
 | `contact_logs` | `follow_up_id`، `staff_id`، `kind` (`whatsapp_call`/`whatsapp_message`/`phone`/`visit`)، `outcome` (`ContactOutcome`)، `next_step`، `next_on`، `note`، `at` |
 | `confirmation_links` | `subject_type`، `subject_id`، `customer_id`، `token_hash`، `expires_at`، `answered` (`received`/`renew`)، `answered_at` |
 | `portal_links` | `customer_id`، `token_hash`، `created_by`، `revoked_at`، `last_opened_at`، `open_count` |
+
+### المساعد (D-41)
+| الجدول | أهم الحقول |
+|---|---|
+| `assistant_logs` | `staff_id` (أو `customer_id` للبوابة)، `question`، `answer`، `answered` (لقى جواب بالدليل ولا لأ)، `input_tokens`، `output_tokens`، `cache_read_tokens`، `cost_usd numeric(10,4)`، `at` |
+| (بـ `office_settings`) | `assistant_enabled`، `assistant_daily_limit` (50)، `assistant_monthly_budget_usd` |
 
 ### السجل والاستيراد
 | الجدول | أهم الحقول |
