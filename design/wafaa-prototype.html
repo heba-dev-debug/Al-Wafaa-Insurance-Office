@@ -107,7 +107,48 @@ td .sub{font-size:12.5px;color:var(--muted)}
 .login .frm{flex:1 1 420px;display:flex;align-items:center;justify-content:center;padding:40px 24px}
 /* phone */
 .phone{width:390px;max-width:100%;height:844px;border-radius:36px;box-shadow:0 0 0 10px var(--ink);overflow:hidden;display:flex;flex-direction:column;background:var(--ground);margin:20px auto}
-@media (max-width:700px){.main{padding:22px 16px 40px}.side{padding:18px 12px}.login .art{padding:32px 24px}}
+/* organization: global top bar, list toolbars, icon buttons */
+.nav a{min-height:40px;padding:8px 14px}
+.nav .grp{padding:16px 14px 4px;font-size:11.5px;letter-spacing:.3px}
+.nav .demo a{font-size:13.5px;color:#9FB0BF;min-height:36px}
+.topbar{position:sticky;top:0;z-index:20;display:flex;gap:12px;align-items:center;background:var(--ground);margin:-30px -40px 0;padding:14px 40px;border-bottom:1px solid var(--line)}
+.topbar .search{max-width:none;flex:1 1 auto;min-width:0}
+.toolbar .search{min-width:0}
+.main > section, .main > section > div, .card, .tw{min-width:0;max-width:100%}
+.tw{position:relative}
+/* table grid: a line between every cell */
+table{border-collapse:collapse}
+th,td{border:1px solid #E6E1D5}
+thead th{border-bottom:2px solid #D9D2C3;color:var(--ink);font-weight:600}
+tr > :first-child{border-right:0}
+tr > :last-child{border-left:0}
+thead tr:first-child > *{border-top:0}
+tbody tr:nth-child(even){background:#FCFBF8}
+tbody tr:hover{background:#F5F2EA}
+tfoot td{border-top:2px solid #D9D2C3;font-weight:600}
+section[data-screen="statement"] th, section[data-screen="statement"] td{padding:11px 12px}
+section[data-screen="statement"] td:last-child{white-space:normal;min-width:120px}
+.newmenu{position:relative}
+.newmenu summary{list-style:none}.newmenu summary::-webkit-details-marker{display:none}
+.newmenu .menu{position:absolute;left:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;min-width:200px;display:flex;flex-direction:column;z-index:30;box-shadow:0 8px 24px rgba(14,36,51,.10)}
+.newmenu .menu a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--text);font-weight:500}
+.newmenu .menu a:hover{background:var(--head)}
+.bell{position:relative;width:44px;height:44px;border-radius:10px;border:1px solid #DCD6C9;background:#fff;display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}
+.bell b{position:absolute;top:-6px;left:-6px;background:#A0281B;color:#fff;font-size:11px;border-radius:999px;padding:1px 6px}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line2)}
+.toolbar .search{min-height:40px;flex:1 1 240px;max-width:340px;background:var(--head);border-color:var(--line)}
+.toolbar .chips{flex:1 1 auto}
+.more{padding:0 22px}
+.more summary{cursor:pointer;color:var(--ink2);font-weight:500;padding:12px 0;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more[open] summary{padding-bottom:4px}
+.more .form{padding:8px 0 18px}
+.acts{display:flex;gap:6px;justify-content:flex-end;align-items:center}
+.ib{width:36px;height:36px;border-radius:8px;border:1px solid #BFE1CB;background:#F3FAF6;color:#0B5D36;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ib:hover{background:#E7F4EC}
+.ib .ico{width:17px;height:17px}
+.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+@media (max-width:700px){.main{padding:22px 16px 40px}.side{padding:18px 12px}.login .art{padding:32px 24px}.topbar{margin:-22px -16px 0;padding:12px 16px}.topbar .lbl{display:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.kpi{padding:14px 16px}.kpi .n{font-size:22px}.kpi .s{font-size:12px}}
 </style>
 </head>
 <body>
@@ -172,33 +213,50 @@ td .sub{font-size:12.5px;color:var(--muted)}
     <div class="brand"><div class="mark"><svg class="ico" style="width:26px;height:26px"><use href="#i-shield"/></svg></div><div><div style="font-size:18px;font-weight:700">مكتب الوفاء</div><div style="font-size:13px;color:#9FB0BF">للتأمين</div></div></div>
     <nav class="nav" aria-label="القائمة الرئيسية">
       <a href="#today" data-nav="today"><svg class="ico"><use href="#i-home"/></svg>شغل اليوم<span class="badge">31</span></a>
+      <a href="#alerts" data-nav="alerts"><svg class="ico"><use href="#i-bell"/></svg>التنبيهات والرسائل</a>
+      <div class="grp">السجلات</div>
       <a href="#customers" data-nav="customers"><svg class="ico"><use href="#i-users"/></svg>العملاء</a>
       <a href="#policies" data-nav="policies"><svg class="ico"><use href="#i-file"/></svg>البوالص</a>
       <a href="#licenses" data-nav="licenses"><svg class="ico"><use href="#i-id"/></svg>الرخص</a>
+      <div class="grp">المالية</div>
       <a href="#receivables" data-nav="receivables"><svg class="ico"><use href="#i-cash"/></svg>الذمم والدفعات</a>
       <a href="#archive" data-nav="archive"><svg class="ico"><use href="#i-book"/></svg>الأرشيف والدفاتر</a>
-      <a href="#alerts" data-nav="alerts"><svg class="ico"><use href="#i-bell"/></svg>التنبيهات والرسائل</a>
       <a href="#reports" data-nav="reports"><svg class="ico"><use href="#i-chart"/></svg>التقارير</a>
       <div class="grp">الإدارة</div>
       <a href="#users" data-nav="users"><svg class="ico"><use href="#i-key"/></svg>الموظفين والصلاحيات</a>
       <a href="#audit" data-nav="audit"><svg class="ico"><use href="#i-list"/></svg>سجل التعديلات</a>
       <a href="#import" data-nav="import"><svg class="ico"><use href="#i-upload"/></svg>استيراد وتصدير Excel</a>
       <a href="#settings" data-nav="settings"><svg class="ico"><use href="#i-gear"/></svg>الإعدادات</a>
-      <a href="#mobile" data-nav="mobile"><svg class="ico"><use href="#i-mobile"/></svg>شكله على الموبايل</a>
-      <a href="#portal" data-nav="portal"><svg class="ico"><use href="#i-users"/></svg>بوابة العميل</a>
+      <div class="grp">معاينة التصميم</div>
+      <div class="demo" style="display:flex;flex-direction:column;gap:2px">
+        <a href="#mobile" data-nav="mobile"><svg class="ico"><use href="#i-mobile"/></svg>شكله على الموبايل</a>
+        <a href="#portal" data-nav="portal"><svg class="ico"><use href="#i-users"/></svg>بوابة العميل</a>
+      </div>
     </nav>
     <div class="me"><div class="av">س</div><div style="flex:1"><div style="font-weight:500">سمر</div><div style="font-size:12.5px;color:#9FB0BF">موظفة متابعة</div></div><a href="#login" aria-label="تسجيل الخروج" style="color:#C3CFD9;padding:10px"><svg class="ico"><use href="#i-logout"/></svg></a></div>
   </aside>
 
   <main class="main">
 
+  <div class="topbar">
+    <label class="search"><svg class="ico"><use href="#i-search"/></svg><span class="sr">بحث بكل النظام</span><input type="search" placeholder="ابحث بكل النظام: اسم، هاتف، رقم لوحة، بوليصة، سند، أو دفتر وصفحة"></label>
+    <details class="newmenu">
+      <summary class="btn p"><svg class="ico"><use href="#i-plus"/></svg><span class="lbl">جديد</span></summary>
+      <div class="menu">
+        <a href="#new-customer"><svg class="ico"><use href="#i-users"/></svg>عميل</a>
+        <a href="#policy"><svg class="ico"><use href="#i-file"/></svg>بوليصة</a>
+        <a href="#licenses"><svg class="ico"><use href="#i-id"/></svg>رخصة</a>
+        <a href="#payment"><svg class="ico"><use href="#i-receipt"/></svg>دفعة</a>
+      </div>
+    </details>
+    <a class="bell" href="#alerts" aria-label="التنبيهات: 9 محوّلة إلك"><svg class="ico"><use href="#i-bell"/></svg><b>9</b></a>
+  </div>
+
 <!-- ===== TODAY ===== -->
 <section data-screen="today">
   <div style="display:flex;flex-direction:column;gap:24px">
   <div class="top">
     <div class="t"><div class="eyebrow">الثلاثاء، 20 تشرين الأول 2026</div><h1>صباح الخير، سمر</h1></div>
-    <label class="search"><svg class="ico"><use href="#i-search"/></svg><span class="sr">بحث</span><input type="search" placeholder="اسم، هاتف، رقم لوحة، بوليصة أو سند"></label>
-    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#payment"><svg class="ico"><use href="#i-receipt"/></svg>تسجيل دفعة</a><a class="btn p" href="#new-customer"><svg class="ico"><use href="#i-plus"/></svg>عميل أو بوليصة</a></div>
   </div>
   <div class="kpis">
     <div class="kpi"><div class="l">بدهم اتصال اليوم</div><div class="n">31</div><div class="s neg">8 منهم انتهت وثيقتهم</div></div>
@@ -210,13 +268,13 @@ td .sub{font-size:12.5px;color:var(--muted)}
     <section class="card wide" style="gap:0;overflow:hidden">
       <div class="hd"><h2>مين لازم نتصل فيه اليوم</h2><div class="chips"><button class="mini on">الكل 31</button><button class="mini">انتهت 8</button><button class="mini">ما ردّوا 14</button><button class="mini">قرّبت 9</button></div></div>
       <div class="tw"><table>
-        <thead><tr><th>العميل</th><th>الوثيقة</th><th>الانتهاء</th><th>آخر تواصل</th><th><span class="sr">إجراءات</span></th></tr></thead>
+        <thead><tr><th>العميل</th><th>الوثيقة</th><th>الانتهاء وآخر تواصل</th><th><span class="sr">إجراءات</span></th></tr></thead>
         <tbody>
-          <tr><td><a href="#customer" class="b" style="text-decoration:none">محمد عودة</a><div class="sub">0599 123 456</div></td><td>تأمين سيارة · <span class="mut">7-4521-95</span></td><td><span class="tag red">انتهت أمس</span></td><td class="mut">3 رسائل، ما ردّ</td><td><div style="display:flex;gap:8px;justify-content:flex-end"><button class="mini" data-act="call" style="color:#0B5D36"><svg class="ico" style="width:16px;height:16px"><use href="#i-phone"/></svg>مكالمة</button><button class="mini" data-act="wa" style="color:#0B5D36"><svg class="ico" style="width:16px;height:16px"><use href="#i-wa"/></svg>رسالة</button><a class="mini" href="#call-result">سجّل نتيجة</a></div></td></tr>
-          <tr><td><span class="b">رنا سعيد</span><div class="sub">0568 774 210</div></td><td>رخصة قيادة · <span class="mut">فئة B</span></td><td><span class="tag org">بعد يومين</span></td><td class="mut">رسالة أمس، ما ردّت</td><td><div style="display:flex;gap:8px;justify-content:flex-end"><button class="mini" data-act="call" style="color:#0B5D36"><svg class="ico" style="width:16px;height:16px"><use href="#i-phone"/></svg>مكالمة</button><button class="mini" data-act="wa" style="color:#0B5D36"><svg class="ico" style="width:16px;height:16px"><use href="#i-wa"/></svg>رسالة</button><a class="mini" href="#call-result">سجّل نتيجة</a></div></td></tr>
-          <tr><td><span class="b">شركة النور للمقاولات</span><div class="sub">02 296 4410</div></td><td>تأمين مبنى · <span class="mut">البيرة</span></td><td><span class="tag org">بعد 3 أيام</span></td><td class="mut">طلب التجديد بالرابط</td><td><div style="display:flex;gap:8px;justify-content:flex-end"><button class="mini" data-act="call" style="color:#0B5D36"><svg class="ico" style="width:16px;height:16px"><use href="#i-phone"/></svg>مكالمة</button><button class="mini" data-act="wa" style="color:#0B5D36"><svg class="ico" style="width:16px;height:16px"><use href="#i-wa"/></svg>رسالة</button><a class="mini" href="#policy" style="background:#E7F4EC;border-color:#BFE1CB;color:#0B5D36">جدّد الآن</a></div></td></tr>
-          <tr><td><span class="b">خالد منصور</span><div class="sub">0597 650 318</div></td><td>رخصة مركبة · <span class="mut">5-2210-91</span></td><td><span class="tag gry">بعد 5 أيام</span></td><td class="mut">أول رسالة اليوم</td><td><div style="display:flex;gap:8px;justify-content:flex-end"><button class="mini" data-act="call" style="color:#0B5D36"><svg class="ico" style="width:16px;height:16px"><use href="#i-phone"/></svg>مكالمة</button><button class="mini" data-act="wa" style="color:#0B5D36"><svg class="ico" style="width:16px;height:16px"><use href="#i-wa"/></svg>رسالة</button><a class="mini" href="#call-result">سجّل نتيجة</a></div></td></tr>
-          <tr><td><span class="b">سهى الأحمد</span><div class="sub">0592 448 907</div></td><td>تأمين سيارة · <span class="mut">9-1187-94</span></td><td><span class="tag gry">بعد 6 أيام</span></td><td class="mut">أول رسالة اليوم</td><td><div style="display:flex;gap:8px;justify-content:flex-end"><button class="mini" data-act="call" style="color:#0B5D36"><svg class="ico" style="width:16px;height:16px"><use href="#i-phone"/></svg>مكالمة</button><button class="mini" data-act="wa" style="color:#0B5D36"><svg class="ico" style="width:16px;height:16px"><use href="#i-wa"/></svg>رسالة</button><a class="mini" href="#call-result">سجّل نتيجة</a></div></td></tr>
+          <tr><td><a href="#customer:odeh" class="b" style="text-decoration:none">محمد عودة</a><div class="sub">0599 123 456</div></td><td>تأمين سيارة · <span class="mut">7-4521-95</span></td><td><span class="tag red">انتهت أمس</span><div class="sub" style="margin-top:4px">3 رسائل، ما ردّ</div></td><td><div class="acts"><button class="ib" data-act="call" aria-label="مكالمة واتساب" title="مكالمة واتساب"><svg class="ico"><use href="#i-phone"/></svg></button><button class="ib" data-act="wa" aria-label="رسالة واتساب" title="رسالة واتساب"><svg class="ico"><use href="#i-wa"/></svg></button><a class="mini" href="#call-result">النتيجة</a></div></td></tr>
+          <tr><td><a href="#customer:saeed" class="b" style="text-decoration:none">رنا سعيد</a><div class="sub">0568 774 210</div></td><td>رخصة قيادة · <span class="mut">فئة B</span></td><td><span class="tag org">بعد يومين</span><div class="sub" style="margin-top:4px">رسالة أمس، ما ردّت</div></td><td><div class="acts"><button class="ib" data-act="call" aria-label="مكالمة واتساب" title="مكالمة واتساب"><svg class="ico"><use href="#i-phone"/></svg></button><button class="ib" data-act="wa" aria-label="رسالة واتساب" title="رسالة واتساب"><svg class="ico"><use href="#i-wa"/></svg></button><a class="mini" href="#call-result">النتيجة</a></div></td></tr>
+          <tr><td><a href="#customer:noor" class="b" style="text-decoration:none">شركة النور للمقاولات</a><div class="sub">02 296 4410</div></td><td>تأمين مبنى · <span class="mut">البيرة</span></td><td><span class="tag org">بعد 3 أيام</span><div class="sub" style="margin-top:4px">طلب التجديد بالرابط</div></td><td><div class="acts"><button class="ib" data-act="call" aria-label="مكالمة واتساب" title="مكالمة واتساب"><svg class="ico"><use href="#i-phone"/></svg></button><button class="ib" data-act="wa" aria-label="رسالة واتساب" title="رسالة واتساب"><svg class="ico"><use href="#i-wa"/></svg></button><a class="mini" href="#policy" style="background:#E7F4EC;border-color:#BFE1CB;color:#0B5D36">جدّد الآن</a></div></td></tr>
+          <tr><td><a href="#customer:mansour" class="b" style="text-decoration:none">خالد منصور</a><div class="sub">0597 650 318</div></td><td>رخصة مركبة · <span class="mut">5-2210-91</span></td><td><span class="tag gry">بعد 5 أيام</span><div class="sub" style="margin-top:4px">أول رسالة اليوم</div></td><td><div class="acts"><button class="ib" data-act="call" aria-label="مكالمة واتساب" title="مكالمة واتساب"><svg class="ico"><use href="#i-phone"/></svg></button><button class="ib" data-act="wa" aria-label="رسالة واتساب" title="رسالة واتساب"><svg class="ico"><use href="#i-wa"/></svg></button><a class="mini" href="#call-result">النتيجة</a></div></td></tr>
+          <tr><td><a href="#customer:ahmad" class="b" style="text-decoration:none">سهى الأحمد</a><div class="sub">0592 448 907</div></td><td>تأمين سيارة · <span class="mut">9-1187-94</span></td><td><span class="tag gry">بعد 6 أيام</span><div class="sub" style="margin-top:4px">أول رسالة اليوم</div></td><td><div class="acts"><button class="ib" data-act="call" aria-label="مكالمة واتساب" title="مكالمة واتساب"><svg class="ico"><use href="#i-phone"/></svg></button><button class="ib" data-act="wa" aria-label="رسالة واتساب" title="رسالة واتساب"><svg class="ico"><use href="#i-wa"/></svg></button><a class="mini" href="#call-result">النتيجة</a></div></td></tr>
         </tbody></table></div>
       <div class="foot"><a href="#alerts" class="b">عرض كل الحالات (31)</a><span>مرتّبة حسب الأولوية: المنتهي أول</span></div>
     </section>
@@ -230,9 +288,9 @@ td .sub{font-size:12.5px;color:var(--muted)}
           <div style="flex:1;text-align:center"><div style="height:84px;background:var(--ink);border-radius:6px"></div><span class="k b" style="color:var(--ink)">اليوم</span></div>
         </div></section>
       <section class="card pad"><h2 style="margin-bottom:6px">آخر الدفعات</h2>
-        <div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line2)"><div style="flex:1"><div class="b">أحمد خليل</div><div class="k">سند 4418 · دفتر 7 ص 32</div></div><div class="money pos">₪ 600</div></div>
-        <div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line2)"><div style="flex:1"><div class="b">ليلى حمدان</div><div class="k">سند 4417 · دفتر 7 ص 32</div></div><div class="money pos">₪ 1,250</div></div>
-        <div style="display:flex;gap:12px;padding:12px 0"><div style="flex:1"><div class="b">يوسف درويش</div><div class="k">سند 4416 · دفتر 7 ص 31</div></div><div class="money pos">₪ 300</div></div>
+        <div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line2)"><div style="flex:1"><div class="b"><a href="#customer:khalil" style="text-decoration:none;color:inherit">أحمد خليل</a></div><div class="k">سند 4418 · دفتر 7 ص 32</div></div><div class="money pos">₪ 600</div></div>
+        <div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line2)"><div style="flex:1"><div class="b"><a href="#customer:hamdan" style="text-decoration:none;color:inherit">ليلى حمدان</a></div><div class="k">سند 4417 · دفتر 7 ص 32</div></div><div class="money pos">₪ 1,250</div></div>
+        <div style="display:flex;gap:12px;padding:12px 0"><div style="flex:1"><div class="b"><a href="#customer:darwish" style="text-decoration:none;color:inherit">يوسف درويش</a></div><div class="k">سند 4416 · دفتر 7 ص 31</div></div><div class="money pos">₪ 300</div></div>
       </section>
     </div>
   </div>
@@ -273,17 +331,20 @@ td .sub{font-size:12.5px;color:var(--muted)}
 <section data-screen="customers">
   <div style="display:flex;flex-direction:column;gap:24px">
   <div class="top"><div class="t"><div class="eyebrow">4,206 عميل</div><h1>العملاء</h1></div>
-    <label class="search"><svg class="ico"><use href="#i-search"/></svg><span class="sr">بحث</span><input type="search" placeholder="اسم، هاتف، رقم عميل أو هوية"></label>
     <a class="btn p" href="#new-customer"><svg class="ico"><use href="#i-plus"/></svg>عميل جديد</a></div>
-  <div class="chips"><button class="mini on">الكل</button><button class="mini">عليهم ذمم</button><button class="mini">بدهم متابعة</button><button class="mini">أُضيفوا هالشهر</button><button class="mini">ملفات مشابهة 12</button></div>
-  <section class="card" style="overflow:hidden"><div class="tw"><table>
+  <section class="card" style="overflow:hidden">
+    <div class="toolbar">
+      <label class="search"><svg class="ico"><use href="#i-search"/></svg><span class="sr">بحث بالعملاء</span><input type="search" placeholder="اسم، هاتف، رقم عميل أو هوية"></label>
+      <div class="chips"><button class="mini on">الكل</button><button class="mini">عليهم ذمم</button><button class="mini">بدهم متابعة</button><button class="mini">أُضيفوا هالشهر</button><button class="mini">ملفات مشابهة 12</button></div>
+    </div>
+    <div class="tw"><table>
     <thead><tr><th>العميل</th><th>رقم العميل</th><th>المنطقة</th><th>الوثائق</th><th>المتبقي عليه</th><th>المصدر</th><th>الحالة</th></tr></thead>
     <tbody>
-      <tr><td><a href="#customer" class="b" style="text-decoration:none">محمد عودة</a><div class="sub">0599 123 456</div></td><td>C-01842</td><td>رام الله</td><td>2 بوليصة · 1 رخصة</td><td class="money neg">₪ 1,200</td><td class="mut">أبو سامي</td><td><span class="tag red">عليه متابعة</span></td></tr>
-      <tr><td><span class="b">ليلى حمدان</span><div class="sub">0597 302 118</div></td><td>C-01839</td><td>البيرة</td><td>1 بوليصة</td><td class="money">₪ 0</td><td class="mut">إعلان</td><td><span class="tag grn">منتظم</span></td></tr>
-      <tr><td><span class="b">شركة النور للمقاولات</span><div class="sub">02 296 4410</div></td><td>C-01720</td><td>البيرة</td><td>4 بوالص</td><td class="money neg">₪ 6,800</td><td class="mut">عميل قديم</td><td><span class="tag org">ذمة متأخرة</span></td></tr>
-      <tr><td><span class="b">رنا سعيد</span><div class="sub">0568 774 210</div></td><td>C-01688</td><td>بيتونيا</td><td>1 رخصة</td><td class="money">₪ 0</td><td class="mut">ليلى حمدان</td><td><span class="tag org">قرّب الانتهاء</span></td></tr>
-      <tr><td><span class="b">يوسف درويش</span><div class="sub">0599 870 455</div></td><td>C-01650</td><td>سردا</td><td>1 بوليصة · 1 رخصة</td><td class="money">₪ 300</td><td class="mut">أبو سامي</td><td><span class="tag grn">منتظم</span></td></tr>
+      <tr><td><a href="#customer:odeh" class="b" style="text-decoration:none">محمد عودة</a><div class="sub">0599 123 456</div></td><td>C-01842</td><td>رام الله</td><td>2 بوليصة · 1 رخصة</td><td class="money neg">₪ 1,200</td><td class="mut">أبو سامي</td><td><span class="tag red">عليه متابعة</span></td></tr>
+      <tr><td><a href="#customer:hamdan" class="b" style="text-decoration:none">ليلى حمدان</a><div class="sub">0597 302 118</div></td><td>C-01839</td><td>البيرة</td><td>1 بوليصة · 1 رخصة</td><td class="money neg">₪ 1,650</td><td class="mut">إعلان</td><td><span class="tag org">عليها ذمة</span></td></tr>
+      <tr><td><a href="#customer:noor" class="b" style="text-decoration:none">شركة النور للمقاولات</a><div class="sub">02 296 4410</div></td><td>C-01720</td><td>البيرة</td><td>4 بوالص</td><td class="money neg">₪ 6,800</td><td class="mut">عميل قديم</td><td><span class="tag org">ذمة متأخرة</span></td></tr>
+      <tr><td><a href="#customer:saeed" class="b" style="text-decoration:none">رنا سعيد</a><div class="sub">0568 774 210</div></td><td>C-01688</td><td>بيتونيا</td><td>1 رخصة</td><td class="money">₪ 0</td><td class="mut">ليلى حمدان</td><td><span class="tag org">قرّب الانتهاء</span></td></tr>
+      <tr><td><a href="#customer:darwish" class="b" style="text-decoration:none">يوسف درويش</a><div class="sub">0599 870 455</div></td><td>C-01650</td><td>سردا</td><td>1 بوليصة · 1 رخصة</td><td class="money">₪ 300</td><td class="mut">أبو سامي</td><td><span class="tag grn">منتظم</span></td></tr>
     </tbody></table></div>
     <div class="foot"><span>عرض 1 إلى 5 من 4,206</span><div class="chips"><button class="mini">السابق</button><button class="mini">التالي</button><button class="mini"><svg class="ico" style="width:16px;height:16px"><use href="#i-download"/></svg>Excel</button></div></div></section>
   </div>
@@ -303,7 +364,7 @@ td .sub{font-size:12.5px;color:var(--muted)}
         <div class="f"><label for="n5">رقم الهوية</label><input id="n5" inputmode="numeric" placeholder="اختياري"><span class="h">بينحفظ مشفّر، وبيظهر بس للمخوّلين</span></div>
         <div class="f"><label for="n6">مين أحاله؟</label><select id="n6"><option>أبو سامي</option><option>إعلان</option><option>عميل قديم</option><option>+ مصدر جديد</option></select></div>
         <div class="f full"><label for="n7">ملاحظات</label><textarea id="n7" placeholder="أي إشي مهم عن العميل"></textarea></div>
-        <div class="f full"><label style="display:flex;gap:10px;align-items:center;font-weight:400"><input type="checkbox" class="chk" checked>العميل موافق يوصله تذكير على واتساب أو SMS</label></div>
+        <div class="f full"><label style="display:flex;gap:10px;align-items:center;font-weight:400"><input type="checkbox" class="chk" checked>العميل موافق يوصله تذكير على واتساب</label></div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><button class="btn p" type="submit">حفظ وإضافة بوليصة</button><button class="btn" type="submit">حفظ بس</button></div>
     </form>
@@ -322,29 +383,24 @@ td .sub{font-size:12.5px;color:var(--muted)}
 <section data-screen="customer">
   <div style="display:flex;flex-direction:column;gap:24px">
   <div class="hero">
-    <div style="font-size:13.5px;color:#9FB0BF"><a href="#customers" style="color:#C3CFD9">العملاء</a> / محمد عودة</div>
+    <div style="font-size:13.5px;color:#9FB0BF"><a href="#customers" style="color:#C3CFD9">العملاء</a> / <span data-f="name"></span></div>
     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:18px">
-      <div style="width:72px;height:72px;border-radius:20px;background:var(--ink3);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:600">م</div>
-      <div style="flex:1 1 260px"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><h1 style="margin:0;color:#fff">محمد عودة</h1><span class="tag" style="background:#3A1F22;color:#F6B8AF">عليه متابعة</span></div><div style="color:#B9C6D2;margin-top:6px">رقم العميل C-01842 · عميل من 2019 · أحاله: أبو سامي</div></div>
-      <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" data-act="call" style="background:transparent;border-color:#3B5A70;color:#fff"><svg class="ico"><use href="#i-phone"/></svg>مكالمة واتساب</button><button class="btn" data-act="wa" style="background:transparent;border-color:#3B5A70;color:#fff"><svg class="ico"><use href="#i-wa"/></svg>رسالة واتساب</button><a class="btn" href="#payment" style="background:transparent;border-color:#3B5A70;color:#fff"><svg class="ico"><use href="#i-receipt"/></svg>تسجيل دفعة</a><a class="btn g" href="#policy"><svg class="ico"><use href="#i-plus"/></svg>بوليصة جديدة</a></div>
+      <div data-f="initial" style="width:72px;height:72px;border-radius:20px;background:var(--ink3);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:600"></div>
+      <div style="flex:1 1 260px"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><h1 style="margin:0;color:#fff" data-f="name"></h1><span class="tag" data-f="flag"></span></div><div style="color:#B9C6D2;margin-top:6px" data-f="meta"></div></div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="ib" data-act="call" aria-label="مكالمة واتساب" title="مكالمة واتساب" style="width:44px;height:44px;background:transparent;border-color:#3B5A70;color:#9FE1BF"><svg class="ico"><use href="#i-phone"/></svg></button><button class="ib" data-act="wa" aria-label="رسالة واتساب" title="رسالة واتساب" style="width:44px;height:44px;background:transparent;border-color:#3B5A70;color:#9FE1BF"><svg class="ico"><use href="#i-wa"/></svg></button><a class="btn" href="#payment" style="background:transparent;border-color:#3B5A70;color:#fff"><svg class="ico"><use href="#i-receipt"/></svg>تسجيل دفعة</a><a class="btn g" href="#policy"><svg class="ico"><use href="#i-plus"/></svg>بوليصة جديدة</a></div>
     </div>
-    <nav class="tabs"><a class="on" href="#customer">البوالص والرخص</a><a href="#receivables">الذمم والدفعات</a><a href="#customer">المتابعات</a><a href="#archive">الوثائق</a><a href="#audit">سجل التعديلات</a></nav>
+    <nav class="tabs"><a class="on" data-href="customer">البوالص والرخص</a><a data-href="statement">كشف الحساب والدفعات</a><a href="#alerts">المتابعات</a><a href="#archive">الوثائق</a><a href="#audit">سجل التعديلات</a></nav>
   </div>
   <div class="row2">
     <div class="wide">
-      <div class="kpis"><div class="kpi"><div class="l">إجمالي المستحق</div><div class="n">₪ 3,400</div></div><div class="kpi"><div class="l">المدفوع</div><div class="n pos">₪ 2,200</div></div><div class="kpi" style="background:#FDF3F1;border-color:#F3D3CD"><div class="l" style="color:#8A2A1F">المتبقي</div><div class="n neg">₪ 1,200</div><div class="s" style="color:#8A2A1F">متأخر 12 يوم</div></div></div>
+      <div class="kpis" id="c-kpis"></div>
+      <a data-href="statement" class="b" style="margin-top:-8px">كشف الحساب الكامل: كل الدفعات من البداية ←</a>
       <h2>الوثائق</h2>
-      <a href="#policy" class="card pad" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;text-decoration:none;color:inherit;border-color:#F0C9C2"><div class="tile" style="padding:0;border:0;flex-direction:row"><span class="ic red" style="background:#FDECEA;color:#A0281B"><svg class="ico" style="width:24px;height:24px"><use href="#i-car"/></svg></span></div><div style="flex:1 1 220px"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="b" style="font-size:16px">تأمين سيارة شامل</span><span class="tag red">انتهت أمس</span></div><div class="mut" style="margin-top:4px">TK-2025-88140 · التكافل · كيا سبورتاج 7-4521-95</div></div><div class="kv" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><div class="k">الانتهاء</div><div class="v">19/10/2026</div></div><div><div class="k">القسط</div><div class="v">₪ 2,600</div></div></div><span class="btn p">تجديد</span></a>
-      <div class="card pad" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center"><span class="tile" style="padding:0;border:0"><span class="ic" style="background:#FEF1E0;color:#93410A"><svg class="ico" style="width:24px;height:24px"><use href="#i-id"/></svg></span></span><div style="flex:1 1 220px"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="b" style="font-size:16px">رخصة مركبة</span><span class="tag org">بعد 9 أيام</span></div><div class="mut" style="margin-top:4px">كيا سبورتاج 7-4521-95 · مستقلة عن التأمين</div></div><div class="kv" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><div class="k">الانتهاء</div><div class="v">29/10/2026</div></div><div><div class="k">آخر تجديد</div><div class="v">29/10/2025</div></div></div><a class="btn" href="#licenses">التفاصيل</a></div>
-      <div class="card pad" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center"><span class="tile" style="padding:0;border:0"><span class="ic" style="background:#E7F4EC;color:#0B5D36"><svg class="ico" style="width:24px;height:24px"><use href="#i-building"/></svg></span></span><div style="flex:1 1 220px"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="b" style="font-size:16px">تأمين منزل</span><span class="tag grn">ساري</span></div><div class="mut" style="margin-top:4px">HM-2026-01277 · ترست · رام الله، الماصيون</div></div><div class="kv" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><div class="k">الانتهاء</div><div class="v">03/03/2027</div></div><div><div class="k">القسط</div><div class="v">₪ 800</div></div></div><a class="btn" href="#policy">التفاصيل</a></div>
+      <div id="c-docs" style="display:flex;flex-direction:column;gap:16px"></div>
     </div>
     <aside class="narrow">
-      <section class="card pad" style="display:flex;flex-direction:column;gap:14px"><h2>بيانات التواصل</h2><div><div class="k">الهاتف</div><div class="v">0599 123 456</div></div><div><div class="k">هاتف إضافي</div><div class="v">0568 900 112</div></div><div><div class="k">المنطقة</div><div class="v">رام الله، البالوع</div></div><div><div class="k">رقم الهوية</div><div class="v" style="display:flex;gap:8px;align-items:center">•••••• 5678<button aria-label="إظهار رقم الهوية" style="border:0;background:transparent;color:var(--ink2);cursor:pointer;min-height:32px"><svg class="ico" style="width:18px;height:18px"><use href="#i-eye"/></svg></button></div></div></section>
-      <section class="card pad"><h2 style="margin-bottom:14px">سجل المتابعة</h2><ol class="tl">
-        <li><span class="dot" style="background:#A0281B"></span><div><div class="b">انتهت البوليصة بدون تجديد</div><div class="k">أمس · تلقائي</div></div></li>
-        <li><span class="dot"></span><div><div class="b">اتصال: ما ردّ</div><div class="k">18/10 · سمر</div></div></li>
-        <li><span class="dot"></span><div><div class="b">واتساب: تم التسليم</div><div class="k">16/10 · تلقائي</div></div></li>
-        <li><span class="dot"></span><div><div class="b">واتساب: تنبيه أول</div><div class="k">12/10 · تلقائي</div></div></li></ol>
+      <section class="card pad" style="display:flex;flex-direction:column;gap:14px" id="c-contact"></section>
+      <section class="card pad"><h2 style="margin-bottom:14px">سجل المتابعة</h2><ol class="tl" id="c-tl"></ol>
         <a class="btn" href="#call-result" style="width:100%;margin-top:18px">سجّل نتيجة اتصال</a></section>
     </aside>
   </div>
@@ -355,23 +411,29 @@ td .sub{font-size:12.5px;color:var(--muted)}
 <section data-screen="policies">
   <div style="display:flex;flex-direction:column;gap:24px">
   <div class="top"><div class="t"><div class="eyebrow">كل أنواع التأمين</div><h1>البوالص</h1></div>
-    <label class="search"><svg class="ico"><use href="#i-search"/></svg><span class="sr">بحث</span><input type="search" placeholder="رقم بوليصة، لوحة، اسم عميل"></label>
     <a class="btn p" href="#policy"><svg class="ico"><use href="#i-plus"/></svg>بوليصة جديدة</a></div>
-  <div class="chips"><button class="mini on">السارية 4,812</button><button class="mini">قرّبت 96</button><button class="mini">منتهية 210</button><button class="mini">بانتظار التجديد 38</button><button class="mini">مسودة 4</button><button class="mini">ملغاة 61</button></div>
-  <div class="form" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
-    <div class="f"><label for="pf1">النوع</label><select id="pf1"><option>كل الأنواع</option><option>سيارات</option><option>مباني</option><option>صحي</option><option>سفر</option></select></div>
-    <div class="f"><label for="pf2">شركة التأمين</label><select id="pf2"><option>كل الشركات</option><option>التكافل</option><option>ترست</option><option>المشرق</option></select></div>
-    <div class="f"><label for="pf3">الموظف</label><select id="pf3"><option>الكل</option><option>سمر</option><option>أحمد</option></select></div>
-    <div class="f"><label for="pf4">تنتهي قبل</label><input id="pf4" type="date"></div>
-  </div>
-  <section class="card" style="overflow:hidden"><div class="tw"><table>
+  <section class="card" style="overflow:hidden">
+    <div class="toolbar">
+      <label class="search"><svg class="ico"><use href="#i-search"/></svg><span class="sr">بحث بالبوالص</span><input type="search" placeholder="رقم بوليصة، لوحة، اسم عميل"></label>
+      <div class="chips"><button class="mini on">السارية 4,812</button><button class="mini">قرّبت 96</button><button class="mini">منتهية 210</button><button class="mini">بانتظار التجديد 38</button><button class="mini">مسودة 4</button><button class="mini">ملغاة 61</button></div>
+    </div>
+    <details class="more" style="border-bottom:1px solid var(--line2)">
+      <summary>فلاتر أكثر: النوع، الشركة، الموظف، تاريخ الانتهاء</summary>
+      <div class="form" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+        <div class="f"><label for="pf1">النوع</label><select id="pf1"><option>كل الأنواع</option><option>سيارات</option><option>مباني</option><option>صحي</option><option>سفر</option></select></div>
+        <div class="f"><label for="pf2">شركة التأمين</label><select id="pf2"><option>كل الشركات</option><option>التكافل</option><option>ترست</option><option>المشرق</option></select></div>
+        <div class="f"><label for="pf3">الموظف</label><select id="pf3"><option>الكل</option><option>سمر</option><option>أحمد</option></select></div>
+        <div class="f"><label for="pf4">تنتهي قبل</label><input id="pf4" type="date"></div>
+      </div>
+    </details>
+    <div class="tw"><table>
     <thead><tr><th>البوليصة</th><th>العميل</th><th>النوع</th><th>الشركة</th><th>المركبة / العقار</th><th>الانتهاء</th><th>القسط</th><th>المتبقي</th><th>الحالة</th></tr></thead>
     <tbody>
-      <tr><td><a href="#policy" class="b">TK-2025-88140</a></td><td>محمد عودة</td><td>سيارة شامل</td><td>التكافل</td><td>7-4521-95</td><td>19/10/2026</td><td>₪ 2,600</td><td class="money neg">₪ 1,200</td><td><span class="tag red">منتهية</span></td></tr>
-      <tr><td><a href="#policy" class="b">TR-2026-10233</a></td><td>شركة النور للمقاولات</td><td>مبنى</td><td>ترست</td><td>البيرة، شارع القدس</td><td>23/10/2026</td><td>₪ 4,900</td><td class="money">₪ 0</td><td><span class="tag org">بانتظار التجديد</span></td></tr>
-      <tr><td><a href="#policy" class="b">MS-2026-55120</a></td><td>سهى الأحمد</td><td>سيارة إلزامي</td><td>المشرق</td><td>9-1187-94</td><td>26/10/2026</td><td>₪ 1,150</td><td class="money">₪ 0</td><td><span class="tag org">قرّبت</span></td></tr>
-      <tr><td><a href="#policy" class="b">HM-2026-01277</a></td><td>محمد عودة</td><td>منزل</td><td>ترست</td><td>رام الله، الماصيون</td><td>03/03/2027</td><td>₪ 800</td><td class="money">₪ 0</td><td><span class="tag grn">سارية</span></td></tr>
-      <tr><td><a href="#policy" class="b">TK-2026-90411</a></td><td>ليلى حمدان</td><td>سيارة شامل</td><td>التكافل</td><td>4-7730-96</td><td>11/08/2027</td><td>₪ 2,900</td><td class="money">₪ 1,650</td><td><span class="tag grn">سارية</span></td></tr>
+      <tr><td><a href="#policy" class="b">TK-2025-88140</a></td><td><a href="#customer:odeh">محمد عودة</a></td><td>سيارة شامل</td><td>التكافل</td><td>7-4521-95</td><td>19/10/2026</td><td>₪ 2,600</td><td class="money neg">₪ 1,200</td><td><span class="tag red">منتهية</span></td></tr>
+      <tr><td><a href="#policy" class="b">TR-2026-10233</a></td><td><a href="#customer:noor">شركة النور للمقاولات</a></td><td>مبنى</td><td>ترست</td><td>البيرة، شارع القدس</td><td>23/10/2026</td><td>₪ 4,900</td><td class="money">₪ 0</td><td><span class="tag org">بانتظار التجديد</span></td></tr>
+      <tr><td><a href="#policy" class="b">MS-2026-55120</a></td><td><a href="#customer:ahmad">سهى الأحمد</a></td><td>سيارة إلزامي</td><td>المشرق</td><td>9-1187-94</td><td>26/10/2026</td><td>₪ 1,150</td><td class="money">₪ 0</td><td><span class="tag org">قرّبت</span></td></tr>
+      <tr><td><a href="#policy" class="b">HM-2026-01277</a></td><td><a href="#customer:odeh">محمد عودة</a></td><td>منزل</td><td>ترست</td><td>رام الله، الماصيون</td><td>03/03/2027</td><td>₪ 800</td><td class="money">₪ 0</td><td><span class="tag grn">سارية</span></td></tr>
+      <tr><td><a href="#policy" class="b">TK-2026-90411</a></td><td><a href="#customer:hamdan">ليلى حمدان</a></td><td>سيارة شامل</td><td>التكافل</td><td>4-7730-96</td><td>11/08/2027</td><td>₪ 2,900</td><td class="money">₪ 1,650</td><td><span class="tag grn">سارية</span></td></tr>
     </tbody></table></div>
     <div class="foot"><span>عرض 1 إلى 5 من 4,812</span><div class="chips"><button class="mini"><svg class="ico" style="width:16px;height:16px"><use href="#i-download"/></svg>Excel</button><button class="mini"><svg class="ico" style="width:16px;height:16px"><use href="#i-download"/></svg>PDF</button></div></div></section>
   </div>
@@ -385,7 +447,7 @@ td .sub{font-size:12.5px;color:var(--muted)}
   <div class="row2">
     <div class="wide">
       <section class="card pad"><h2 style="margin-bottom:18px">بيانات البوليصة</h2><div class="kv">
-        <div><div class="k">العميل</div><div class="v"><a href="#customer">محمد عودة</a></div></div>
+        <div><div class="k">العميل</div><div class="v"><a href="#customer:odeh">محمد عودة</a></div></div>
         <div><div class="k">شركة التأمين</div><div class="v">التكافل</div></div>
         <div><div class="k">المركبة</div><div class="v">كيا سبورتاج 2021 · 7-4521-95</div></div>
         <div><div class="k">تاريخ الإصدار</div><div class="v">15/10/2025</div></div>
@@ -397,7 +459,7 @@ td .sub{font-size:12.5px;color:var(--muted)}
       </div></section>
       <section class="card pad"><h2 style="margin-bottom:16px">الحساب</h2>
         <div class="kv" style="margin-bottom:16px"><div><div class="k">المطلوب من العميل</div><div class="v" style="font-size:20px">₪ 2,600</div></div><div><div class="k">المدفوع</div><div class="v pos" style="font-size:20px">₪ 1,400</div></div><div><div class="k">المتبقي</div><div class="v neg" style="font-size:20px">₪ 1,200</div></div></div>
-        <div class="bar" aria-label="مدفوع 54%"><i style="width:54%"></i></div><div class="k" style="margin-top:8px">مدفوع 54% على دفعتين · المتبقي محسوب تلقائيًا</div></section>
+        <div class="bar" aria-label="مدفوع 54%"><i style="width:54%"></i></div><div class="k" style="margin-top:8px">مدفوع 54% على 3 دفعات · المتبقي محسوب تلقائيًا · <a href="#statement">كل الدفعات بالتفصيل ←</a></div></section>
       <section class="card pad"><h2 style="margin-bottom:14px">تاريخ التجديدات</h2><ol class="tl">
         <li><span class="dot" style="background:var(--gold)"></span><div><div class="b">TK-2025-88140 · 2025–2026</div><div class="k">الحالية</div></div></li>
         <li><span class="dot"></span><div><div class="b">TK-2024-71002 · 2024–2025</div><div class="k">انتجدّدت بـ 17/10/2025 · ₪ 2,450</div></div></li>
@@ -429,10 +491,10 @@ td .sub{font-size:12.5px;color:var(--muted)}
   <section class="card" style="overflow:hidden"><div class="tw"><table>
     <thead><tr><th>المركبة</th><th>العميل</th><th>رقم الرخصة</th><th>الانتهاء</th><th>مربوطة ببوليصة</th><th>المسؤول</th><th>الحالة</th></tr></thead>
     <tbody>
-      <tr><td><span class="b">5-2210-91</span><div class="sub">هيونداي توسان 2019</div></td><td>خالد منصور</td><td>•••• 4410</td><td>25/10/2026</td><td><a href="#policy">MS-2026-40021</a></td><td>سمر</td><td><span class="tag org">بعد 5 أيام</span></td></tr>
-      <tr><td><span class="b">7-4521-95</span><div class="sub">كيا سبورتاج 2021</div></td><td>محمد عودة</td><td>•••• 8812</td><td>29/10/2026</td><td><a href="#policy">TK-2025-88140</a></td><td>سمر</td><td><span class="tag org">بعد 9 أيام</span></td></tr>
-      <tr><td><span class="b">3-9001-90</span><div class="sub">فولكسفاغن غولف 2016</div></td><td>نادر يعقوب</td><td>•••• 0217</td><td>02/10/2026</td><td class="mut">لا</td><td>أحمد</td><td><span class="tag red">منتهية</span></td></tr>
-      <tr><td><span class="b">4-7730-96</span><div class="sub">تويوتا كورولا 2022</div></td><td>ليلى حمدان</td><td>•••• 6630</td><td>14/06/2027</td><td><a href="#policy">TK-2026-90411</a></td><td>أحمد</td><td><span class="tag grn">سارية</span></td></tr>
+      <tr><td><span class="b">5-2210-91</span><div class="sub">هيونداي توسان 2019</div></td><td><a href="#customer:mansour">خالد منصور</a></td><td>•••• 4410</td><td>25/10/2026</td><td><a href="#policy">MS-2026-40021</a></td><td>سمر</td><td><span class="tag org">بعد 5 أيام</span></td></tr>
+      <tr><td><span class="b">7-4521-95</span><div class="sub">كيا سبورتاج 2021</div></td><td><a href="#customer:odeh">محمد عودة</a></td><td>•••• 8812</td><td>29/10/2026</td><td><a href="#policy">TK-2025-88140</a></td><td>سمر</td><td><span class="tag org">بعد 9 أيام</span></td></tr>
+      <tr><td><span class="b">3-9001-90</span><div class="sub">فولكسفاغن غولف 2016</div></td><td><a href="#customer:yaqoub">نادر يعقوب</a></td><td>•••• 0217</td><td>02/10/2026</td><td class="mut">لا</td><td>أحمد</td><td><span class="tag red">منتهية</span></td></tr>
+      <tr><td><span class="b">4-7730-96</span><div class="sub">تويوتا كورولا 2022</div></td><td><a href="#customer:hamdan">ليلى حمدان</a></td><td>•••• 6630</td><td>14/06/2027</td><td><a href="#policy">TK-2026-90411</a></td><td>أحمد</td><td><span class="tag grn">سارية</span></td></tr>
     </tbody></table></div></section>
   <div class="note info"><svg class="ico" style="width:18px;height:18px"><use href="#i-shield"/></svg>النظام بيذكّر وبيتابع بس. التجديد الرسمي للرخصة بيصير عند الجهات المختصة، وبعدين الموظف بيسجّل التاريخ الجديد.</div>
   </div>
@@ -443,15 +505,20 @@ td .sub{font-size:12.5px;color:var(--muted)}
   <div style="display:flex;flex-direction:column;gap:24px">
   <div class="top"><div class="t"><div class="eyebrow">المستحق والمحصّل والمتبقي</div><h1>الذمم والدفعات</h1></div><a class="btn p" href="#payment"><svg class="ico"><use href="#i-receipt"/></svg>تسجيل دفعة</a></div>
   <div class="kpis"><div class="kpi"><div class="l">إجمالي الذمم المفتوحة</div><div class="n">₪ 214,600</div><div class="s">412 ذمة</div></div><div class="kpi"><div class="l">متأخرة</div><div class="n neg">₪ 86,400</div><div class="s">57 عميل</div></div><div class="kpi"><div class="l">مستحقة هالأسبوع</div><div class="n" style="color:#93410A">₪ 23,150</div></div><div class="kpi dark"><div class="l">محصّل هالشهر</div><div class="n">₪ 241,780</div></div></div>
-  <nav class="tabs"><a class="on" href="#receivables">الذمم</a><a href="#receivables">كل الدفعات</a><a href="#receivables">التصحيحات</a></nav>
-  <div class="chips"><button class="mini on">كل المفتوحة</button><button class="mini">متأخرة</button><button class="mini">مدفوعة جزئيًا</button><button class="mini">غير مدفوعة</button><button class="mini">مدفوعة بالكامل</button><span style="flex:1"></span><button class="mini">ترتيب: الأقدم استحقاقًا</button></div>
-  <section class="card" style="overflow:hidden"><div class="tw"><table>
+  <section class="card" style="overflow:hidden">
+    <nav class="tabs" style="padding:0 22px"><a class="on" href="#receivables">الذمم</a><a href="#receivables">كل الدفعات</a><a href="#receivables">التصحيحات</a></nav>
+    <div class="toolbar">
+      <label class="search"><svg class="ico"><use href="#i-search"/></svg><span class="sr">بحث بالذمم</span><input type="search" placeholder="اسم عميل، رقم ذمة أو بوليصة"></label>
+      <div class="chips"><button class="mini on">كل المفتوحة</button><button class="mini">متأخرة</button><button class="mini">مدفوعة جزئيًا</button><button class="mini">غير مدفوعة</button><button class="mini">مدفوعة بالكامل</button></div>
+      <label class="f" style="flex-direction:row;align-items:center;gap:8px"><span class="k">ترتيب</span><select aria-label="ترتيب" style="min-height:40px"><option>الأقدم استحقاقًا</option><option>الأكبر متبقي</option></select></label>
+    </div>
+    <div class="tw"><table>
     <thead><tr><th>رقم الذمة</th><th>العميل</th><th>البوليصة</th><th>المستحق</th><th>المدفوع</th><th>المتبقي</th><th>الاستحقاق</th><th>الحالة</th><th><span class="sr">إجراء</span></th></tr></thead>
     <tbody>
-      <tr><td class="b">R-7781</td><td><a href="#customer">شركة النور للمقاولات</a></td><td>TR-2025-09110</td><td>₪ 9,800</td><td class="pos">₪ 3,000</td><td class="money neg">₪ 6,800</td><td>05/09/2026</td><td><span class="tag red">متأخرة 45 يوم</span></td><td><a class="mini" href="#payment">دفعة</a></td></tr>
-      <tr><td class="b">R-8102</td><td><a href="#customer">محمد عودة</a></td><td>TK-2025-88140</td><td>₪ 2,600</td><td class="pos">₪ 1,400</td><td class="money neg">₪ 1,200</td><td>08/10/2026</td><td><span class="tag red">متأخرة 12 يوم</span></td><td><a class="mini" href="#payment">دفعة</a></td></tr>
-      <tr><td class="b">R-8240</td><td>ليلى حمدان</td><td>TK-2026-90411</td><td>₪ 2,900</td><td class="pos">₪ 1,250</td><td class="money">₪ 1,650</td><td>11/11/2026</td><td><span class="tag org">مدفوعة جزئيًا</span></td><td><a class="mini" href="#payment">دفعة</a></td></tr>
-      <tr><td class="b">R-8251</td><td>يوسف درويش</td><td>MS-2026-55300</td><td>₪ 1,300</td><td class="pos">₪ 1,000</td><td class="money">₪ 300</td><td>30/10/2026</td><td><span class="tag org">مدفوعة جزئيًا</span></td><td><a class="mini" href="#payment">دفعة</a></td></tr>
+      <tr><td class="b">R-7781</td><td><a href="#customer:noor">شركة النور للمقاولات</a></td><td>TR-2025-09110</td><td>₪ 9,800</td><td class="pos">₪ 3,000</td><td class="money neg">₪ 6,800</td><td>05/09/2026</td><td><span class="tag red">متأخرة 45 يوم</span></td><td><a class="mini" href="#payment">دفعة</a></td></tr>
+      <tr><td class="b">R-8102</td><td><a href="#customer:odeh">محمد عودة</a></td><td>TK-2025-88140</td><td>₪ 2,600</td><td class="pos">₪ 1,400</td><td class="money neg">₪ 1,200</td><td>08/10/2026</td><td><span class="tag red">متأخرة 12 يوم</span></td><td><a class="mini" href="#payment">دفعة</a></td></tr>
+      <tr><td class="b">R-8240</td><td><a href="#customer:hamdan">ليلى حمدان</a></td><td>TK-2026-90411</td><td>₪ 2,900</td><td class="pos">₪ 1,250</td><td class="money">₪ 1,650</td><td>11/11/2026</td><td><span class="tag org">مدفوعة جزئيًا</span></td><td><a class="mini" href="#payment">دفعة</a></td></tr>
+      <tr><td class="b">R-8251</td><td><a href="#customer:darwish">يوسف درويش</a></td><td>MS-2026-55300</td><td>₪ 1,600</td><td class="pos">₪ 1,300</td><td class="money">₪ 300</td><td>30/10/2026</td><td><span class="tag org">مدفوعة جزئيًا</span></td><td><a class="mini" href="#payment">دفعة</a></td></tr>
     </tbody></table></div></section>
   </div>
 </section>
@@ -469,6 +536,9 @@ td .sub{font-size:12.5px;color:var(--muted)}
       <div class="form">
         <div class="f"><label for="py2">المبلغ</label><input id="py2" value="700" inputmode="decimal" style="font-size:20px;font-weight:600"><span class="h">ما بيقبل أكثر من المتبقي إلا كرصيد للعميل</span></div>
         <div class="f"><label for="py3">العملة</label><select id="py3"><option>شيكل ₪</option><option>دينار</option><option>دولار</option></select></div>
+        <div class="f full"><label>مين دفع؟</label><div class="chips"><label class="mini on"><input type="radio" name="payer" checked class="sr">العميل نفسه</label><label class="mini"><input type="radio" name="payer" class="sr">شخص ثاني عنه</label></div>
+          <div class="form" style="margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))"><div class="f"><label for="py10">اسم الدافع</label><input id="py10" placeholder="مثلًا: سامي عودة"></div><div class="f"><label for="py11">صلته بالعميل</label><select id="py11"><option>ابنه</option><option>أخوه</option><option>زوجته</option><option>الشركة اللي بيشتغل فيها</option><option>غيره</option></select></div><div class="f"><label for="py12">موبايل الدافع</label><input id="py12" inputmode="tel" placeholder="اختياري"></div></div>
+          <span class="h">بيطلع بكشف الحساب وبالوصل</span></div>
         <div class="f"><label>طريقة الدفع</label><div class="chips"><label class="mini on"><input type="radio" name="pm" checked class="sr">نقدي</label><label class="mini"><input type="radio" name="pm" class="sr">تحويل</label><label class="mini"><input type="radio" name="pm" class="sr">شيك</label><label class="mini"><input type="radio" name="pm" class="sr">بطاقة</label></div></div>
         <div class="f"><label for="py4">التاريخ والوقت</label><input id="py4" type="datetime-local" value="2026-10-20T11:05"></div>
       </div>
@@ -504,11 +574,11 @@ td .sub{font-size:12.5px;color:var(--muted)}
     <section class="card wide" style="overflow:hidden"><div class="hd"><h2>دفتر 7 · صفحة 32</h2><span class="tag blu">5 قيود</span></div><div class="tw"><table>
       <thead><tr><th>السطر</th><th>السند</th><th>التاريخ</th><th>النوع</th><th>العميل</th><th>المبلغ</th><th>السجل الإلكتروني</th></tr></thead>
       <tbody>
-        <tr><td>1</td><td class="b">4415</td><td>19/10/2026</td><td>دفعة</td><td>نادر يعقوب</td><td>₪ 450</td><td><a href="#receivables">P-30211</a></td></tr>
-        <tr><td>2</td><td class="b">4416</td><td>19/10/2026</td><td>دفعة</td><td>يوسف درويش</td><td>₪ 300</td><td><a href="#receivables">P-30212</a></td></tr>
-        <tr><td>3</td><td class="b">4417</td><td>20/10/2026</td><td>دفعة</td><td>ليلى حمدان</td><td>₪ 1,250</td><td><a href="#receivables">P-30213</a></td></tr>
-        <tr><td>4</td><td class="b">4418</td><td>20/10/2026</td><td>دفعة</td><td>أحمد خليل</td><td>₪ 600</td><td><a href="#receivables">P-30214</a></td></tr>
-        <tr><td>5</td><td class="b">4419</td><td>20/10/2026</td><td>دفعة</td><td>محمد عودة</td><td>₪ 700</td><td><a href="#receivables">P-30215</a></td></tr>
+        <tr><td>1</td><td class="b">4415</td><td>19/10/2026</td><td>دفعة</td><td><a href="#customer:yaqoub">نادر يعقوب</a></td><td>₪ 450</td><td><a href="#receivables">P-30211</a></td></tr>
+        <tr><td>2</td><td class="b">4416</td><td>19/10/2026</td><td>دفعة</td><td><a href="#customer:darwish">يوسف درويش</a></td><td>₪ 300</td><td><a href="#receivables">P-30212</a></td></tr>
+        <tr><td>3</td><td class="b">4417</td><td>20/10/2026</td><td>دفعة</td><td><a href="#customer:hamdan">ليلى حمدان</a></td><td>₪ 1,250</td><td><a href="#receivables">P-30213</a></td></tr>
+        <tr><td>4</td><td class="b">4418</td><td>20/10/2026</td><td>دفعة</td><td><a href="#customer:khalil">أحمد خليل</a></td><td>₪ 600</td><td><a href="#receivables">P-30214</a></td></tr>
+        <tr><td>5</td><td class="b">4419</td><td>20/10/2026</td><td>دفعة</td><td><a href="#customer:odeh">محمد عودة</a></td><td>₪ 700</td><td><a href="#receivables">P-30215</a></td></tr>
       </tbody></table></div></section>
     <aside class="narrow"><section class="card pad"><h2 style="margin-bottom:12px">صورة الصفحة</h2>
       <div style="aspect-ratio:3/4;border-radius:12px;background:#F1EFEA;border:1px dashed #D5CFC2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted)"><svg class="ico" style="width:32px;height:32px"><use href="#i-image"/></svg>[صورة صفحة 32 من الدفتر]</div>
@@ -522,14 +592,18 @@ td .sub{font-size:12.5px;color:var(--muted)}
   <div style="display:flex;flex-direction:column;gap:24px">
   <div class="top"><div class="t"><div class="eyebrow">آخر 7 أيام</div><h1>التنبيهات والرسائل</h1></div><a class="btn" href="#settings"><svg class="ico"><use href="#i-gear"/></svg>مواعيد التنبيه</a></div>
   <div class="kpis"><div class="kpi"><div class="l">رسائل انبعتت</div><div class="n">1,284</div><div class="s">كلها واتساب</div></div><div class="kpi"><div class="l">وصلت</div><div class="n pos">1,236</div><div class="s">96%</div></div><div class="kpi"><div class="l">العميل ردّ أو أكّد</div><div class="n">612</div><div class="s">48%</div></div><div class="kpi"><div class="l">فشل الإرسال</div><div class="n neg">48</div><div class="s">بدها مراجعة الأرقام</div></div></div>
-  <div class="chips"><button class="mini on">كل الرسائل</button><button class="mini">فشلت 48</button><button class="mini">ما ردّوا</button><button class="mini">طلبوا تجديد 87</button><button class="mini">محوّلة للمدير 9</button></div>
-  <section class="card" style="overflow:hidden"><div class="tw"><table>
-    <thead><tr><th>الوقت</th><th>العميل</th><th>الوثيقة</th><th>الموعد</th><th>القناة</th><th>الحالة</th><th>رد العميل</th></tr></thead>
+  <section class="card" style="overflow:hidden">
+    <div class="toolbar">
+      <label class="search"><svg class="ico"><use href="#i-search"/></svg><span class="sr">بحث بالرسائل</span><input type="search" placeholder="اسم عميل أو رقم"></label>
+      <div class="chips"><button class="mini on">كل الرسائل</button><button class="mini">فشلت 48</button><button class="mini">ما ردّوا</button><button class="mini">طلبوا تجديد 87</button><button class="mini">محوّلة للمدير 9</button></div>
+    </div>
+    <div class="tw"><table>
+    <thead><tr><th>الوقت</th><th>العميل</th><th>الوثيقة</th><th>الموعد</th><th>الحالة</th><th>رد العميل</th></tr></thead>
     <tbody>
-      <tr><td>20/10 · 09:00</td><td>خالد منصور</td><td>رخصة مركبة 5-2210-91</td><td>قبل أسبوع</td><td><span class="tag blu"><svg class="ico" style="width:14px;height:14px"><use href="#i-msg"/></svg>واتساب</span></td><td><span class="tag grn">وصلت</span></td><td class="mut">لسا</td></tr>
-      <tr><td>20/10 · 09:00</td><td>شركة النور</td><td>تأمين مبنى</td><td>قبل 3 أيام</td><td><span class="tag blu"><svg class="ico" style="width:14px;height:14px"><use href="#i-msg"/></svg>واتساب</span></td><td><span class="tag grn">وصلت</span></td><td><span class="tag grn">بدي أجدد</span></td></tr>
-      <tr><td>20/10 · 09:01</td><td>نادر يعقوب</td><td>رخصة مركبة 3-9001-90</td><td>بعد الانتهاء</td><td><span class="tag blu"><svg class="ico" style="width:14px;height:14px"><use href="#i-msg"/></svg>واتساب</span></td><td><span class="tag red">فشلت: الرقم مش على واتساب</span></td><td><a href="#call-result">اتصلي</a></td></tr>
-      <tr><td>19/10 · 09:00</td><td>محمد عودة</td><td>تأمين سيارة 7-4521-95</td><td>يوم الانتهاء</td><td><span class="tag blu"><svg class="ico" style="width:14px;height:14px"><use href="#i-msg"/></svg>واتساب</span></td><td><span class="tag grn">وصلت</span></td><td><span class="tag org">ما ردّ · محوّل لسمر</span></td></tr>
+      <tr><td>20/10 · 09:00</td><td><a href="#customer:mansour">خالد منصور</a></td><td>رخصة مركبة 5-2210-91</td><td>قبل أسبوع</td><td><span class="tag grn">وصلت</span></td><td class="mut">لسا</td></tr>
+      <tr><td>20/10 · 09:00</td><td><a href="#customer:noor">شركة النور</a></td><td>تأمين مبنى</td><td>قبل 3 أيام</td><td><span class="tag grn">وصلت</span></td><td><span class="tag grn">بدي أجدد</span></td></tr>
+      <tr><td>20/10 · 09:01</td><td><a href="#customer:yaqoub">نادر يعقوب</a></td><td>رخصة مركبة 3-9001-90</td><td>بعد الانتهاء</td><td><span class="tag red">فشلت: الرقم مش على واتساب</span></td><td><a href="#call-result">اتصلي</a></td></tr>
+      <tr><td>19/10 · 09:00</td><td><a href="#customer:odeh">محمد عودة</a></td><td>تأمين سيارة 7-4521-95</td><td>يوم الانتهاء</td><td><span class="tag grn">وصلت</span></td><td><span class="tag org">ما ردّ · محوّل لسمر</span></td></tr>
     </tbody></table></div></section>
   <section class="card pad"><h2 style="margin-bottom:14px">شكل الرسالة اللي بتوصل العميل</h2>
     <div style="max-width:420px;background:#E7F4EC;border-radius:14px 14px 14px 4px;padding:14px 16px;line-height:1.8">مرحبا محمد، معك مكتب الوفاء للتأمين. تأمين سيارتك 7-4521-95 بينتهي بتاريخ 19/10/2026.<br>للتجديد أو الاستفسار: 059x xxx xxx<br><span style="display:inline-block;margin-top:8px;padding:6px 12px;border-radius:8px;background:#fff;color:#0B5D36;font-weight:500">استلمت</span> <span style="display:inline-block;margin-top:8px;padding:6px 12px;border-radius:8px;background:#fff;color:#0B5D36;font-weight:500">بدي أجدد</span></div></section>
@@ -589,8 +663,12 @@ td .sub{font-size:12.5px;color:var(--muted)}
 <section data-screen="audit">
   <div style="display:flex;flex-direction:column;gap:24px">
   <div class="top"><div class="t"><div class="eyebrow">ما حدا بيقدر يعدّله أو يمسحه</div><h1>سجل التعديلات</h1></div><button class="btn"><svg class="ico"><use href="#i-download"/></svg>تصدير</button></div>
-  <div class="chips"><button class="mini on">الكل</button><button class="mini">مالية</button><button class="mini">عملاء</button><button class="mini">بوالص</button><button class="mini">دخول وأمان</button></div>
-  <section class="card" style="overflow:hidden"><div class="tw"><table>
+  <section class="card" style="overflow:hidden">
+    <div class="toolbar">
+      <label class="search"><svg class="ico"><use href="#i-search"/></svg><span class="sr">بحث بالسجل</span><input type="search" placeholder="موظف، رقم سجل، أو عميل"></label>
+      <div class="chips"><button class="mini on">الكل</button><button class="mini">مالية</button><button class="mini">عملاء</button><button class="mini">بوالص</button><button class="mini">دخول وأمان</button></div>
+    </div>
+    <div class="tw"><table>
     <thead><tr><th>الوقت</th><th>الموظف</th><th>العملية</th><th>السجل</th><th>قبل</th><th>بعد</th><th>السبب</th></tr></thead>
     <tbody>
       <tr><td>20/10 · 11:05</td><td>سمر</td><td><span class="tag grn">دفعة جديدة</span></td><td>P-30215</td><td class="mut">—</td><td>₪ 700</td><td class="mut">—</td></tr>
@@ -615,7 +693,7 @@ td .sub{font-size:12.5px;color:var(--muted)}
         <tr><td>14</td><td>جميل حسن</td><td>059912</td><td>12/11/2026</td><td><span class="tag red">رقم هاتف ناقص</span></td><td><button class="mini">تصحيح</button></td></tr>
         <tr><td>88</td><td>سامي عطا</td><td>0598 221 004</td><td>31/02/2026</td><td><span class="tag red">تاريخ مش موجود</span></td><td><button class="mini">تصحيح</button></td></tr>
         <tr><td>203</td><td>محمد عوده</td><td>0599 123 456</td><td>19/10/2026</td><td><span class="tag org">مشابه لـ C-01842</span></td><td><div class="chips"><button class="mini">دمج</button><button class="mini">جديد</button></div></td></tr>
-        <tr><td>417</td><td>رنا سعيد</td><td>0568 774 210</td><td>22/10/2026</td><td><span class="tag org">موجودة بنفس البوليصة</span></td><td><button class="mini">تخطّي</button></td></tr>
+        <tr><td>417</td><td><a href="#customer:saeed">رنا سعيد</a></td><td>0568 774 210</td><td>22/10/2026</td><td><span class="tag org">موجودة بنفس البوليصة</span></td><td><button class="mini">تخطّي</button></td></tr>
       </tbody></table></div></section>
     <aside class="narrow"><section class="card pad"><h2 style="margin-bottom:12px">مطابقة الأعمدة</h2>
       <div style="display:flex;flex-direction:column;gap:10px">
@@ -663,6 +741,37 @@ td .sub{font-size:12.5px;color:var(--muted)}
         <div style="display:flex;flex-direction:column;gap:8px"><a class="mini" href="#settings" style="justify-content:space-between">أنواع التأمين <span class="mut">6</span></a><a class="mini" href="#settings" style="justify-content:space-between">شركات التأمين <span class="mut">8</span></a><a class="mini" href="#settings" style="justify-content:space-between">أنواع الرخص <span class="mut">4</span></a><a class="mini" href="#settings" style="justify-content:space-between">الدفاتر <span class="mut">11</span></a><a class="mini" href="#settings" style="justify-content:space-between">مصادر العملاء <span class="mut">23</span></a></div></section>
     </aside>
   </div>
+  </div>
+</section>
+
+<!-- ===== STATEMENT ===== -->
+<section data-screen="statement">
+  <div style="display:flex;flex-direction:column;gap:24px">
+  <div class="top"><div class="t"><div class="eyebrow"><a href="#customers">العملاء</a> / <a data-href="customer" data-f="name"></a> / كشف الحساب</div><h1>كشف حساب: <span data-f="name"></span></h1><div class="mut" style="margin-top:4px"><span data-f="no"></span> · كل الحركات من أول يوم، والرصيد بعد كل حركة</div></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn"><svg class="ico"><use href="#i-download"/></svg>Excel</button><button class="btn" onclick="window.print()"><svg class="ico"><use href="#i-file"/></svg>طباعة / PDF</button><a class="btn p" href="#payment"><svg class="ico"><use href="#i-receipt"/></svg>تسجيل دفعة</a></div></div>
+  <div class="kpis" id="s-kpis"></div>
+  <section class="card" style="overflow:hidden">
+    <div class="toolbar">
+      <div class="chips"><button class="mini on">كل الحركات</button><button class="mini">الدفعات بس</button><button class="mini">الذمم</button><button class="mini">التصحيحات</button></div>
+      <label class="f" style="flex-direction:row;align-items:center;gap:8px"><span class="k">البوليصة</span><select aria-label="البوليصة" id="s-pol" style="min-height:40px"></select></label>
+    </div>
+    <details class="more" style="border-bottom:1px solid var(--line2)">
+      <summary>فلاتر أكثر: الفترة، طريقة الدفع، الموظف اللي استلم</summary>
+      <div class="form" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+        <div class="f"><label for="st-from">من</label><input id="st-from" type="date"></div>
+        <div class="f"><label for="st-to">لحد</label><input id="st-to" type="date"></div>
+        <div class="f"><label for="st-m">الطريقة</label><select id="st-m"><option>الكل</option><option>نقدي</option><option>تحويل</option><option>شيك</option><option>بطاقة</option></select></div>
+        <div class="f"><label for="st-s">استلمها</label><select id="st-s"><option>الكل</option><option>سمر</option><option>أحمد</option></select></div>
+      </div>
+    </details>
+    <div class="tw"><table>
+      <thead><tr><th>التاريخ</th><th>الحركة</th><th>عليه</th><th>دفع</th><th>الرصيد بعدها</th><th>الطريقة</th><th>مين دفع ← مين استلم</th><th>المرجع الورقي</th></tr></thead>
+      <tbody id="s-body"></tbody>
+      <tfoot id="s-foot"></tfoot>
+    </table></div>
+    <div class="foot"><span id="s-count"></span><span>الأقدم فوق</span></div>
+  </section>
+  <div class="note info"><svg class="ico" style="width:18px;height:18px"><use href="#i-shield"/></svg>ولا حركة بتنمسح من الكشف. الدفعة الغلط بتضل ظاهرة مشطوبة، وتحتها التصحيح ومين عمله وليش.</div>
   </div>
 </section>
 
@@ -754,15 +863,144 @@ td .sub{font-size:12.5px;color:var(--muted)}
 </div>
 
 <script>
+/* Sample customers (all fictional). Each profile and statement is rendered from here, so numbers agree across screens. */
+var CUSTOMERS={
+  odeh:{name:'محمد عودة',initial:'م',no:'C-01842',since:'2019',ref:'أبو سامي',flag:['red','عليه متابعة'],phones:['0599 123 456','0568 900 112'],area:'رام الله، البالوع',idLast:'5678',overdue:'متأخر 12 يوم',
+    docs:[
+      {icon:'car',tone:'red',title:'تأمين سيارة شامل',tag:['red','انتهت أمس'],sub:'TK-2025-88140 · التكافل · كيا سبورتاج 7-4521-95',k:[['الانتهاء','19/10/2026'],['القسط','₪ 2,600']],act:['تجديد','#policy',1]},
+      {icon:'id',tone:'org',title:'رخصة مركبة',tag:['org','بعد 9 أيام'],sub:'كيا سبورتاج 7-4521-95 · مستقلة عن التأمين',k:[['الانتهاء','29/10/2026'],['آخر تجديد','29/10/2025']],act:['التفاصيل','#licenses']},
+      {icon:'building',tone:'grn',title:'تأمين منزل',tag:['grn','ساري'],sub:'HM-2026-01277 · ترست · رام الله، الماصيون',k:[['الانتهاء','03/03/2027'],['القسط','₪ 800']],act:['التفاصيل','#policy']}],
+    tl:[['#A0281B','انتهت البوليصة بدون تجديد','أمس · تلقائي'],['','اتصال: ما ردّ','18/10 · سمر'],['','واتساب: تم التسليم','16/10 · تلقائي'],['','واتساب: تنبيه أول','12/10 · تلقائي']],
+    ledger:[
+      {d:'15/10/2025',t:'10:20',k:'r',pol:'TK-2025-88140',desc:'قسط تأمين سيارة',sub:'TK-2025-88140 · R-8102',amt:2600,by:'سمر',ref:'دفتر 6 ص 12'},
+      {d:'15/10/2025',t:'10:25',k:'p',pol:'TK-2025-88140',desc:'P-28011',sub:'على R-8102',amt:500,m:'نقدي',by:'سمر',ref:'سند 3301 · دفتر 6 ص 12'},
+      {d:'20/12/2025',t:'12:05',k:'p',pol:'TK-2025-88140',desc:'P-28544',sub:'على R-8102',amt:400,m:'تحويل بنكي',ms:'بنك فلسطين',payer:['سامي عودة','ابنه · 0599 456 001'],by:'أحمد',ref:'سند 3412 · دفتر 6 ص 25'},
+      {d:'03/03/2026',t:'09:40',k:'r',pol:'HM-2026-01277',desc:'قسط تأمين منزل',sub:'HM-2026-01277 · R-7910',amt:800,by:'سمر',ref:'دفتر 6 ص 41'},
+      {d:'03/03/2026',t:'09:45',k:'p',pol:'HM-2026-01277',desc:'P-29102',sub:'على R-7910 · سدّدتها كاملة',amt:800,m:'نقدي',by:'سمر',ref:'سند 3550 · دفتر 6 ص 41'},
+      {d:'21/09/2026',t:'11:10',k:'x',pol:'TK-2025-88140',desc:'P-29870',sub:'على R-8102',amt:1500,m:'شيك',by:'أحمد'},
+      {d:'21/09/2026',t:'11:30',k:'c',pol:'TK-2025-88140',desc:'إلغاء P-29870',sub:'السبب: المبلغ انكتب غلط، السند فيه 500',by:'أبو عمر',byRole:'المدير، صحّحها'},
+      {d:'21/09/2026',t:'11:31',k:'p',pol:'TK-2025-88140',desc:'P-29871',sub:'على R-8102 · بدل المصحّحة',amt:500,m:'شيك',ms:'رقم 120044 · بنك القدس',by:'أحمد',ref:'سند 4211 · دفتر 7 ص 9'}]},
+  noor:{name:'شركة النور للمقاولات',initial:'ن',no:'C-01720',since:'2017',ref:'عميل قديم',flag:['org','ذمة متأخرة'],phones:['02 296 4410','0599 700 410'],area:'البيرة، شارع القدس',idLast:null,idLabel:'رقم المشتغل المرخّص',idCompany:'•••• 2209',overdue:'متأخر 45 يوم',
+    docs:[
+      {icon:'building',tone:'org',title:'تأمين مبنى الشركة',tag:['org','بعد 3 أيام · طلبوا التجديد'],sub:'TR-2026-10233 · ترست · البيرة، شارع القدس',k:[['الانتهاء','23/10/2026'],['القسط','₪ 4,900']],act:['جدّد الآن','#policy',1]},
+      {icon:'file',tone:'red',title:'تأمين معدات ومواقع عمل',tag:['red','ذمة متأخرة'],sub:'TR-2025-09110 · ترست · كل مواقع الشركة',k:[['الانتهاء','31/12/2026'],['القسط','₪ 9,800']],act:['تسجيل دفعة','#payment']},
+      {icon:'car',tone:'grn',title:'تأمين شاحنة',tag:['grn','ساري'],sub:'TK-2026-31007 · التكافل · مرسيدس 3-1100-98',k:[['الانتهاء','02/01/2027'],['القسط','₪ 3,200']],act:['التفاصيل','#policy']},
+      {icon:'car',tone:'grn',title:'تأمين شاحنة',tag:['grn','ساري'],sub:'TK-2026-31008 · التكافل · مرسيدس 3-1101-98',k:[['الانتهاء','02/01/2027'],['القسط','₪ 3,200']],act:['التفاصيل','#policy']}],
+    tl:[['#0B5D36','طلبوا تجديد تأمين المبنى من رابط الرسالة','20/10 · تلقائي'],['','واتساب: تذكير قبل 3 أيام','20/10 · تلقائي'],['','واتساب: تنبيه أول','16/10 · تلقائي'],['#A0281B','ذمة المعدات متأخرة 45 يوم','05/09 · تلقائي']],
+    ledger:[
+      {d:'05/09/2025',t:'09:15',k:'r',pol:'TR-2025-09110',desc:'قسط تأمين معدات ومواقع عمل',sub:'TR-2025-09110 · R-7781',amt:9800,by:'سمر',ref:'دفتر 5 ص 44'},
+      {d:'05/09/2025',t:'09:30',k:'p',pol:'TR-2025-09110',desc:'P-27120',sub:'على R-7781 · دفعة أولى',amt:3000,m:'شيك',ms:'رقم 553201 · البنك العربي',payer:['وائل نصار','محاسب الشركة · 0598 112 900'],by:'سمر',ref:'سند 3105 · دفتر 5 ص 44'},
+      {d:'23/10/2025',t:'11:00',k:'r',pol:'TR-2026-10233',desc:'قسط تأمين مبنى الشركة',sub:'TR-2026-10233 · R-7902',amt:4900,by:'أحمد',ref:'دفتر 6 ص 3'},
+      {d:'23/10/2025',t:'11:20',k:'p',pol:'TR-2026-10233',desc:'P-27688',sub:'على R-7902 · سدّدتها كاملة',amt:4900,m:'تحويل بنكي',ms:'بنك فلسطين',payer:['وائل نصار','محاسب الشركة'],by:'أحمد',ref:'سند 3290 · دفتر 6 ص 3'},
+      {d:'02/01/2026',t:'10:05',k:'r',pol:'TK-2026-31007',desc:'قسط تأمين شاحنة',sub:'TK-2026-31007 · R-7955',amt:3200,by:'أحمد',ref:'دفتر 6 ص 19'},
+      {d:'02/01/2026',t:'10:06',k:'r',pol:'TK-2026-31008',desc:'قسط تأمين شاحنة',sub:'TK-2026-31008 · R-7956',amt:3200,by:'أحمد',ref:'دفتر 6 ص 19'},
+      {d:'02/01/2026',t:'10:30',k:'p',pol:'TK-2026-31007',desc:'P-28790',sub:'موزّعة على R-7955 و R-7956',amt:6400,m:'تحويل بنكي',ms:'بنك فلسطين',payer:['وائل نصار','محاسب الشركة'],by:'أحمد',ref:'سند 3390 · دفتر 6 ص 19'}]},
+  hamdan:{name:'ليلى حمدان',initial:'ل',no:'C-01839',since:'2026',ref:'إعلان',flag:['org','عليها ذمة'],phones:['0597 302 118'],area:'البيرة',idLast:'3317',overdue:'مستحقة 11/11/2026',
+    docs:[
+      {icon:'car',tone:'grn',title:'تأمين سيارة شامل',tag:['grn','ساري'],sub:'TK-2026-90411 · التكافل · تويوتا كورولا 4-7730-96',k:[['الانتهاء','11/08/2027'],['القسط','₪ 2,900']],act:['التفاصيل','#policy']},
+      {icon:'id',tone:'grn',title:'رخصة مركبة',tag:['grn','سارية'],sub:'تويوتا كورولا 4-7730-96',k:[['الانتهاء','14/06/2027'],['آخر تجديد','14/06/2026']],act:['التفاصيل','#licenses']}],
+    tl:[['#0B5D36','دفعة ₪ 1,250','اليوم · سمر'],['','بوليصة جديدة','11/08 · سمر']],
+    ledger:[
+      {d:'11/08/2026',t:'13:10',k:'r',pol:'TK-2026-90411',desc:'قسط تأمين سيارة',sub:'TK-2026-90411 · R-8240',amt:2900,by:'سمر',ref:'دفتر 7 ص 1'},
+      {d:'20/10/2026',t:'10:31',k:'p',pol:'TK-2026-90411',desc:'P-30213',sub:'على R-8240',amt:1250,m:'نقدي',by:'سمر',ref:'سند 4417 · دفتر 7 ص 32'}]},
+  saeed:{name:'رنا سعيد',initial:'ر',no:'C-01688',since:'2024',ref:'ليلى حمدان',flag:['org','رخصة بتنتهي'],phones:['0568 774 210'],area:'بيتونيا',idLast:'9021',overdue:null,
+    docs:[{icon:'id',tone:'org',title:'رخصة قيادة',tag:['org','بعد يومين'],sub:'فئة B · صادرة 2016',k:[['الانتهاء','22/10/2026'],['آخر تجديد','22/10/2021']],act:['تجديد','#licenses',1]}],
+    tl:[['#93410A','واتساب: تذكير، ما ردّت','19/10 · تلقائي'],['','واتساب: تنبيه أول','15/10 · تلقائي']],
+    ledger:[]},
+  darwish:{name:'يوسف درويش',initial:'ي',no:'C-01650',since:'2022',ref:'أبو سامي',flag:['grn','منتظم'],phones:['0599 870 455'],area:'سردا',idLast:'4410',overdue:'مستحقة 30/10/2026',
+    docs:[
+      {icon:'car',tone:'grn',title:'تأمين سيارة إلزامي',tag:['grn','ساري'],sub:'MS-2026-55300 · المشرق · هيونداي i20 8-2231-97',k:[['الانتهاء','15/03/2027'],['القسط','₪ 1,600']],act:['التفاصيل','#policy']},
+      {icon:'id',tone:'grn',title:'رخصة مركبة',tag:['grn','سارية'],sub:'هيونداي i20 8-2231-97',k:[['الانتهاء','15/03/2027'],['آخر تجديد','15/03/2026']],act:['التفاصيل','#licenses']}],
+    tl:[['#0B5D36','دفعة ₪ 300','أمس · سمر']],
+    ledger:[
+      {d:'15/03/2026',t:'12:00',k:'r',pol:'MS-2026-55300',desc:'قسط تأمين سيارة إلزامي',sub:'MS-2026-55300 · R-8251',amt:1600,by:'أحمد',ref:'دفتر 6 ص 43'},
+      {d:'15/03/2026',t:'12:10',k:'p',pol:'MS-2026-55300',desc:'P-29190',sub:'على R-8251',amt:1000,m:'نقدي',by:'أحمد',ref:'سند 3561 · دفتر 6 ص 43'},
+      {d:'19/10/2026',t:'14:20',k:'p',pol:'MS-2026-55300',desc:'P-30212',sub:'على R-8251',amt:300,m:'نقدي',by:'سمر',ref:'سند 4416 · دفتر 7 ص 32'}]},
+  mansour:{name:'خالد منصور',initial:'خ',no:'C-01602',since:'2021',ref:'إعلان',flag:['org','رخصة بتنتهي'],phones:['0597 650 318'],area:'رام الله، الطيرة',idLast:'7781',overdue:null,
+    docs:[
+      {icon:'id',tone:'org',title:'رخصة مركبة',tag:['org','بعد 5 أيام'],sub:'هيونداي توسان 5-2210-91 · مربوطة بـ MS-2026-40021',k:[['الانتهاء','25/10/2026'],['آخر تجديد','25/10/2025']],act:['تجديد','#licenses',1]},
+      {icon:'car',tone:'grn',title:'تأمين سيارة إلزامي',tag:['grn','ساري'],sub:'MS-2026-40021 · المشرق · هيونداي توسان 5-2210-91',k:[['الانتهاء','02/05/2027'],['القسط','₪ 1,150']],act:['التفاصيل','#policy']}],
+    tl:[['','واتساب: تنبيه أول للرخصة','اليوم · تلقائي']],
+    ledger:[
+      {d:'02/05/2026',t:'10:00',k:'r',pol:'MS-2026-40021',desc:'قسط تأمين سيارة إلزامي',sub:'MS-2026-40021 · R-8010',amt:1150,by:'سمر',ref:'دفتر 6 ص 48'},
+      {d:'02/05/2026',t:'10:04',k:'p',pol:'MS-2026-40021',desc:'P-29340',sub:'على R-8010 · سدّدها كاملة',amt:1150,m:'بطاقة',by:'سمر',ref:'سند 3640 · دفتر 6 ص 48'}]},
+  ahmad:{name:'سهى الأحمد',initial:'س',no:'C-01577',since:'2020',ref:'عميل قديم',flag:['org','بوليصة بتنتهي'],phones:['0592 448 907'],area:'البيرة، أم الشرايط',idLast:'1206',overdue:null,
+    docs:[{icon:'car',tone:'org',title:'تأمين سيارة إلزامي',tag:['org','بعد 6 أيام'],sub:'MS-2026-55120 · المشرق · سكودا أوكتافيا 9-1187-94',k:[['الانتهاء','26/10/2026'],['القسط','₪ 1,150']],act:['تجديد','#policy',1]}],
+    tl:[['','واتساب: تنبيه أول','اليوم · تلقائي']],
+    ledger:[
+      {d:'26/10/2025',t:'09:50',k:'r',pol:'MS-2026-55120',desc:'قسط تأمين سيارة إلزامي',sub:'MS-2026-55120 · R-7905',amt:1150,by:'أحمد',ref:'دفتر 6 ص 4'},
+      {d:'26/10/2025',t:'09:55',k:'p',pol:'MS-2026-55120',desc:'P-27701',sub:'على R-7905 · سدّدتها كاملة',amt:1150,m:'نقدي',payer:['ماهر الأحمد','زوجها'],by:'أحمد',ref:'سند 3294 · دفتر 6 ص 4'}]},
+  yaqoub:{name:'نادر يعقوب',initial:'ن',no:'C-01455',since:'2018',ref:'عميل قديم',flag:['red','رخصة منتهية'],phones:['0598 330 217'],area:'رام الله',idLast:'0217',overdue:null,
+    docs:[{icon:'id',tone:'red',title:'رخصة مركبة',tag:['red','منتهية من 18 يوم'],sub:'فولكسفاغن غولف 3-9001-90 · رقمه مش على واتساب',k:[['الانتهاء','02/10/2026'],['آخر تجديد','02/10/2025']],act:['تجديد','#licenses',1]}],
+    tl:[['#A0281B','واتساب: فشل، الرقم مش على واتساب','اليوم · تلقائي'],['','دفعة ₪ 450 رسوم ترخيص','أمس · سمر']],
+    ledger:[
+      {d:'19/10/2026',t:'13:00',k:'r',pol:null,desc:'رسوم تجديد رخصة مركبة',sub:'R-8301 · بدون بوليصة',amt:450,by:'سمر',ref:'دفتر 7 ص 32'},
+      {d:'19/10/2026',t:'13:05',k:'p',pol:null,desc:'P-30211',sub:'على R-8301',amt:450,m:'نقدي',by:'سمر',ref:'سند 4415 · دفتر 7 ص 32'}]},
+  khalil:{name:'أحمد خليل',initial:'أ',no:'C-01390',since:'2016',ref:'أبو سامي',flag:['grn','منتظم'],phones:['0599 221 334'],area:'رام الله، الإرسال',idLast:'6650',overdue:null,
+    docs:[{icon:'car',tone:'grn',title:'تأمين سيارة شامل',tag:['grn','ساري'],sub:'TK-2026-77120 · التكافل · بيجو 3008 6-4410-99',k:[['الانتهاء','01/04/2027'],['القسط','₪ 2,400']],act:['التفاصيل','#policy']}],
+    tl:[['#0B5D36','دفعة ₪ 600 · سدّد كل إشي','اليوم · سمر']],
+    ledger:[
+      {d:'01/04/2026',t:'11:15',k:'r',pol:'TK-2026-77120',desc:'قسط تأمين سيارة شامل',sub:'TK-2026-77120 · R-7988',amt:2400,by:'أحمد',ref:'دفتر 6 ص 45'},
+      {d:'01/04/2026',t:'11:20',k:'p',pol:'TK-2026-77120',desc:'P-29230',sub:'على R-7988',amt:1800,m:'تحويل بنكي',ms:'بنك القاهرة عمّان',by:'أحمد',ref:'سند 3580 · دفتر 6 ص 45'},
+      {d:'20/10/2026',t:'10:42',k:'p',pol:'TK-2026-77120',desc:'P-30214',sub:'على R-7988 · سدّدها كاملة',amt:600,m:'نقدي',by:'سمر',ref:'سند 4418 · دفتر 7 ص 32'}]}
+};
+var CUR='odeh';
+function money(n){return '₪ '+n.toLocaleString('en-US');}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function ledgerTotals(c){var due=0,paid=0,np=0,nx=0,first=null,last=null;c.ledger.forEach(function(l){if(l.k==='r')due+=l.amt;if(l.k==='p'){paid+=l.amt;np++;if(!first)first=l.d;last=l.d;}if(l.k==='x')nx++;});return {due:due,paid:paid,rem:due-paid,np:np,nx:nx,first:first,last:last};}
+function fill(c){document.querySelectorAll('[data-f]').forEach(function(e){var f=e.getAttribute('data-f');
+  if(f==='name')e.textContent=c.name; else if(f==='initial')e.textContent=c.initial; else if(f==='no')e.textContent=c.no;
+  else if(f==='meta')e.textContent='رقم العميل '+c.no+' · عميل من '+c.since+' · أحاله: '+c.ref;
+  else if(f==='flag'){e.textContent=c.flag[1];var dark={red:['#3A1F22','#F6B8AF'],org:['#3A2E1A','#F6D3A6'],grn:['#173A2A','#9FE1BF']}[c.flag[0]];e.style.background=dark[0];e.style.color=dark[1];}});
+  document.querySelectorAll('[data-href]').forEach(function(a){a.setAttribute('href','#'+a.getAttribute('data-href')+':'+CUR);});}
+function renderCustomer(c){var t=ledgerTotals(c);
+  document.getElementById('c-kpis').innerHTML=
+    '<div class="kpi"><div class="l">إجمالي المستحق</div><div class="n">'+money(t.due)+'</div></div>'+
+    '<div class="kpi"><div class="l">المدفوع</div><div class="n pos">'+money(t.paid)+'</div></div>'+
+    (t.rem>0?'<div class="kpi" style="background:#FDF3F1;border-color:#F3D3CD"><div class="l" style="color:#8A2A1F">المتبقي</div><div class="n neg">'+money(t.rem)+'</div>'+(c.overdue?'<div class="s" style="color:#8A2A1F">'+esc(c.overdue)+'</div>':'')+'</div>':'<div class="kpi" style="background:#F3FAF6;border-color:#BFE1CB"><div class="l" style="color:#0B5D36">المتبقي</div><div class="n pos">₪ 0</div><div class="s" style="color:#0B5D36">ما عليه إشي</div></div>');
+  var tones={red:['#FDECEA','#A0281B','#F0C9C2'],org:['#FEF1E0','#93410A','#F6DDB5'],grn:['#E7F4EC','#0B5D36','var(--line)']};
+  document.getElementById('c-docs').innerHTML=c.docs.map(function(d){var tn=tones[d.tone];
+    return '<div class="card pad" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;border-color:'+tn[2]+'"><span class="tile" style="padding:0;border:0"><span class="ic" style="background:'+tn[0]+';color:'+tn[1]+'"><svg class="ico" style="width:24px;height:24px"><use href="#i-'+d.icon+'"/></svg></span></span>'+
+      '<div style="flex:1 1 220px"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="b" style="font-size:16px">'+esc(d.title)+'</span><span class="tag '+d.tag[0]+'">'+esc(d.tag[1])+'</span></div><div class="mut" style="margin-top:4px">'+esc(d.sub)+'</div></div>'+
+      '<div class="kv" style="grid-template-columns:repeat(2,minmax(0,1fr))">'+d.k.map(function(k){return '<div><div class="k">'+k[0]+'</div><div class="v">'+k[1]+'</div></div>';}).join('')+'</div>'+
+      '<a class="btn'+(d.act[2]?' p':'')+'" href="'+d.act[1]+'">'+d.act[0]+'</a></div>';}).join('');
+  var idRow=c.idLast?'<div><div class="k">رقم الهوية</div><div class="v" style="display:flex;gap:8px;align-items:center">•••••• '+c.idLast+'<button aria-label="إظهار رقم الهوية" style="border:0;background:transparent;color:var(--ink2);cursor:pointer;min-height:32px"><svg class="ico" style="width:18px;height:18px"><use href="#i-eye"/></svg></button></div></div>':
+    '<div><div class="k">'+(c.idLabel||'رقم الهوية')+'</div><div class="v">'+(c.idCompany||'—')+'</div></div>';
+  document.getElementById('c-contact').innerHTML='<h2>بيانات التواصل</h2>'+c.phones.map(function(p,i){return '<div><div class="k">'+(i?'هاتف إضافي':'الهاتف')+'</div><div class="v">'+p+'</div></div>';}).join('')+'<div><div class="k">المنطقة</div><div class="v">'+esc(c.area)+'</div></div>'+idRow;
+  document.getElementById('c-tl').innerHTML=c.tl.map(function(x){return '<li><span class="dot"'+(x[0]?' style="background:'+x[0]+'"':'')+'></span><div><div class="b">'+esc(x[1])+'</div><div class="k">'+esc(x[2])+'</div></div></li>';}).join('');}
+function renderStatement(c){var t=ledgerTotals(c),bal=0,rows=[];
+  document.getElementById('s-kpis').innerHTML=
+    '<div class="kpi"><div class="l">إجمالي المستحق</div><div class="n">'+money(t.due)+'</div><div class="s">'+c.docs.length+' وثائق</div></div>'+
+    '<div class="kpi"><div class="l">المدفوع</div><div class="n pos">'+money(t.paid)+'</div><div class="s">'+t.np+' دفعات'+(t.nx?' · وتصحيح واحد':'')+'</div></div>'+
+    (t.rem>0?'<div class="kpi" style="background:#FDF3F1;border-color:#F3D3CD"><div class="l" style="color:#8A2A1F">المتبقي</div><div class="n neg">'+money(t.rem)+'</div>'+(c.overdue?'<div class="s" style="color:#8A2A1F">'+esc(c.overdue)+'</div>':'')+'</div>':'<div class="kpi" style="background:#F3FAF6;border-color:#BFE1CB"><div class="l" style="color:#0B5D36">المتبقي</div><div class="n pos">₪ 0</div></div>')+
+    '<div class="kpi"><div class="l">أول وآخر دفعة</div><div class="n" style="font-size:20px">'+(t.first||'—')+'</div><div class="s">'+(t.last?'وآخرها '+t.last:'ما في دفعات لسا')+'</div></div>';
+  var pols={};c.ledger.forEach(function(l){if(l.pol)pols[l.pol]=1;});
+  document.getElementById('s-pol').innerHTML='<option>كل البوالص</option>'+Object.keys(pols).map(function(p){return '<option>'+p+'</option>';}).join('');
+  c.ledger.forEach(function(l){var tag,deb='<td class="mut">—</td>',cre='<td class="mut">—</td>',balc,meth='<td class="mut">—</td>',who,ref=l.ref?(l.k==='p'?'<td><a href="#archive">'+l.ref+'</a></td>':'<td>'+l.ref+'</td>'):'<td class="mut">—</td>',style='';
+    if(l.k==='r'){bal+=l.amt;tag='<span class="tag blu">ذمة جديدة</span>';deb='<td class="money">'+money(l.amt)+'</td>';who='<td>'+l.by+'<div class="sub">سجّلها</div></td>';}
+    if(l.k==='p'){bal-=l.amt;tag='<span class="tag grn">دفعة</span>';cre='<td class="money pos">'+money(l.amt)+'</td>';
+      meth='<td>'+l.m+(l.ms?'<div class="sub">'+l.ms+'</div>':'')+'</td>';
+      who='<td><div>'+(l.payer?l.payer[0]+'<div class="sub">'+l.payer[1]+'</div>':'العميل نفسه')+'</div><div class="sub" style="margin-top:4px">استلمها: '+l.by+'</div></td>';}
+    if(l.k==='x'){style=' style="background:#FDF6F5"';tag='<span class="tag red">دفعة مصحّحة</span>';cre='<td class="money mut"><s>'+money(l.amt)+'</s></td>';meth='<td>'+l.m+'</td>';who='<td><div>العميل نفسه</div><div class="sub" style="margin-top:4px">استلمها: '+l.by+'</div></td>';}
+    if(l.k==='c'){style=' style="background:#FDF6F5"';tag='<span class="tag red">تصحيح</span>';who='<td>'+l.by+'<div class="sub">'+(l.byRole||'صحّحها')+'</div></td>';}
+    balc=l.k==='x'?'<td class="money mut">لا تُحسب</td>':'<td class="money">'+money(bal)+'</td>';
+    var desc=l.k==='x'?'<s>'+l.desc+'</s>':l.desc;
+    rows.push('<tr'+style+'><td>'+l.d+'<div class="sub">'+l.t+'</div></td><td>'+tag+'<div style="margin-top:4px">'+desc+'</div><div class="sub">'+l.sub+'</div></td>'+deb+cre+balc+meth+who+ref+'</tr>');});
+  document.getElementById('s-body').innerHTML=rows.length?rows.join(''):'<tr><td colspan="8" style="text-align:center;padding:32px" class="mut">ما في حركات مالية لهاد العميل لسا</td></tr>';
+  document.getElementById('s-foot').innerHTML=rows.length?'<tr style="background:var(--head)"><td colspan="2" class="b">المجموع</td><td class="money">'+money(t.due)+'</td><td class="money pos">'+money(t.paid)+'</td><td class="money '+(t.rem>0?'neg':'pos')+'">'+money(t.rem)+'</td><td colspan="3" class="mut">المتبقي محسوب لحاله من الحركات</td></tr>':'';
+  document.getElementById('s-count').textContent=c.ledger.length?(c.ledger.length+' حركات · من '+c.ledger[0].d+' لـ '+c.ledger[c.ledger.length-1].d):'';}
+
 (function(){
-  var parent={'call-result':'today','new-customer':'customers','customer':'customers','policy':'policies','payment':'receivables','new-user':'users'};
+  var parent={'call-result':'today','new-customer':'customers','customer':'customers','policy':'policies','payment':'receivables','new-user':'users','statement':'customers'};
   function show(){
-    var id=(location.hash||'#login').slice(1);
+    var raw=(location.hash||'#login').slice(1);var id=raw.split(':')[0];var key=raw.split(':')[1];
     if(!document.querySelector('[data-screen="'+id+'"]')) id='login';
     document.querySelectorAll('[data-screen]').forEach(function(s){s.hidden=s.getAttribute('data-screen')!==id;});
     document.getElementById('app').hidden=(id==='login');
     var nav=parent[id]||id;
     document.querySelectorAll('[data-nav]').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-nav')===nav);});
+    if(id==='customer'||id==='statement'){CUR=(key&&CUSTOMERS[key])?key:'odeh';var c=CUSTOMERS[CUR];fill(c);if(id==='customer')renderCustomer(c);else renderStatement(c);}
+    document.querySelectorAll('details.newmenu').forEach(function(d){d.open=false;});
     window.scrollTo(0,0);
   }
   document.addEventListener('click',function(e){

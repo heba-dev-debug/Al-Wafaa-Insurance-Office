@@ -24,7 +24,7 @@
 |---|---|
 | فكرة المكتب والقرارات الأساسية | ✅ ([docs/ORIGINAL-SPEC.md](docs/ORIGINAL-SPEC.md)، [docs/DECISIONS.md](docs/DECISIONS.md)) |
 | المتطلبات | ✅ ([docs/REQUIREMENTS.md](docs/REQUIREMENTS.md)) |
-| التصميم | ✅ معتمد من المكتب (21 شاشة بـ [design/wafaa-prototype.html](design/wafaa-prototype.html)) |
+| التصميم | ✅ معتمد من المكتب (22 شاشة بـ [design/wafaa-prototype.html](design/wafaa-prototype.html)) |
 | تحليل ملفات Excel والدفاتر | ⏳ بيستنى نسخة من المكتب ([docs/DATA-IMPORT.md](docs/DATA-IMPORT.md)) |
 | أسئلة المكتب | 🔄 ([docs/CLIENT-QUESTIONS.md](docs/CLIENT-QUESTIONS.md)) |
 | قاعدة البيانات | ⬜ (المسودة بـ [docs/DATABASE.md](docs/DATABASE.md)) |

@@ -77,6 +77,7 @@
 | `getReceivables({ status?, customerId?, sort?, page })` | `Page<ReceivableRow>` | `finance` |
 | `getPayments({ from?, to?, staffId?, method?, page })` | `Page<PaymentRow>` | `finance` |
 | `getPayment(id)` | `PaymentDetail` (مع التصحيحات) | `finance` |
+| **`getCustomerStatement(customerId, { policyId?, from?, to?, method?, staffId?, kinds?, page })`** | `Page<StatementLine>` + `StatementTotals`: كل الحركات من أول يوم، الأقدم أول، **والرصيد بعد كل حركة محسوب بالقاعدة** | `finance` |
 | `getCashbox({ staffId?, date })` | `Cashbox` (حسب الطريقة، والإغلاق) | `finance` |
 | `getLedgers()` | `Ledger[]` | `archive` |
 | `findPaperRefs({ ledgerId?, page?, receiptNo?, customer?, date? })` | `PaperRefRow[]` مع السجل المربوط | `archive` |
@@ -211,6 +212,22 @@ export type PaymentRow = {
   remainingAfter: Money; reversed: boolean;
 };
 
+export type StatementLine = {
+  at: string;                                   // ISO، بتوقيت فلسطين بالعرض
+  kind: "receivable" | "payment" | "reversed_payment" | "reversal";
+  ref: string;                                  // "R-8102" أو "P-28544"
+  description: string;                          // "قسط تأمين سيارة · TK-2025-88140"
+  debit: Money | null;                          // عليه (ذمة)
+  credit: Money | null;                         // دفع
+  balanceAfter: Money | null;                   // null للدفعة المصحّحة (ما بتنحسب)
+  method: { kind: "cash" | "transfer" | "cheque" | "card"; details: string | null } | null; // "شيك 120044 · بنك القدس"
+  payer: { kind: "customer" } | { kind: "other"; name: string; relation: string | null; phone: string | null } | null;
+  staff: { name: string; action: "recorded" | "received" | "corrected" };
+  reason: string | null;                        // سبب التصحيح
+  paperRef: string | null;                      // "سند 3412 · دفتر 6 ص 25"
+};
+export type StatementTotals = { due: Money; paid: Money; remaining: Money; payments: number; reversals: number; firstPaymentAt: string | null; lastPaymentAt: string | null };
+
 export type PaperRef = { id: string; ledger: string; page: number; line: number | null; receiptNo: string | null; date: string };
 
 export type Vehicle = { id: string; plate: string; make: string | null; model: string | null; year: number | null };
@@ -287,7 +304,7 @@ export type RecordPaymentResult = { paymentId: string; number: string; remaining
 ### الإعدادات والموظفين
 | الجدول | أهم الحقول |
 |---|---|
-| `office_settings` (سطر واحد) | `name`، `phones`، `whatsapp`، `address`، `default_currency`، `reminder_send_time` (`09:00`)، `escalate_after_unanswered` (2)، `sms_enabled` (**false**)، `whatsapp_api_enabled` (false)، `session_hours` (12) |
+| `office_settings` (سطر واحد) | `name`، `phones`، `whatsapp`، `address`، `default_currency`، `reminder_send_time` (`09:00`)، `escalate_after_unanswered` (2)، `sms_enabled` (**false**)، `whatsapp_api_enabled` (false)، **`monthly_message_cap`** (D-40)، `session_hours` (12) |
 | `staff` | `user_id` (auth)، `username` (unique)، `name`، `phone`، `role` (`owner`/`office`/`followup`)، `extra_permissions text[]`، `revoked_permissions text[]`، `access` (`anywhere`/`office_only`)، `mfa_required`، `is_active`، `activated_at` |
 | `staff_invites` | `staff_id`، `token_hash`، `expires_at` (48 ساعة)، `used_at` |
 | `login_events` | `username`، `staff_id`، `success`، `reason`، `ip`، `user_agent`، `at` |
@@ -320,7 +337,7 @@ export type RecordPaymentResult = { paymentId: string; number: string; remaining
 | الجدول | أهم الحقول |
 |---|---|
 | `receivables` | `number` (`R-…`)، `customer_id`، `policy_id` (اختياري)، `description`، **`amount`** (> 0)، `currency`، `due_on`، `responsible_staff_id`، `notes` |
-| `payments` | `number` (`P-…`)، `customer_id`، **`amount`** (> 0)، `currency`، `method`، `paid_at` (≤ now)، `received_by`، `is_credit`، `note`. **⛔ trigger بيرفض `update` و `delete`** |
+| `payments` | `number` (`P-…`)، `customer_id`، **`amount`** (> 0)، `currency`، `method`، `method_details jsonb` (رقم الشيك، البنك، رقم التحويل)، `paid_at` (≤ now)، `received_by`، **`payer_kind`** (`customer`/`other`)، **`payer_name`**، **`payer_relation`**، **`payer_phone`**، `is_credit`، `note`. **⛔ trigger بيرفض `update` و `delete`** |
 | `payment_allocations` | `payment_id`، `receivable_id`، `amount` (> 0). قيد: مجموع التوزيع = مبلغ الدفعة (إلا الرصيد)، ونفس العملة |
 | `payment_reversals` | `payment_id` (unique)، `reason` (إجباري)، `reversed_by`، `reversed_at`، `replacement_payment_id` |
 | `cash_closings` | `staff_id`، `date`، `expected jsonb` (حسب الطريقة والعملة)، `counted jsonb`، `difference jsonb`، `note`. unique (`staff_id`، `date`)، وما بيتعدّل (D-39) |
@@ -402,6 +419,7 @@ scheduled ──► ready ──► sent ──► delivered ──► read
 | `renew_policy(old_id, ...)` | الجديدة مربوطة، القديمة `renewed`، تنبيهات القديمة ومتابعاتها بتتسكّر |
 | `record_payment(...)` | بتفحص كل قواعد D-15، بتوزّع، بتربط المرجع، بترجع المتبقي، بمعاملة وحدة |
 | `reverse_payment(id, reason, replacement)` | القيد العكسي، والبديل إذا في |
+| `customer_statement(customer_id, filters)` | الذمم والدفعات والتصحيحات كحركات مرتّبة بالوقت، مع **الرصيد التراكمي** (`sum() over (order by at)`) بدون الدفعات المصحّحة |
 | `close_cashbox(staff, date, counted)` | بتحسب المتوقع من الدفعات، بتحفظ الفرق، وما بتتعاد |
 | `generate_reminders(day)` | كل يوم (`pg_cron`): لكل وثيقة `active` بتنتهي حسب الجدول، بتعمل التنبيه والمتابعة (إذا مش موجودين)، وبتحسب الأولوية، وبتحوّل اللي ما ردّ |
 | `followup_priority(...)` | المنتهي أول، بعدين ما ردّ، بعدين الأقرب، بعدين الأقدم |
@@ -459,6 +477,8 @@ scheduled ──► ready ──► sent ──► delivered ──► read
 - مجموع التوزيع لازم يساوي مبلغ الدفعة.
 - رقم سند مكرر بنفس الدفتر ← `duplicate_receipt`.
 - `close_cashbox` بيحسب المتوقع صح، وما بيتعاد لنفس اليوم.
+- **كشف الحساب:** آخر رصيد بالكشف = المتبقي بـ `customer_balances` بالزبط، والدفعة المصحّحة ظاهرة بس ما بتنحسب، والترتيب بالوقت صح حتى لحركتين بنفس الدقيقة.
+- دفعة من "شخص ثاني" بدون اسم ← مرفوضة.
 - **مجاميع عشوائية:** 1,000 دفعة عشوائية، ومجموع المتبقي بالـ view = المستحق ناقص المدفوع بالزبط.
 
 **الصلاحيات:**
