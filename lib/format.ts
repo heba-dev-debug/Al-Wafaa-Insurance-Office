@@ -24,6 +24,39 @@ export function formatAmount(amount: string, decimals = 2, compact = false): str
   return `${negative ? "-" : ""}${grouped}${fraction ? `.${fraction}` : ""}`;
 }
 
+export function currencyDecimals(currency: Money["currency"]) {
+  return CURRENCY[currency].decimals;
+}
+
+export function currencySymbol(currency: Money["currency"]) {
+  return CURRENCY[currency].symbol;
+}
+
+export type AmountInput = { ok: true; value: string } | { ok: false; message: string };
+
+/**
+ * What a person typed in an amount box → the text the server gets.
+ * "1,250.5" → "1250.50", "١٢٥٠" → "1250.00", "" → "". Never goes through a JS number (D-15).
+ */
+export function parseAmountInput(text: string, decimals = 2): AmountInput {
+  const cleaned = text
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+    .replace(/[٫]/g, ".")
+    .replace(/[,٬\s]/g, "");
+  if (cleaned === "") return { ok: true, value: "" };
+  if (cleaned.startsWith("-")) return { ok: false, message: "المبلغ لازم يكون أكبر من صفر." };
+  const match = /^(\d+)(?:\.(\d*))?$/.exec(cleaned);
+  if (!match) return { ok: false, message: "المبلغ لازم يكون أرقام، مثلًا 1,250.50" };
+  const [, int, frac = ""] = match;
+  if (frac.length > decimals) {
+    return { ok: false, message: `المبلغ بياخد ${decimals === 3 ? "3 أرقام" : "رقمين"} بعد الفاصلة بس.` };
+  }
+  const whole = int.replace(/^0+(?=\d)/, "");
+  if (whole.length > 12) return { ok: false, message: "المبلغ أكبر من المسموح." };
+  return { ok: true, value: `${whole}.${frac.padEnd(decimals, "0")}` };
+}
+
 /** { "1250.00", ILS } → "₪ 1,250.00"; JOD → "1,250.000 د.أ". */
 export function formatMoney(money: Money, { compact = false } = {}): string {
   const c = CURRENCY[money.currency];
