@@ -63,6 +63,10 @@
   --gap: 24px;
   --gap-sm: 16px;
   --sidebar-width: 256px;
+
+  /* Shadows (home page, D-45) */
+  --shadow-soft: 0 1px 2px rgb(14 36 51 / 0.04), 0 4px 16px -6px rgb(14 36 51 / 0.08);
+  --shadow-float: 0 2px 4px rgb(14 36 51 / 0.04), 0 18px 40px -12px rgb(14 36 51 / 0.18);
 }
 
 body {

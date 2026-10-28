@@ -63,6 +63,16 @@
   --spacing-control: 44px;
   --spacing-control-sm: 36px;
   --spacing-sidebar: 256px;
+  --shadow-soft: 0 1px 2px rgb(14 36 51 / 0.04), 0 4px 16px -6px rgb(14 36 51 / 0.08);
+  --shadow-float: 0 2px 4px rgb(14 36 51 / 0.04), 0 18px 40px -12px rgb(14 36 51 / 0.18);
+}
+
+/* Faint square grid behind the home page hero. */
+@utility grid-lines {
+  background-image:
+    linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 body {
