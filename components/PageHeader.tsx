@@ -1,22 +1,11 @@
 import { Suspense, type ReactNode } from "react";
 import { connection } from "next/server";
-
-const TZ = "Asia/Hebron"; // D-12
+import { formatDate } from "@/lib/format";
 
 // "الثلاثاء، 20 تشرين الأول 2026", today in Palestine time.
 async function TodayDate() {
   await connection();
-  return (
-    <>
-      {new Intl.DateTimeFormat("ar-PS-u-nu-latn", {
-        timeZone: TZ,
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      }).format(new Date())}
-    </>
-  );
+  return <>{formatDate(new Date(), "long")}</>;
 }
 
 // Page title with a small line above it (today's date unless the page passes its own).

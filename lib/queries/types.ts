@@ -1,5 +1,11 @@
 // Shared data shapes (the contract, task 1.16). Copied from docs/DATABASE.md; keep the two in step.
 
+// amount is text from the database ("1250.00") and is never added up in JS (D-15).
+export type Money = { amount: string; currency: "ILS" | "JOD" | "USD" };
+
+// Every list returns one page, never all the rows (D-35).
+export type Page<T> = { rows: T[]; total: number; page: number; pageSize: number };
+
 export type Permission =
   | "customers"
   | "policies"

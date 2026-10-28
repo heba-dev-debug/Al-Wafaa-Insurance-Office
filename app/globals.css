@@ -17,9 +17,12 @@
   --color-ground: #f6f4ef;
   --color-card: #ffffff;
   --color-table-head: #faf8f3;
+  --color-table-head-line: #d9d2c3;
+  --color-grid: #e6e1d5;
   --color-line: #e8e3d8;
   --color-line-2: #eeeae1;
   --color-field-border: #dcd6c9;
+  --color-search-border: #e2dccf;
 
   /* Text */
   --color-text: #1b2733;
@@ -39,6 +42,8 @@
   --color-warn: #93410a;
   --color-ok-bg: #e7f4ec;
   --color-ok: #0b5d36;
+  --color-ok-border: #bfe1cb;
+  --color-danger-border: #f0c9c2;
   --color-neutral-bg: #f1efea;
   --color-neutral: #4a5560;
   --color-info-bg: #e8eef4;
@@ -69,6 +74,12 @@
   --spacing-sidebar: 256px;
   --shadow-soft: 0 1px 2px rgb(14 36 51 / 0.04), 0 4px 16px -6px rgb(14 36 51 / 0.08);
   --shadow-float: 0 2px 4px rgb(14 36 51 / 0.04), 0 18px 40px -12px rgb(14 36 51 / 0.18);
+}
+
+/* The bar that runs out under UndoToast. */
+@keyframes undo-bar {
+  from { width: 100%; }
+  to { width: 0%; }
 }
 
 /* Faint square grid behind the home page hero. */
