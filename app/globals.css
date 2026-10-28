@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens (D-10), copied from design/base.css (task 0.5).
+ * design/base.css stays the source of truth: change a value there first, then here.
+ * Usage: bg-ink, text-gold-text, border-line, rounded-card, h-control, text-kpi…
+ */
+@theme {
+  /* Brand */
+  --color-ink: #0e2433;
+  --color-ink-2: #16344a;
+  --color-ink-3: #1c3e56;
+  --color-gold: #c9a45c;
+  --color-gold-text: #8a6526;
+
+  /* Surfaces */
+  --color-ground: #f6f4ef;
+  --color-card: #ffffff;
+  --color-table-head: #faf8f3;
+  --color-line: #e8e3d8;
+  --color-line-2: #eeeae1;
+  --color-field-border: #dcd6c9;
+
+  /* Text */
+  --color-text: #1b2733;
+  --color-muted: #5b6672;
+  --color-on-ink: #ffffff;
+  --color-on-ink-muted: #b9c6d2;
+  --color-nav-text: #c3cfd9;
+
+  /* Status: always paired with a text label, never color alone */
+  --color-danger-bg: #fdecea;
+  --color-danger: #a0281b;
+  --color-warn-bg: #fef1e0;
+  --color-warn: #93410a;
+  --color-ok-bg: #e7f4ec;
+  --color-ok: #0b5d36;
+  --color-neutral-bg: #f1efea;
+  --color-neutral: #4a5560;
+  --color-info-bg: #e8eef4;
+  --color-info: #1c3e56;
+  --color-note-warn-bg: #fef6ea;
+  --color-note-warn-border: #f6ddb5;
+  --color-note-warn-text: #6e3a06;
+  --color-note-info-bg: #eef3f7;
+  --color-note-info-border: #d3dfe9;
+
+  /* Type: the font itself comes from next/font in app/layout.tsx */
+  --font-sans: var(--font-plex-arabic), system-ui, sans-serif;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-md: 15px;
+  --text-lg: 18px;
+  --text-xl: 28px;
+  --text-kpi: 32px;
+
+  /* Shape and space */
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --radius-small: 8px;
+  --radius-pill: 999px;
+  --spacing-control: 44px;
+  --spacing-control-sm: 36px;
+  --spacing-sidebar: 256px;
+}
+
+body {
+  background: var(--color-ground);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+}
+
+/* Money and numbers line up and read left to right inside RTL text. */
+.num {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
