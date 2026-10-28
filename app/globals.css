@@ -27,6 +27,10 @@
   --color-on-ink: #ffffff;
   --color-on-ink-muted: #b9c6d2;
   --color-nav-text: #c3cfd9;
+  --color-nav-group: #7f93a4;
+  --color-nav-hover: #163448;
+  --color-nav-line: #1f3f55;
+  --color-on-ink-faint: #9fb0bf;
 
   /* Status: always paired with a text label, never color alone */
   --color-danger-bg: #fdecea;

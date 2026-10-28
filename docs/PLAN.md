@@ -127,7 +127,7 @@
 
 | # | المهمة | مين | الحالة |
 |---|---|---|---|
-| 2.1 | `StaffShell`: القائمة الجانبية (زي التصميم بالزبط، مع "الإدارة")، شريط البحث، الموظف وزر الخروج. وعلى الموبايل: أزرار تحت | B | ⬜ |
+| 2.1 | `StaffShell`: القائمة الجانبية (زي التصميم بالزبط، مع "الإدارة")، شريط البحث، الموظف وزر الخروج. وعلى الموبايل: أزرار تحت | B | 🔄 (#5) |
 | 2.2 | المكوّنات الأساسية: `Button`، `Card`، `KpiCard`، `StatusTag`، `FilterChips`، `DataTable` (صفحات من السيرفر)، `Field`، `MoneyText`، `DateText`، `EmptyState`، `UndoToast`، `ConfirmInline` | B | ⬜ |
 | 2.3 | مكوّنات النماذج: `FormSection`، `SelectField`، `DateField`، `MoneyField`، `RadioChips`، `FileDrop`. و `PhoneInput` من A | B | ⬜ |
 | 2.4 | صفحة معاينة `/dev/ui`: كل المكوّنات بالـ mocks، وبالحالات الصعبة (اسم طويل، مبلغ كبير، قائمة فاضية) | B | ⬜ |
