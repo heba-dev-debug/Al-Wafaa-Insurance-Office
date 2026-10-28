@@ -30,7 +30,7 @@
 | تحليل ملفات Excel والدفاتر | ⏳ بيستنى نسخة من المكتب ([docs/DATA-IMPORT.md](docs/DATA-IMPORT.md)) |
 | أسئلة المكتب | 🔄 ([docs/CLIENT-QUESTIONS.md](docs/CLIENT-QUESTIONS.md)) |
 | قاعدة البيانات | ⬜ (المسودة بـ [docs/DATABASE.md](docs/DATABASE.md)) |
-| البرمجة | 🔄 (مشروع Next.js جاهز، 0.4) |
+| البرمجة | 🔄 (مشروع Next.js والصفحة الرئيسية جاهزين) |
 
 الخطة الكاملة بـ [docs/PLAN.md](docs/PLAN.md).
 
