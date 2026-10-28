@@ -262,7 +262,10 @@ export type ActionErrorCode =
   | "currency_mismatch" | "future_date"
   | "already_renewed" | "already_reversed"
   | "stale"                // حدا عدّل السجل بنفس الوقت، رجّع حمّل
-  | "rate_limited" | "wrong_credentials" | "account_locked" | "mfa_required" | "unknown";
+  | "rate_limited" | "wrong_credentials"
+  | "account_locked"       // 5 محاولات غلط: موقوف 15 دقيقة (D-26)
+  | "account_disabled"     // المدير وقّف الحساب (D-25)
+  | "mfa_required" | "unknown";
 ```
 
 | الملف | الدوال | الصلاحية |
