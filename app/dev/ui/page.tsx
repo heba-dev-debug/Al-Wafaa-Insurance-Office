@@ -9,6 +9,9 @@ import { EmptyState } from "@/components/EmptyState";
 import { FilterChips } from "@/components/FilterChips";
 import { MoneyText } from "@/components/MoneyText";
 import { StatusTag, toneForDaysLeft } from "@/components/StatusTag";
+import { Steps } from "@/components/Steps";
+import { Timeline } from "@/components/Timeline";
+import { FormDemo } from "@/components/dev/FormDemo";
 import { InteractiveDemo } from "@/components/dev/InteractiveDemo";
 import { daysLeftLabel } from "@/lib/format";
 import { DEMO_FILTERS, countDemo, getDemoRows, type DemoRow } from "@/lib/mocks/ui";
@@ -128,6 +131,30 @@ export default function Page({ searchParams }: PageProps<"/dev/ui">) {
       <Section title="Button «جاري…»، UndoToast، ConfirmInline">
         <Card>
           <InteractiveDemo />
+        </Card>
+      </Section>
+
+      <Section title="النماذج: Field، MoneyField، RadioChips، FormSection، FileDrop">
+        <Card>
+          <FormDemo />
+        </Card>
+      </Section>
+
+      <Section title="Steps">
+        <Steps steps={["رفع الملف", "مطابقة الأعمدة", "التحقق والمعاينة", "الاعتماد"]} current={2} />
+      </Section>
+
+      <Section title="Timeline">
+        <Card className="max-w-md">
+          <Timeline
+            label="سجل المتابعة"
+            items={[
+              { id: "1", tone: "danger", title: "يوم الانتهاء: واتساب", meta: "19/10 · تم التسليم · ما ردّ" },
+              { id: "2", title: "قبل بيوم: واتساب", meta: "18/10 · تم التسليم" },
+              { id: "3", tone: "current", title: "TK-2025-88140 · 2025–2026", meta: "الحالية" },
+              { id: "4", title: "TK-2024-71002 · 2024–2025", meta: "انتجدّدت بـ 17/10/2025 · ₪ 2,450" },
+            ]}
+          />
         </Card>
       </Section>
     </main>
