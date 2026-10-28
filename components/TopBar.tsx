@@ -11,7 +11,7 @@ export function TopBar({ viewer, counts }: { viewer: StaffViewer; counts: ShellC
 
   return (
     <div className="sticky top-0 z-20 -mx-4 flex items-center gap-3 border-b border-line bg-ground px-4 py-3 md:-mx-10 md:px-10 md:py-3.5">
-      <label className="flex min-h-[46px] min-w-0 flex-1 items-center gap-2.5 rounded-[12px] border border-[#e2dccf] bg-card px-3.5 text-muted focus-within:border-ink-2">
+      <label className="flex min-h-[46px] min-w-0 flex-1 items-center gap-2.5 rounded-[12px] border border-search-border bg-card px-3.5 text-muted focus-within:border-ink-2">
         <Search className="size-5 shrink-0" strokeWidth={1.7} aria-hidden="true" />
         <span className="sr-only">بحث بكل النظام</span>
         <input

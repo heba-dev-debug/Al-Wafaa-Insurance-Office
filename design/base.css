@@ -18,9 +18,12 @@
   --ground: #f6f4ef;       /* page background */
   --card: #ffffff;         /* cards, tables, inputs */
   --table-head: #faf8f3;   /* table header row */
+  --table-head-line: #d9d2c3; /* line under the table header */
+  --grid: #e6e1d5;         /* lines between table cells */
   --line: #e8e3d8;         /* card borders */
   --line-2: #eeeae1;       /* row separators */
   --field-border: #dcd6c9; /* inputs and secondary buttons */
+  --search-border: #e2dccf; /* the search box */
 
   /* Text */
   --text: #1b2733;
@@ -37,6 +40,7 @@
   --danger-bg: #fdecea;  --danger: #a0281b;   /* expired, overdue, failed */
   --warn-bg: #fef1e0;    --warn: #93410a;     /* expiring soon, partial */
   --ok-bg: #e7f4ec;      --ok: #0b5d36;       /* active, paid, renewed, WhatsApp */
+  --ok-border: #bfe1cb;  --danger-border: #f0c9c2; /* borders of the ok and danger buttons */
   --neutral-bg: #f1efea; --neutral: #4a5560;  /* normal, later */
   --info-bg: #e8eef4;    --info: #1c3e56;     /* information, channel */
   --note-warn-bg: #fef6ea; --note-warn-border: #f6ddb5; --note-warn-text: #6e3a06;
