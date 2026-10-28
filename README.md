@@ -30,7 +30,7 @@
 | تحليل ملفات Excel والدفاتر | ⏳ بيستنى نسخة من المكتب ([docs/DATA-IMPORT.md](docs/DATA-IMPORT.md)) |
 | أسئلة المكتب | 🔄 ([docs/CLIENT-QUESTIONS.md](docs/CLIENT-QUESTIONS.md)) |
 | قاعدة البيانات | ⬜ (المسودة بـ [docs/DATABASE.md](docs/DATABASE.md)) |
-| البرمجة | ⬜ |
+| البرمجة | 🔄 (مشروع Next.js جاهز، 0.4) |
 
 الخطة الكاملة بـ [docs/PLAN.md](docs/PLAN.md).
 
@@ -61,8 +61,6 @@
 ← **[docs/PLAN-B.md](docs/PLAN-B.md)**، و [docs/DATABASE.md](docs/DATABASE.md)، و [design/README.md](design/README.md)
 
 ## التشغيل على جهازك
-
-> ⏳ المشروع لسا ما انعمل (مهمة 0.4). هاي الأوامر بتشتغل بعدها.
 
 المتطلبات: Node.js 20 أو أحدث، و Git. وعلى **Windows**: [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe)، لأن أداة Cloudflare (`workerd`) بتحتاجه.
 

@@ -73,8 +73,8 @@
 | 0.1 | إنشاء repo **Private** على GitHub ورفع هاد المجلد | A | ✅ |
 | 0.2 | **يوم الصفر** ([ACCOUNTS.md](ACCOUNTS.md)): الاثنتين Admin على GitHub و Owner على Supabase و Cloudflare، والخزنة المشتركة، بقعدة وحدة | A+B | 🔄 (CODEOWNERS جاهز، الدعوة لسا) |
 | 0.3 | المكتب بيعمل حسابات Supabase و Cloudflare بإيميله، **وبيضيف A و B أعضاء**، والخزنة المشتركة للأسرار (D-44، [ACCOUNTS.md](ACCOUNTS.md)). مشروع Supabase بمنطقة **Frankfurt** (D-02) | المكتب+A | ⬜ |
-| 0.4 | مشروع Next.js 16 (TypeScript، App Router، Tailwind v4، ESLint)، `<html lang="ar" dir="rtl">`، وصفحة مؤقتة | A | ⬜ |
-| 0.5 | الـ theme: ألوان وخط (IBM Plex Sans Arabic) ومسافات من `design/base.css` لـ `app/globals.css` | B | ⬜ |
+| 0.4 | مشروع Next.js 16 (TypeScript، App Router، Tailwind v4، ESLint)، `<html lang="ar" dir="rtl">`، وصفحة مؤقتة | A | 🔄 (#1) |
+| 0.5 | الـ theme: ألوان وخط (IBM Plex Sans Arabic) ومسافات من `design/base.css` لـ `app/globals.css` | B | 🔄 (#1) |
 | 0.6 | ربط Supabase: `lib/supabase/` (client، server، admin)، `middleware.ts`، و `.env.example` | A | ⬜ |
 | 0.7 | Supabase CLI: `supabase init` و `supabase link` | A | ⬜ |
 | 0.8 | Cloudflare Workers + OpenNext: الإعداد و `deploy.yml` (يدوي). **النشر نفسه مؤجّل** (D-09، 11.0) | A | ⬜ |

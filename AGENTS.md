@@ -23,3 +23,13 @@ This is the management system of Al-Wafaa Insurance Office (Palestine, Arabic RT
 - No real customer data outside production: no Excel files, `data/` or `private/` on GitHub, no real names in mocks or seeds (D-32).
 - Sync both ways, always (the owner's standing instruction): `git pull` before starting any work and read what changed (the other person's commits, docs, design), then build on it. After every change, commit and push without waiting to be asked. Docs and design go straight to `main`; once code starts (task 0.4), code follows the branch and PR flow in `docs/CONTRIBUTING.md`, and the push is to the branch.
 - User-facing text in Palestinian Arabic (screens may use clear Modern Standard Arabic); code, names and comments in English.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
