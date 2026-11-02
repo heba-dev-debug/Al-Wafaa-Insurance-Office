@@ -169,7 +169,15 @@ npm run db:types                              # 5. الأنواع لـ lib/datab
 ```
 
 - **ما بتعدّل migration قديم انرفع.** اعمل واحد جديد.
-- **كل جدول جديد:** `audit_trigger`، بدون `delete`، أرشفة، RLS، وفهارس (D-16، D-17، D-35).
+- **كل جدول جديد:** `audit_trigger`، بدون `delete`، أرشفة، RLS، وفهارس (D-16، D-17، D-35). **سطر واحد بيعمل أغلبها** بعد `create table` مباشرة:
+  ```sql
+  select public.setup_data_table('public.customers');
+  -- وإذا في أعمدة حساسة ما بدها تبين بسجل التعديلات (D-28):
+  select public.setup_data_table('public.customer_identities', array['number_enc', 'number_hash']);
+  ```
+  بيتأكد إن الأعمدة الأساسية موجودة (`id`، `created_at/by`، `updated_at/by`، و `archived_at/by` و `archive_reason` إذا الجدول بينأرشف)، بيشغّل RLS، بيسحب `delete`، وبيركّب: مين وإيمتى، سجل التعديلات، ومنع الحذف. **الـ policies والـ `grant` والفهارس بتضل عليكِ** بنفس الـ migration.
+- **الصلاحيات بالـ policies:** `public.has_permission('customers')`، و `public.staff_role()` إذا لازم تفرّقي بين الأدوار (مثلًا followup بيقرأ العملاء بس). والأرشفة من الكود: `select public.archive_record('public.customers', id, 'السبب')`.
+- **الاختبارات:** `npm run test:db` بيشغّل كل الـ migrations على Postgres جوّا Node (PGlite، بدون Docker)، وبيجرّب كل دور. الملفات بـ `tests/db/`، والمساعدات (`addStaff`، `as`، `asService`) بـ `tests/db/harness.mjs`.
 - **كل migration فيه صلاحيات** لازم ينجرب بكل دور، مش بس owner.
 - **قبل أي migration على الإنتاج بعد ما تدخل بيانات حقيقية:** نسخة احتياطية يدوية ([BACKUP.md](BACKUP.md) القسم 6).
 
