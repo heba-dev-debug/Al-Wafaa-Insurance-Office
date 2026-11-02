@@ -1,6 +1,7 @@
 import "server-only";
 
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { cache } from "react";
 
 import type { Permission, StaffRole, StaffViewer, Viewer } from "@/lib/queries/types";
@@ -26,6 +27,8 @@ const STEP_PAGE: Record<Exclude<SignInStep, "in">, string> = {
 
 // Once per request, however many components ask.
 const readSession = cache(async (): Promise<{ step: SignInStep; viewer: StaffViewer | null }> => {
+  // Always per request: checking the token reads the clock, which Next.js won't prerender.
+  await connection();
   const supabase = await createClient();
   const { data: claims } = await supabase.auth.getClaims();
   if (!claims?.claims) return { step: "signed_out", viewer: null };

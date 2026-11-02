@@ -27,7 +27,8 @@ function minutesText(n: number) {
 }
 
 function locked(until: string): ActionResult<never> {
-  const minutes = Math.max(1, Math.ceil((Date.parse(until) - Date.now()) / 60_000));
+  // Capped at 15: the server's clock and the database's can differ by a few seconds.
+  const minutes = Math.min(15, Math.max(1, Math.ceil((Date.parse(until) - Date.now()) / 60_000)));
   return {
     ok: false,
     error: {
