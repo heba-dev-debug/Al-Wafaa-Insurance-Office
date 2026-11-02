@@ -8,8 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "db:new": "supabase migration new",
-    "db:push": "supabase db push",
-    "db:types": "supabase gen types typescript --linked --schema public > lib/database.types.ts"
+    "db:push": "supabase db push --remote",
+    "db:types": "supabase gen types --lang=typescript --schema public --remote > lib/database.types.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
