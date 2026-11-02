@@ -46,6 +46,53 @@
 
 ---
 
+## إعداد Supabase خطوة بخطوة (0.3)
+
+بقعدة وحدة مع المكتب، **من حساب المكتب**. كل كلمة سر أو مفتاح بيطلع: **عالخزنة فورًا**، ولا مرة بالشات أو بملف.
+
+**1. الحساب والمنظمة**
+1. على [supabase.com/dashboard](https://supabase.com/dashboard): **Sign up** بإيميل المكتب (D-07). وبعدها فعّلوا **التحقق بخطوتين** من إعدادات الحساب.
+2. **New organization**، والاسم: `مكتب الوفاء للتأمين`. الخطة **Free** للتطوير، وبتصير Pro بالإطلاق (D-07، 11.1).
+3. من **Team**: **Invite member** لـ A و B، والدور **Owner** (D-44). كل وحدة بتقبل الدعوة من إيميلها وبتفعّل التحقق بخطوتين.
+
+**2. المشروع**
+1. **New project** جوّا المنظمة:
+   - **Name:** `al-wafaa`
+   - **Database password:** زر **Generate**، وبعدها **انسخوها عالخزنة قبل أي إشي** (اسمها بالخزنة: `Supabase DB password`)
+   - **Region: Central EU (Frankfurt)** (D-02). ⚠️ **ما بتتغيّر بعدين**، فتأكدوا منها قبل الإنشاء
+2. استنوا لحد ما المشروع يجهز (دقيقتين تقريبًا).
+
+**3. إعدادات لازم تتغيّر من أول يوم**
+- **Authentication ← Sign In / Providers:** طفّوا **Allow new users to sign up**. الموظفين بيضيفهم المدير بس (D-25). وإذا ضلّت مفتوحة، أي حدا بيقدر يعمل حساب.
+- **Authentication ← URL Configuration:** **Site URL** = `http://localhost:3000` هلأ، وبيتغيّر للدومين بالإطلاق (11.4).
+
+**4. المفاتيح عالخزنة**
+
+من **Project Settings ← API Keys**، وكل واحد بسطر لحاله بالخزنة:
+
+| بالخزنة | بـ `.env.local` | سري؟ |
+|---|---|---|
+| Project URL | `NEXT_PUBLIC_SUPABASE_URL` | لأ |
+| Publishable key (`sb_publishable_…`) | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | لأ (RLS بيحمي) |
+| **Secret key** (`sb_secret_…`) | `SUPABASE_SECRET_KEY` | **⛔ آه، بيتخطى RLS** |
+| Project ref (من الرابط: `supabase.com/dashboard/project/<ref>`) | (للـ CLI بس) | لأ |
+
+**5. على جهاز كل وحدة**
+```bash
+cp .env.example .env.local
+```
+وعبّوا الثلاث قيم من الخزنة بـ `.env.local`. بعدين:
+```bash
+npx supabase login
+```
+(بيفتح المتصفح، وكل وحدة بتوافق من حسابها على Supabase). وبعدها:
+```bash
+npx supabase link --project-ref <ref>
+```
+(بيسأل عن **Database password** من الخزنة). وبعدين `npm run dev`، و**التحذير "Missing settings" بيختفي من الـ terminal**.
+
+---
+
 ## التطوير: مشروع Supabase واحد مشترك
 
 - **الاثنتين بتشتغلوا على نفس مشروع Supabase** على النت (D-06). ما في داعي كل وحدة تشغّل قاعدة على جهازها.
