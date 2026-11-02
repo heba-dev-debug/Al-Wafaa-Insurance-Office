@@ -150,12 +150,21 @@ docs: update plan phase 5
 
 > **القاعدة الذهبية:** ما في تعديل يدوي على الجداول من لوحة Supabase. كل تعديل بملف migration.
 
+**أول مرة على جهازك** (مرة وحدة بس): الـ CLI بينزل مع `npm install`. بعدها:
+```bash
+npx supabase login                                      # بيفتح المتصفح، ادخلي بحسابك
+npx supabase link --project-ref ptmmpkxvxubrsggkytgm    # مشروع wafaa، وبيطلب باسوورد القاعدة من الخزنة
+```
+رقم المشروع مش سرّ (موجود برابط المشروع). الباسوورد سرّ: بالخزنة بس.
+
+**مشروع Supabase نفسه** (للتوثيق): Frankfurt، Data API شغّال، "Automatically expose new tables" **مطفي**، و"Enable automatic RLS" **شغّال**. يعني كل جدول أو دالة جديدة لازم الـ migration يعطيها صلاحية (`grant`) بإيده، وإلا ما بتبين للتطبيق.
+
 ```bash
 npx supabase migration new add_something      # 1. ملف جديد
 # 2. اكتب الـ SQL بالملف تحت supabase/migrations/
 npm run test:db                               # 3. جرّبه محليًا
-npx supabase db push                          # 4. طبّقه
-npx supabase gen types typescript --linked --schema public > lib/database.types.ts   # 5. الأنواع
+npm run db:push                               # 4. طبّقه على المشروع (بعد الدمج على main بس، D-06)
+npm run db:types                              # 5. الأنواع لـ lib/database.types.ts
 # 6. commit للـ migration والأنواع والاختبار مع بعض
 ```
 
