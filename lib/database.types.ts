@@ -61,6 +61,47 @@ export type Database = {
           },
         ]
       }
+      login_events: {
+        Row: {
+          at: string
+          id: number
+          ip: string | null
+          login: string
+          reason: string
+          staff_id: string | null
+          success: boolean
+          user_agent: string | null
+        }
+        Insert: {
+          at?: string
+          id?: never
+          ip?: string | null
+          login: string
+          reason: string
+          staff_id?: string | null
+          success: boolean
+          user_agent?: string | null
+        }
+        Update: {
+          at?: string
+          id?: never
+          ip?: string | null
+          login?: string
+          reason?: string
+          staff_id?: string | null
+          success?: boolean
+          user_agent?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "login_events_staff_id_fkey"
+            columns: ["staff_id"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       office_settings: {
         Row: {
           address: string | null
@@ -149,7 +190,6 @@ export type Database = {
           extra_permissions: string[]
           id: string
           is_active: boolean
-          last_login_at: string | null
           mfa_required: boolean
           name: string
           phone: string | null
@@ -172,7 +212,6 @@ export type Database = {
           extra_permissions?: string[]
           id?: string
           is_active?: boolean
-          last_login_at?: string | null
           mfa_required?: boolean
           name: string
           phone?: string | null
@@ -195,7 +234,6 @@ export type Database = {
           extra_permissions?: string[]
           id?: string
           is_active?: boolean
-          last_login_at?: string | null
           mfa_required?: boolean
           name?: string
           phone?: string | null
@@ -259,15 +297,53 @@ export type Database = {
       }
       has_permission: { Args: { p: string }; Returns: boolean }
       is_e164: { Args: { p: string }; Returns: boolean }
+      login_key: { Args: { p_login: string }; Returns: string }
+      login_locked_until: {
+        Args: { p_login: string; p_staff?: string }
+        Returns: string
+      }
       my_permissions: { Args: never; Returns: string[] }
+      my_sign_in_state: {
+        Args: never
+        Returns: {
+          can_sign_in: boolean
+          mfa_required: boolean
+          name: string
+          role: string
+          staff_id: string
+          username: string
+        }[]
+      }
       normalize_ar: { Args: { p: string }; Returns: string }
       normalize_phone: { Args: { p: string }; Returns: string }
       normalize_plate: { Args: { p: string }; Returns: string }
+      record_sign_in: {
+        Args: {
+          p_ip?: string
+          p_login: string
+          p_reason: string
+          p_staff: string
+          p_success: boolean
+          p_user_agent?: string
+        }
+        Returns: string
+      }
       role_permissions: { Args: { p_role: string }; Returns: string[] }
       setup_data_table: {
         Args: { p_hidden?: string[]; p_table: unknown }
         Returns: undefined
       }
+      sign_in_lookup: {
+        Args: { p_login: string }
+        Returns: {
+          auth_email: string
+          can_sign_in: boolean
+          locked_until: string
+          mfa_required: boolean
+          staff_id: string
+        }[]
+      }
+      staff_auth_email: { Args: { p_staff: string }; Returns: string }
       staff_role: { Args: never; Returns: string }
       today_hebron: { Args: never; Returns: string }
     }
