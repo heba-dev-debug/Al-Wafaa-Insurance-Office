@@ -106,7 +106,7 @@
 | # | المهمة | مين | الحالة |
 |---|---|---|---|
 | 1.1 | migration: `office_settings`، `staff` (الدور والصلاحيات الإضافية)، `has_permission()`، والإضافات (`pgcrypto`، `pg_trgm`، `btree_gist`، `pg_cron`) | A | 🔄 |
-| 1.2 | migration: `normalize_ar()`، `normalize_phone()`، `normalize_plate()` + اختباراتهم (D-13، D-34) | A | ⬜ |
+| 1.2 | migration: `normalize_ar()`، `normalize_phone()`، `normalize_plate()` + اختباراتهم (D-13، D-34) | A | 🔄 |
 | 1.10 | migration **سجل التعديلات**: `audit_log` + trigger عام على كل الجداول، append-only (D-17) | A | ⬜ |
 | 1.12 | الأرشفة بدل الحذف على كل الجداول (`archived_at`…)، وسحب صلاحية `delete` (D-16) | A | ⬜ |
 | 1.15 | توليد الأنواع `lib/database.types.ts` | A | ⬜ |
