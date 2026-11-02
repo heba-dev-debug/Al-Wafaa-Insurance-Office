@@ -163,8 +163,8 @@ npx supabase link --project-ref ptmmpkxvxubrsggkytgm    # مشروع wafaa، و�
 npx supabase migration new add_something      # 1. ملف جديد
 # 2. اكتب الـ SQL بالملف تحت supabase/migrations/
 npm run test:db                               # 3. جرّبه محليًا
-npx supabase db push                          # 4. طبّقه
-npx supabase gen types typescript --linked --schema public > lib/database.types.ts   # 5. الأنواع
+npm run db:push                               # 4. طبّقه على المشروع (بعد الدمج على main بس، D-06)
+npm run db:types                              # 5. الأنواع لـ lib/database.types.ts
 # 6. commit للـ migration والأنواع والاختبار مع بعض
 ```
 
