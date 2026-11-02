@@ -12,7 +12,7 @@ import { SEEN_COOKIE, SESSION_ONLY_COOKIE, seenCookieOptions, withSessionLifetim
 // permissions) is requireStaff() on the page and in every server action, and RLS in the database.
 
 // Pages anyone may open. Everything else needs a signed-in session.
-const PUBLIC_PATHS = [/^\/$/, /^\/login(\/|$)/, /^\/activate(\/|$)/, /^\/r\//, /^\/c\//, /^\/dev(\/|$)/];
+const PUBLIC_PATHS = [/^\/$/, /^\/login(\/|$)/, /^\/logout$/, /^\/activate(\/|$)/, /^\/r\//, /^\/c\//, /^\/dev(\/|$)/];
 
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });

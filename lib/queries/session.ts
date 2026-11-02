@@ -19,7 +19,7 @@ export type SignInStep =
 
 const STEP_PAGE: Record<Exclude<SignInStep, "in">, string> = {
   signed_out: "/login",
-  disabled: "/login/out?reason=disabled",
+  disabled: "/logout?reason=disabled",
   mfa: "/login/verify",
   mfa_setup: "/login/setup",
 };
