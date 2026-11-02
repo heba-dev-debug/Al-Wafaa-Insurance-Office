@@ -2,6 +2,7 @@ import "server-only";
 
 import { createClient } from "@supabase/supabase-js";
 
+import type { Database } from "@/lib/database.types";
 import { requireEnv } from "@/lib/env";
 
 // Supabase with the secret key: bypasses RLS completely. Server only ("server-only" stops
@@ -10,7 +11,7 @@ import { requireEnv } from "@/lib/env";
 // Never for normal reads or writes.
 
 export function createAdminClient() {
-  return createClient(requireEnv("NEXT_PUBLIC_SUPABASE_URL"), requireEnv("SUPABASE_SECRET_KEY"), {
+  return createClient<Database>(requireEnv("NEXT_PUBLIC_SUPABASE_URL"), requireEnv("SUPABASE_SECRET_KEY"), {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
   });
 }

@@ -75,8 +75,8 @@
 | 0.3 | المكتب بيعمل حسابات Supabase و Cloudflare بإيميله، **وبيضيف A و B أعضاء**، والخزنة المشتركة للأسرار (D-44، [ACCOUNTS.md](ACCOUNTS.md)). مشروع Supabase بمنطقة **Frankfurt** (D-02) | المكتب+A | 🔄 (مشروع `wafaa` بـ Frankfurt جاهز، و B مدعوّة Owner. لسا: نقله لإيميل المكتب) |
 | 0.4 | مشروع Next.js 16 (TypeScript، App Router، Tailwind v4، ESLint)، `<html lang="ar" dir="rtl">`، وصفحة مؤقتة | A | ✅ (#2) |
 | 0.5 | الـ theme: ألوان وخط (IBM Plex Sans Arabic) ومسافات من `design/base.css` لـ `app/globals.css` | B | ✅ (#2) |
-| 0.6 | ربط Supabase: `lib/supabase/` (client، server، admin)، `middleware.ts`، و `.env.example` | A | 🔄 |
-| 0.7 | Supabase CLI: `supabase init` و `supabase link` | A | 🔄 |
+| 0.6 | ربط Supabase: `lib/supabase/` (client، server، admin)، `middleware.ts`، و `.env.example` | A | ✅ (#12) |
+| 0.7 | Supabase CLI: `supabase init` و `supabase link` | A | ✅ (#13) |
 | 0.8 | Cloudflare Workers + OpenNext: الإعداد و `deploy.yml` (يدوي). **النشر نفسه مؤجّل** (D-09، 11.0) | A | ⬜ |
 | 0.9 | Labels (`task`، `request`، `bug`، `needs-backend`، `needs-frontend`، `contract-change`، `money`، `data`) + Issue لكل مهمة + GitHub Project | A+B | ⬜ |
 | 0.10 | الفحص التلقائي (`ci.yml`): lint، types، اختبارات القاعدة، build (يدوي لحد الإطلاق) | A | ⬜ |
@@ -105,11 +105,11 @@
 
 | # | المهمة | مين | الحالة |
 |---|---|---|---|
-| 1.1 | migration: `office_settings`، `staff` (الدور والصلاحيات الإضافية)، `has_permission()`، والإضافات (`pgcrypto`، `pg_trgm`، `btree_gist`، `pg_cron`) | A | 🔄 |
-| 1.2 | migration: `normalize_ar()`، `normalize_phone()`، `normalize_plate()` + اختباراتهم (D-13، D-34) | A | 🔄 |
-| 1.10 | migration **سجل التعديلات**: `audit_log` + trigger عام على كل الجداول، append-only (D-17) | A | 🔄 |
-| 1.12 | الأرشفة بدل الحذف على كل الجداول (`archived_at`…)، وسحب صلاحية `delete` (D-16) | A | 🔄 |
-| 1.15 | توليد الأنواع `lib/database.types.ts` | A | ⬜ |
+| 1.1 | migration: `office_settings`، `staff` (الدور والصلاحيات الإضافية)، `has_permission()`، والإضافات (`pgcrypto`، `pg_trgm`، `btree_gist`، `pg_cron`) | A | ✅ (#14) |
+| 1.2 | migration: `normalize_ar()`، `normalize_phone()`، `normalize_plate()` + اختباراتهم (D-13، D-34) | A | ✅ (#18) |
+| 1.10 | migration **سجل التعديلات**: `audit_log` + trigger عام على كل الجداول، append-only (D-17) | A | ✅ (#16) |
+| 1.12 | الأرشفة بدل الحذف على كل الجداول (`archived_at`…)، وسحب صلاحية `delete` (D-16) | A | ✅ (#17) |
+| 1.15 | توليد الأنواع `lib/database.types.ts` | A | 🔄 |
 | 3.1 | الدخول الحقيقي: اسم المستخدم أو الإيميل + كلمة السر، التوقيف بعد 5 محاولات، وتسجيل المحاولات (D-26) | A | ⬜ |
 | 3.2 | التحقق بخطوتين (تطبيق المصادقة): إجباري للمدير، والشاشات | A | ⬜ |
 | 3.3 | حماية كل الشاشات: `middleware.ts`، `getStaff()`، `requirePermission()` | A | ⬜ |
