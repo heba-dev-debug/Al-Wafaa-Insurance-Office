@@ -1,6 +1,8 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+import type { Database } from "@/lib/database.types";
+
 // Keeps the staff session alive: on every request, refreshes the Supabase token if it
 // expired and passes the new cookies on to the page and back to the browser.
 // Guarding the staff pages (redirect to /login) comes with task 3.3.
@@ -13,7 +15,7 @@ export async function updateSession(request: NextRequest) {
   // Missing settings: let the page load and show its clear message (task 0.11).
   if (!url || !key) return response;
 
-  const supabase = createServerClient(url, key, {
+  const supabase = createServerClient<Database>(url, key, {
     cookies: {
       getAll() {
         return request.cookies.getAll();
