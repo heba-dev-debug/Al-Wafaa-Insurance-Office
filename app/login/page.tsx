@@ -1,13 +1,23 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { AuthLayout } from "@/components/staff/auth/AuthLayout";
-import { LoginView } from "@/components/staff/auth/LoginView";
+import { LoginView, type LoginNotice } from "@/components/staff/auth/LoginView";
 
 export const metadata: Metadata = { title: "تسجيل الدخول · مكتب الوفاء" };
 
-export default function Page() {
+export default function Page({ searchParams }: PageProps<"/login">) {
   return (
     <AuthLayout>
-      <LoginView />
+      {/* The form shows at once; the "why you were signed out" note follows from the URL. */}
+      <Suspense fallback={<LoginView />}>
+        <WithNotice searchParams={searchParams} />
+      </Suspense>
     </AuthLayout>
   );
+}
+
+async function WithNotice({ searchParams }: Pick<PageProps<"/login">, "searchParams">) {
+  const { reason } = await searchParams;
+  const notice: LoginNotice = reason === "idle" || reason === "disabled" ? reason : null;
+  return <LoginView notice={notice} />;
 }

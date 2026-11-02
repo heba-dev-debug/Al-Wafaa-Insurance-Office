@@ -6,8 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/Button";
 import { Field, inputClass } from "@/components/Field";
-// Swap for "@/lib/actions/auth" when two-step sign-in is ready (3.2).
-import { verifyMfa } from "@/lib/mocks/auth";
+import { verifyMfa } from "@/lib/actions/auth";
 
 const toLatinDigits = (s: string) =>
   s.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660)).replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0));

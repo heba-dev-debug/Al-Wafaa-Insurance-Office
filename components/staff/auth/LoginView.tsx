@@ -7,12 +7,16 @@ import { Button } from "@/components/Button";
 import { CheckboxField, Field, TextField, inputClass } from "@/components/Field";
 import { Note } from "@/components/Note";
 import type { ActionErrorCode } from "@/lib/actions/types";
-// Swap for "@/lib/actions/auth" when sign-in is ready (3.1).
-import { signIn } from "@/lib/mocks/auth";
+import { signIn } from "@/lib/actions/auth";
 
 type ServerError = { code: ActionErrorCode; message: string } | null;
 
-export function LoginView() {
+const NEXT_PAGE = { mfa: "/login/verify", mfa_setup: "/login/setup", done: "/today" } as const;
+
+/** Why the last session ended, when the system ended it (from /login?reason=…). */
+export type LoginNotice = "idle" | "disabled" | null;
+
+export function LoginView({ notice = null }: { notice?: LoginNotice }) {
   const router = useRouter();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -36,7 +40,7 @@ export function LoginView() {
     setServerError(null);
     const result = await signIn({ username, password, remember });
     if (result.ok) {
-      router.push(result.data.next === "mfa" ? "/login/verify" : "/today");
+      router.push(NEXT_PAGE[result.data.next]);
       return;
     }
     setPending(false);
@@ -54,6 +58,12 @@ export function LoginView() {
       </div>
 
       {serverError && <ServerNote error={serverError} />}
+      {!serverError && notice === "idle" && <Note tone="info">طلعت من النظام لأنه مرّ 12 ساعة بدون استعمال. ادخل من جديد.</Note>}
+      {!serverError && notice === "disabled" && (
+        <Note tone="danger" title="الحساب معطّل">
+          هاد الحساب موقوف من المدير. بس المدير بيقدر يرجّعه.
+        </Note>
+      )}
 
       <TextField
         label="اسم المستخدم أو الإيميل"
