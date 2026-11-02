@@ -76,7 +76,7 @@
 | 0.4 | مشروع Next.js 16 (TypeScript، App Router، Tailwind v4، ESLint)، `<html lang="ar" dir="rtl">`، وصفحة مؤقتة | A | ✅ (#2) |
 | 0.5 | الـ theme: ألوان وخط (IBM Plex Sans Arabic) ومسافات من `design/base.css` لـ `app/globals.css` | B | ✅ (#2) |
 | 0.6 | ربط Supabase: `lib/supabase/` (client، server، admin)، `middleware.ts`، و `.env.example` | A | 🔄 |
-| 0.7 | Supabase CLI: `supabase init` و `supabase link` | A | ⬜ |
+| 0.7 | Supabase CLI: `supabase init` و `supabase link` | A | 🔄 |
 | 0.8 | Cloudflare Workers + OpenNext: الإعداد و `deploy.yml` (يدوي). **النشر نفسه مؤجّل** (D-09، 11.0) | A | ⬜ |
 | 0.9 | Labels (`task`، `request`، `bug`، `needs-backend`، `needs-frontend`، `contract-change`، `money`، `data`) + Issue لكل مهمة + GitHub Project | A+B | ⬜ |
 | 0.10 | الفحص التلقائي (`ci.yml`): lint، types، اختبارات القاعدة، build (يدوي لحد الإطلاق) | A | ⬜ |
