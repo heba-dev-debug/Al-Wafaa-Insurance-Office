@@ -9,7 +9,8 @@ export const TZ = "Asia/Hebron"; // D-12
 const CURRENCY: Record<Money["currency"], { symbol: string; before: boolean; decimals: number }> = {
   ILS: { symbol: "₪", before: true, decimals: 2 },
   USD: { symbol: "$", before: true, decimals: 2 },
-  JOD: { symbol: "د.أ", before: false, decimals: 3 },
+  // Two decimals like the database (numeric(14,2), D-15), not the dinar's three fils.
+  JOD: { symbol: "د.أ", before: false, decimals: 2 },
 };
 
 /** "1250.5" → "1,250.50". Works on the string, so big amounts keep every digit. */
@@ -57,7 +58,7 @@ export function parseAmountInput(text: string, decimals = 2): AmountInput {
   return { ok: true, value: `${whole}.${frac.padEnd(decimals, "0")}` };
 }
 
-/** { "1250.00", ILS } → "₪ 1,250.00"; JOD → "1,250.000 د.أ". */
+/** { "1250.00", ILS } → "₪ 1,250.00"; JOD → "1,250.00 د.أ". */
 export function formatMoney(money: Money, { compact = false } = {}): string {
   const c = CURRENCY[money.currency];
   const n = formatAmount(money.amount, c.decimals, compact);

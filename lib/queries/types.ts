@@ -82,3 +82,86 @@ export type CustomerForEdit = Omit<CustomerInput, "identity"> & {
 };
 
 export type ReferralSource = { id: string; name: string };
+
+// --- Money (A, 5.1-5.4). Amounts are text from the database, never JS numbers (D-15) ---
+
+export type ReceivableStatus = "unpaid" | "partial" | "paid" | "overdue";
+export type ReceivableFilter = "open" | "overdue" | "partial" | "unpaid" | "paid" | "all";
+export type ReceivableSort = "due" | "remaining" | "number";
+export type PaymentMethod = "cash" | "transfer" | "cheque" | "card";
+
+export type ReceivableRow = {
+  id: string;
+  number: string;
+  customer: { id: string; number: string; name: string };
+  description: string;
+  due: Money;
+  paid: Money;
+  remaining: Money;
+  dueOn: string;
+  status: ReceivableStatus;
+  overdueDays: number | null;
+};
+
+export type FinanceStats = {
+  currency: Money["currency"];
+  open: Money;
+  openCount: number;
+  overdue: Money;
+  overdueCustomers: number;
+  dueThisWeek: Money;
+  collectedThisMonth: Money;
+  paymentsToday: number;
+};
+
+export type OpenReceivable = {
+  id: string;
+  number: string;
+  description: string;
+  due: Money;
+  remaining: Money;
+  dueOn: string;
+  status: ReceivableStatus;
+  overdueDays: number | null;
+};
+
+export type LedgerOption = { id: string; number: number; label: string | null };
+
+export type PaymentInput = {
+  customerId: string;
+  amount: string; // "700.00", from parseAmountInput
+  currency: Money["currency"];
+  method: PaymentMethod;
+  methodDetails?: { chequeNo?: string; bank?: string; dueOn?: string; reference?: string };
+  paidAt?: string | null; // "2026-10-20T11:05", wall-clock time in Palestine; empty = now
+  receivableId?: string | null; // one receivable; empty = oldest due first
+  payer?: { kind: "customer" } | { kind: "other"; name: string; relation?: string | null; phone?: string | null };
+  asCredit?: boolean;
+  note?: string | null;
+  paperRef?: { ledgerId: string; page: number; line?: number | null; receiptNo?: string | null } | null;
+};
+
+export type PaymentPreview = {
+  remainingBefore: Money;
+  remainingAfter: Money;
+  credit: Money;
+  allocations: { receivableId: string; number: string; amount: Money; remainingAfter: Money }[];
+};
+
+export type PaymentDetail = {
+  id: string;
+  number: string;
+  amount: Money;
+  method: PaymentMethod;
+  methodDetails: Record<string, string>;
+  paidAt: string;
+  payer: { kind: "customer" } | { kind: "other"; name: string; relation: string | null; phone: string | null };
+  isCredit: boolean;
+  note: string | null;
+  customer: { id: string; number: string; name: string };
+  receivedBy: string | null;
+  allocations: { receivableId: string; number: string; description: string; amount: Money; remainingNow: Money }[];
+  paperRef: { ledgerNumber: number; ledgerLabel: string | null; page: number; line: number | null; receiptNo: string | null } | null;
+  reversal: { reason: string; at: string; by: string | null } | null;
+  customerRemaining: Money;
+};
