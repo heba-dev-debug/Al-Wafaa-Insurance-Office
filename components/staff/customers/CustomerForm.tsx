@@ -253,7 +253,8 @@ export function CustomerForm({ customer, sources }: { customer?: CustomerForEdit
         </FormActions>
       </form>
 
-      <aside className="flex min-w-0 flex-[1_1_300px] flex-col gap-4">
+      {/* Above the form when the screen is too narrow for both side by side, so it is never missed. */}
+      <aside className="order-first flex min-w-0 flex-[1_1_300px] flex-col gap-4 xl:order-none">
         <SimilarCustomers
           similar={shownSimilar}
           mustDecide={mustDecide}

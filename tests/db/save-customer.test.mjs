@@ -143,3 +143,18 @@ describe("editing a customer", () => {
     assert.equal(res.code, "not_found");
   });
 });
+
+describe("editing checks only what changed", () => {
+  test("a match accepted when adding doesn't stop later edits; a new matching phone still does", async () => {
+    const other = await save(office, { full_name: "صاحب الرقم الأصلي", phones: [{ phone: "0599777001" }] });
+    const mine = await save(office, { full_name: "شخص بنفس الرقم", phones: [{ phone: "0599777001" }] }, true);
+    assert.equal(mine.ok, true);
+    const edit = await save(office, { id: mine.id, full_name: "شخص بنفس الرقم معدّل", phones: [{ phone: "0599777001" }] });
+    assert.equal(edit.ok, true, "the same phone, already accepted, doesn't stop the edit");
+    const third = await save(office, { full_name: "ثالث", phones: [{ phone: "0599777002" }] });
+    const clash = await save(office, { id: mine.id, full_name: "شخص بنفس الرقم معدّل", phones: [{ phone: "0599777001" }, { phone: "0599777002" }] });
+    assert.equal(clash.code, "duplicate_customer");
+    assert.deepEqual(clash.similar.map((s) => s.id), [third.id]);
+    assert.ok(other.ok);
+  });
+});
