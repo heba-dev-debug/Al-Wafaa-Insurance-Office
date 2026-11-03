@@ -165,7 +165,7 @@
 
 | # | المهمة | مين | الحالة |
 |---|---|---|---|
-| 1.7 | migration **المالية**: `receivables`، `payments`، `payment_allocations`، `payment_reversals`، `cash_closings`، view `receivable_balances`، وtriggers بترفض تعديل وحذف الدفعات (D-15، D-39) | A | ⬜ |
+| 1.7 | migration **المالية**: `receivables`، `payments`، `payment_allocations`، `payment_reversals`، `cash_closings`، view `receivable_balances`، وtriggers بترفض تعديل وحذف الدفعات (D-15، D-39) | A | 🔄 (#32) |
 | 5.1 | **الذمم:** الأرقام، القائمة، الفلاتر، الترتيب حسب الاستحقاق والمبلغ | A | ⬜ |
 | 5.2 | **تسجيل دفعة:** الذمة أو التوزيع، المبلغ، العملة، الطريقة وتفاصيلها، **مين دفع** (العميل أو شخص ثاني)، المرجع الورقي، صورة السند، و**الملخص قبل الحفظ** | A | ⬜ |
 | 5.3 | **الوصل للطباعة** بعد الدفعة | A | ⬜ |
