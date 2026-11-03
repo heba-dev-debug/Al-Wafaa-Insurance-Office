@@ -3,8 +3,11 @@ import { useId, type ComponentProps, type ReactNode } from "react";
 // Form fields (task 2.3). Each one has a label, an optional hint and an error under it.
 // The form decides when to show the error: after the person leaves the field, or on submit.
 
-export const inputClass =
-  "min-h-[46px] w-full min-w-0 rounded-control border border-field-border bg-card px-3.5 text-[14.5px] text-text placeholder:text-muted focus:outline-2 focus:outline-offset-1 focus:outline-gold disabled:cursor-not-allowed disabled:bg-table-head disabled:text-muted aria-invalid:border-danger";
+// Without a width, for boxes that sit side by side (PhoneInput); inputClass adds w-full.
+export const inputBaseClass =
+  "min-h-[46px] min-w-0 rounded-control border border-field-border bg-card px-3.5 text-[14.5px] text-text placeholder:text-muted focus:outline-2 focus:outline-offset-1 focus:outline-gold disabled:cursor-not-allowed disabled:bg-table-head disabled:text-muted aria-invalid:border-danger";
+
+export const inputClass = `${inputBaseClass} w-full`;
 
 export type FieldProps = {
   label: ReactNode;
