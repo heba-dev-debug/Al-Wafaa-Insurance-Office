@@ -787,6 +787,28 @@ export type Database = {
         Returns: undefined
       }
       current_staff_id: { Args: never; Returns: string }
+      customer_list: {
+        Args: {
+          p_dir?: string
+          p_filter?: string
+          p_page?: number
+          p_page_size?: number
+          p_q?: string
+          p_sort?: string
+        }
+        Returns: {
+          area: string
+          created_at: string
+          full_name: string
+          id: string
+          number: string
+          phone: string
+          referral: string
+          total: number
+          vehicles: number
+          whatsapp_consent: boolean
+        }[]
+      }
       effective_permissions: {
         Args: { p_extra: string[]; p_revoked: string[]; p_role: string }
         Returns: string[]

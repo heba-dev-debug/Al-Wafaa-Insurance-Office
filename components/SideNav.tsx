@@ -22,7 +22,7 @@ export function SideNav({
   const groups = visibleGroups(viewer.permissions);
 
   return (
-    <div className="flex h-full flex-col gap-[22px] bg-ink px-4 py-[26px] text-on-ink">
+    <div className="flex min-h-full flex-col gap-[22px] bg-ink px-4 py-[26px] text-on-ink">
       <Link href="/today" onClick={onNavigate} className="flex items-center gap-3 rounded-control px-2">
         <span className="flex size-11 items-center justify-center rounded-[12px] bg-ink-2 text-gold">
           <ShieldCheck className="size-[26px]" strokeWidth={1.7} aria-hidden="true" />
