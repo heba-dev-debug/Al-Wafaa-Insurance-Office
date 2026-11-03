@@ -340,9 +340,9 @@ export type RecordPaymentResult = { paymentId: string; number: string; remaining
 | الجدول | أهم الحقول |
 |---|---|
 | `receivables` | `number` (`R-…`)، `customer_id`، `policy_id` (اختياري)، `description`، **`amount`** (> 0)، `currency`، `due_on`، `responsible_staff_id`، `notes` |
-| `payments` | `number` (`P-…`)، `customer_id`، **`amount`** (> 0)، `currency`، `method`، `method_details jsonb` (رقم الشيك، البنك، رقم التحويل)، `paid_at` (≤ now)، `received_by`، **`payer_kind`** (`customer`/`other`)، **`payer_name`**، **`payer_relation`**، **`payer_phone`**، `is_credit`، `note`. **⛔ trigger بيرفض `update` و `delete`** |
+| `payments` | `number` (`P-…`)، `customer_id`، **`amount`** (> 0)، `currency`، `method`، `method_details jsonb` (رقم الشيك، البنك، رقم التحويل)، `paid_at` (≤ now)، `received_by`، **`payer_kind`** (`customer`/`other`)، **`payer_name`**، **`payer_relation`**، **`payer_phone`**، `is_credit`، **`replaces_payment_id`** (الدفعة المصحّحة اللي هاي بدالها)، `note`. **⛔ trigger بيرفض `update` و `delete`** |
 | `payment_allocations` | `payment_id`، `receivable_id`، `amount` (> 0). قيد: مجموع التوزيع = مبلغ الدفعة (إلا الرصيد)، ونفس العملة |
-| `payment_reversals` | `payment_id` (unique)، `reason` (إجباري)، `reversed_by`، `reversed_at`، `replacement_payment_id` |
+| `payment_reversals` | `payment_id` (unique)، `reason` (إجباري). مين صحّح ووقتيش = `created_by` و `created_at`. والبديل مربوط من `payments.replaces_payment_id` |
 | `cash_closings` | `staff_id`، `date`، `expected jsonb` (حسب الطريقة والعملة)، `counted jsonb`، `difference jsonb`، `note`. unique (`staff_id`، `date`)، وما بيتعدّل (D-39) |
 | view `receivable_balances` | لكل ذمة: `paid` = مجموع التوزيعات من دفعات **مش مصحّحة**، `remaining` = `amount − paid`، `status` محسوبة، `overdue_days` |
 | view `customer_balances` | لكل عميل وعملة: المستحق، المدفوع، المتبقي، الرصيد الزايد |
@@ -421,7 +421,7 @@ scheduled ──► ready ──► sent ──► delivered ──► read
 | `create_policy(...)` | البوليصة + الذمة (القسط) + المرجع الورقي + جدولة التنبيهات، بمعاملة وحدة |
 | `renew_policy(old_id, ...)` | الجديدة مربوطة، القديمة `renewed`، تنبيهات القديمة ومتابعاتها بتتسكّر |
 | `record_payment(...)` | بتفحص كل قواعد D-15، بتوزّع، بتربط المرجع، بترجع المتبقي، بمعاملة وحدة |
-| `reverse_payment(id, reason, replacement)` | القيد العكسي، والبديل إذا في |
+| `reverse_payment(id, reason)` | القيد العكسي. وللتصحيح مع دفعة صحيحة بنفس الخطوة: `record_payment(… p_replaces, p_replace_reason)` |
 | `customer_statement(customer_id, filters)` | الذمم والدفعات والتصحيحات كحركات مرتّبة بالوقت، مع **الرصيد التراكمي** (`sum() over (order by at)`) بدون الدفعات المصحّحة |
 | `close_cashbox(staff, date, counted)` | بتحسب المتوقع من الدفعات، بتحفظ الفرق، وما بتتعاد |
 | `generate_reminders(day)` | كل يوم (`pg_cron`): لكل وثيقة `active` بتنتهي حسب الجدول، بتعمل التنبيه والمتابعة (إذا مش موجودين)، وبتحسب الأولوية، وبتحوّل اللي ما ردّ |
