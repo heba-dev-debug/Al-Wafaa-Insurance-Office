@@ -381,6 +381,202 @@ export type Database = {
           },
         ]
       }
+      documents: {
+        Row: {
+          archive_reason: string | null
+          archived_at: string | null
+          archived_by: string | null
+          created_at: string
+          created_by: string | null
+          customer_id: string | null
+          file_name: string
+          id: string
+          mime: string
+          paper_ref_id: string | null
+          payment_id: string | null
+          personal_license_id: string | null
+          policy_id: string | null
+          receivable_id: string | null
+          size_bytes: number
+          storage_path: string
+          updated_at: string | null
+          updated_by: string | null
+          vehicle_license_id: string | null
+        }
+        Insert: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string | null
+          file_name: string
+          id?: string
+          mime: string
+          paper_ref_id?: string | null
+          payment_id?: string | null
+          personal_license_id?: string | null
+          policy_id?: string | null
+          receivable_id?: string | null
+          size_bytes: number
+          storage_path: string
+          updated_at?: string | null
+          updated_by?: string | null
+          vehicle_license_id?: string | null
+        }
+        Update: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string | null
+          file_name?: string
+          id?: string
+          mime?: string
+          paper_ref_id?: string | null
+          payment_id?: string | null
+          personal_license_id?: string | null
+          policy_id?: string | null
+          receivable_id?: string | null
+          size_bytes?: number
+          storage_path?: string
+          updated_at?: string | null
+          updated_by?: string | null
+          vehicle_license_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "documents_archived_by_fkey"
+            columns: ["archived_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "documents_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "documents_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "documents_paper_ref_id_fkey"
+            columns: ["paper_ref_id"]
+            isOneToOne: false
+            referencedRelation: "paper_refs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "documents_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "payments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "documents_receivable_id_fkey"
+            columns: ["receivable_id"]
+            isOneToOne: false
+            referencedRelation: "receivable_balances"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "documents_receivable_id_fkey"
+            columns: ["receivable_id"]
+            isOneToOne: false
+            referencedRelation: "receivables"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "documents_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ledgers: {
+        Row: {
+          archive_reason: string | null
+          archived_at: string | null
+          archived_by: string | null
+          created_at: string
+          created_by: string | null
+          ended_on: string | null
+          id: string
+          kind: string
+          label: string | null
+          notes: string | null
+          number: number
+          started_on: string | null
+          updated_at: string | null
+          updated_by: string | null
+        }
+        Insert: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          ended_on?: string | null
+          id?: string
+          kind: string
+          label?: string | null
+          notes?: string | null
+          number: number
+          started_on?: string | null
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Update: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          ended_on?: string | null
+          id?: string
+          kind?: string
+          label?: string | null
+          notes?: string | null
+          number?: number
+          started_on?: string | null
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ledgers_archived_by_fkey"
+            columns: ["archived_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ledgers_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ledgers_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       login_events: {
         Row: {
           at: string
@@ -490,6 +686,132 @@ export type Database = {
           },
           {
             foreignKeyName: "office_settings_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      paper_refs: {
+        Row: {
+          archive_reason: string | null
+          archived_at: string | null
+          archived_by: string | null
+          created_at: string
+          created_by: string | null
+          customer_id: string | null
+          entry_date: string | null
+          id: string
+          ledger_id: string
+          line: number | null
+          note: string | null
+          page: number
+          payment_id: string | null
+          personal_license_id: string | null
+          policy_id: string | null
+          receipt_no: string | null
+          receivable_id: string | null
+          updated_at: string | null
+          updated_by: string | null
+          vehicle_license_id: string | null
+        }
+        Insert: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string | null
+          entry_date?: string | null
+          id?: string
+          ledger_id: string
+          line?: number | null
+          note?: string | null
+          page: number
+          payment_id?: string | null
+          personal_license_id?: string | null
+          policy_id?: string | null
+          receipt_no?: string | null
+          receivable_id?: string | null
+          updated_at?: string | null
+          updated_by?: string | null
+          vehicle_license_id?: string | null
+        }
+        Update: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string | null
+          entry_date?: string | null
+          id?: string
+          ledger_id?: string
+          line?: number | null
+          note?: string | null
+          page?: number
+          payment_id?: string | null
+          personal_license_id?: string | null
+          policy_id?: string | null
+          receipt_no?: string | null
+          receivable_id?: string | null
+          updated_at?: string | null
+          updated_by?: string | null
+          vehicle_license_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "paper_refs_archived_by_fkey"
+            columns: ["archived_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "paper_refs_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "paper_refs_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "paper_refs_ledger_id_fkey"
+            columns: ["ledger_id"]
+            isOneToOne: false
+            referencedRelation: "ledgers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "paper_refs_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "payments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "paper_refs_receivable_id_fkey"
+            columns: ["receivable_id"]
+            isOneToOne: false
+            referencedRelation: "receivable_balances"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "paper_refs_receivable_id_fkey"
+            columns: ["receivable_id"]
+            isOneToOne: false
+            referencedRelation: "receivables"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "paper_refs_updated_by_fkey"
             columns: ["updated_by"]
             isOneToOne: false
             referencedRelation: "staff"
@@ -1218,6 +1540,10 @@ export type Database = {
         Returns: undefined
       }
       check_payment_total: { Args: { p_payment: string }; Returns: undefined }
+      check_receipt_free: {
+        Args: { p_except: string; p_ledger: string; p_receipt: string }
+        Returns: undefined
+      }
       current_staff_id: { Args: never; Returns: string }
       customer_list: {
         Args: {
@@ -1275,6 +1601,18 @@ export type Database = {
         Args: { p_login: string; p_staff?: string }
         Returns: string
       }
+      may_see_linked: {
+        Args: {
+          p_customer: string
+          p_paper_ref: string
+          p_payment: string
+          p_personal_license: string
+          p_policy: string
+          p_receivable: string
+          p_vehicle_license: string
+        }
+        Returns: boolean
+      }
       my_permissions: { Args: never; Returns: string[] }
       my_sign_in_state: {
         Args: never
@@ -1309,6 +1647,7 @@ export type Database = {
           p_method_details?: Json
           p_note?: string
           p_paid_at?: string
+          p_paper_ref?: Json
           p_payer?: Json
           p_preview?: boolean
           p_received_by?: string
@@ -1358,6 +1697,7 @@ export type Database = {
       }
       staff_auth_email: { Args: { p_staff: string }; Returns: string }
       staff_role: { Args: never; Returns: string }
+      tidy_receipt_no: { Args: { p: string }; Returns: string }
       today_hebron: { Args: never; Returns: string }
     }
     Enums: {
