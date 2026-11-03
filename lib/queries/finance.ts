@@ -9,10 +9,14 @@ import type {
   OpenReceivable,
   Page,
   PaymentDetail,
+  PaymentMethod,
   ReceivableFilter,
   ReceivableRow,
   ReceivableSort,
   ReceivableStatus,
+  StatementKindFilter,
+  StatementLine,
+  StatementTotals,
 } from "@/lib/queries/types";
 
 // Money: reading (A, 5.1-5.4). Writing is in lib/actions/finance.ts. Every amount stays text.
@@ -192,4 +196,79 @@ export async function getPayment(id: string): Promise<PaymentDetail | null> {
     reversal: d.reversal,
     customerRemaining: money(d.customer_remaining ?? "0.00", d.currency),
   };
+}
+
+type DbPaperRef = { ledger_number: number; page: number; line: number | null; receipt_no: string | null } | null;
+
+/** One page of a customer's statement (5.8): oldest first, the balance after each line from the database. */
+export async function getCustomerStatement(
+  customerId: string,
+  params: { kind?: StatementKindFilter; from?: string; to?: string; method?: PaymentMethod; page?: number },
+): Promise<Page<StatementLine>> {
+  await requirePermission("finance");
+  const page = Math.max(1, Math.floor(params.page ?? 1));
+  const pageSize = 100;
+  if (!UUID.test(customerId)) return { rows: [], total: 0, page, pageSize };
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("customer_statement", {
+    p_customer: customerId,
+    p_kind: params.kind ?? "all",
+    p_from: params.from || undefined,
+    p_to: params.to || undefined,
+    p_method: params.method || undefined,
+    p_page: page,
+    p_page_size: pageSize,
+  });
+  if (error) throw new Error(`customer_statement: ${error.message}`);
+  return {
+    rows: data.map((r) => {
+      const ref = r.paper_ref as DbPaperRef;
+      return {
+        id: r.id,
+        at: r.at,
+        kind: r.kind as StatementLine["kind"],
+        ref: r.ref,
+        description: r.description,
+        allocations: r.allocations,
+        debit: r.debit ? money(r.debit, r.currency) : null,
+        credit: r.credit ? money(r.credit, r.currency) : null,
+        balanceAfter: r.balance_after ? money(r.balance_after, r.currency) : null,
+        method: (r.method as PaymentMethod | null) ?? null,
+        methodDetails: (r.method_details as Record<string, string> | null) ?? null,
+        payer: !r.payer_kind
+          ? null
+          : r.payer_kind === "other"
+            ? { kind: "other", name: r.payer_name ?? "", relation: r.payer_relation }
+            : { kind: "customer" },
+        staff: r.staff_name,
+        reason: r.reason,
+        paperRef: ref ? { ledgerNumber: ref.ledger_number, page: ref.page, line: ref.line, receiptNo: ref.receipt_no } : null,
+        paymentId: r.payment_id,
+      };
+    }),
+    total: data.length ? Number(data[0].total) : 0,
+    page,
+    pageSize,
+  };
+}
+
+/** The statement's numbers, one row per currency the customer has used. */
+export async function getStatementTotals(customerId: string): Promise<StatementTotals[]> {
+  await requirePermission("finance");
+  if (!UUID.test(customerId)) return [];
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("customer_statement_totals", { p_customer: customerId });
+  if (error) throw new Error(`customer_statement_totals: ${error.message}`);
+  return data.map((t) => ({
+    currency: t.currency as Money["currency"],
+    due: money(t.due, t.currency),
+    paid: money(t.paid, t.currency),
+    remaining: money(t.remaining, t.currency),
+    credit: money(t.credit, t.currency),
+    balance: money(t.balance, t.currency),
+    payments: Number(t.payments),
+    reversals: Number(t.reversals),
+    firstPaymentAt: t.first_payment_at,
+    lastPaymentAt: t.last_payment_at,
+  }));
 }

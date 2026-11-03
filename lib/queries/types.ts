@@ -165,3 +165,39 @@ export type PaymentDetail = {
   reversal: { reason: string; at: string; by: string | null } | null;
   customerRemaining: Money;
 };
+
+// --- Customer statement (A, 5.8) ---
+
+export type StatementKindFilter = "all" | "payments" | "receivables" | "corrections";
+
+export type StatementLine = {
+  id: string;
+  at: string;
+  kind: "receivable" | "payment" | "reversed_payment" | "reversal";
+  ref: string; // "R-08102" or "P-28544"
+  description: string | null;
+  allocations: string | null; // "R-08102، R-08240": the receivables a payment went to
+  debit: Money | null; // owed (receivable)
+  credit: Money | null; // paid
+  balanceAfter: Money | null; // null for a reversed payment (it doesn't count)
+  method: PaymentMethod | null;
+  methodDetails: Record<string, string> | null;
+  payer: { kind: "customer" } | { kind: "other"; name: string; relation: string | null } | null;
+  staff: string | null;
+  reason: string | null;
+  paperRef: { ledgerNumber: number; page: number; line: number | null; receiptNo: string | null } | null;
+  paymentId: string | null;
+};
+
+export type StatementTotals = {
+  currency: Money["currency"];
+  due: Money;
+  paid: Money;
+  remaining: Money;
+  credit: Money;
+  balance: Money;
+  payments: number;
+  reversals: number;
+  firstPaymentAt: string | null;
+  lastPaymentAt: string | null;
+};

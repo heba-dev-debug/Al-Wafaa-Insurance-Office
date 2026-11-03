@@ -8,10 +8,10 @@ import { reversePayment } from "@/lib/actions/finance";
 
 // Print the receipt (5.3), and the correction for those with finance_correct (5.4).
 
-export function PrintButton() {
+export function PrintButton({ label = "اطبعي الوصل" }: { label?: string }) {
   return (
     <Button variant="primary" icon={<Printer className="size-4" aria-hidden="true" />} onClick={() => window.print()}>
-      اطبعي الوصل
+      {label}
     </Button>
   );
 }
