@@ -126,3 +126,17 @@ describe("who sees the list", () => {
     assert.equal((await list(office, { q: "سعيد" })).length, 0);
   });
 });
+
+describe("exact matches first", () => {
+  test("searching a customer number puts that customer first, before plates that contain it", async () => {
+    const id = await as(db, office, (tx) => one(tx, "insert into public.customers (full_name) values ('صاحب الرقم') returning id"));
+    const number = await one(db, "select number from public.customers where id = $1", [id]);
+    const digits = String(Number(number.slice(2)));
+    await as(db, office, (tx) =>
+      tx.query("insert into public.vehicles (customer_id, plate) values ($1, $2)", [ids.odeh, `9-${digits.padStart(4, "0")}-11`]),
+    );
+    const rows = await list(office, { q: digits });
+    assert.equal(rows[0].id, id);
+    assert.ok(rows.some((r) => r.id === ids.odeh), "the plate match is still there, after it");
+  });
+});
