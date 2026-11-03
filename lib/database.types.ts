@@ -817,6 +817,23 @@ export type Database = {
         Args: { p_number: string }
         Returns: string[]
       }
+      find_similar_customers: {
+        Args: {
+          p_exclude?: string
+          p_identity?: string
+          p_name?: string
+          p_phones?: string[]
+        }
+        Returns: {
+          area: string
+          full_name: string
+          id: string
+          number: string
+          phone: string
+          reason: string
+          score: number
+        }[]
+      }
       has_permission: { Args: { p: string }; Returns: boolean }
       identity_hash: { Args: { p_number: string }; Returns: string }
       identity_key: { Args: never; Returns: string }
@@ -856,6 +873,10 @@ export type Database = {
       }
       reveal_identity: { Args: { p_customer: string }; Returns: Json }
       role_permissions: { Args: { p_role: string }; Returns: string[] }
+      save_customer: {
+        Args: { p: Json; p_confirm_new?: boolean }
+        Returns: Json
+      }
       set_identity: {
         Args: { p_customer: string; p_number: string; p_type: string }
         Returns: string

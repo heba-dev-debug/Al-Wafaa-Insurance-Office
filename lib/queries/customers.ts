@@ -2,7 +2,7 @@ import "server-only";
 
 import { createClient } from "@/lib/supabase/server";
 import { requirePermission } from "@/lib/queries/session";
-import type { CustomerFilter, CustomerRow, CustomerSort, Page } from "@/lib/queries/types";
+import type { CustomerFilter, CustomerForEdit, CustomerRow, CustomerSort, Page, ReferralSource } from "@/lib/queries/types";
 
 // Customers: reading (B, 4.1-4.5). Writing is in lib/actions/customers.ts.
 
@@ -47,4 +47,56 @@ export async function getCustomers(params: {
     page,
     pageSize: PAGE_SIZE,
   };
+}
+
+/** A customer as the edit form needs it, or null. The identity number stays masked (D-28). */
+export async function getCustomerForEdit(id: string): Promise<CustomerForEdit | null> {
+  await requirePermission("customers");
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
+  const supabase = await createClient();
+  const { data: c } = await supabase
+    .from("customers")
+    .select("id, number, full_name, email, area, address, referral_source_id, notes, whatsapp_consent")
+    .eq("id", id)
+    .is("archived_at", null)
+    .maybeSingle();
+  if (!c) return null;
+  const [{ data: phones }, { data: identity }] = await Promise.all([
+    supabase
+      .from("customer_phones")
+      .select("phone, label, is_primary, created_at")
+      .eq("customer_id", id)
+      .is("archived_at", null)
+      .order("is_primary", { ascending: false })
+      .order("created_at"),
+    // followup gets no row here (RLS), so the masked number simply isn't shown.
+    supabase.from("customer_identities").select("id_type, last4").eq("customer_id", id).is("archived_at", null).maybeSingle(),
+  ]);
+  return {
+    id: c.id,
+    number: c.number,
+    fullName: c.full_name,
+    email: c.email,
+    area: c.area,
+    address: c.address,
+    referralSourceId: c.referral_source_id,
+    notes: c.notes,
+    whatsappConsent: c.whatsapp_consent,
+    phones: (phones ?? []).map((p) => ({ phone: p.phone, label: p.label })),
+    identityLast4: identity?.last4 ?? null,
+    identityType: identity?.id_type ?? null,
+  };
+}
+
+/** "مين أحاله؟" choices, in the order set in settings (4.10). */
+export async function getReferralSources(): Promise<ReferralSource[]> {
+  await requirePermission("customers");
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("referral_sources")
+    .select("id, name")
+    .is("archived_at", null)
+    .order("sort_order")
+    .order("name");
+  return data ?? [];
 }

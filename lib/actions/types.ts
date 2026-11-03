@@ -1,8 +1,14 @@
 // What every server action returns (the contract, task 1.16). Copied from docs/DATABASE.md.
 
+import type { SimilarCustomer } from "@/lib/queries/types";
+
 export type ActionResult<T> =
   | { ok: true; data: T }
-  | { ok: false; error: { code: ActionErrorCode; message: string; field?: string } }; // message in Arabic, ready to show
+  | {
+      ok: false;
+      // message in Arabic, ready to show. similar comes with duplicate_customer (4.2).
+      error: { code: ActionErrorCode; message: string; field?: string; similar?: SimilarCustomer[] };
+    };
 
 export type ActionErrorCode =
   | "not_implemented"
