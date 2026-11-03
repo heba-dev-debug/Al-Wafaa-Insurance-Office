@@ -319,8 +319,8 @@ export type RecordPaymentResult = { paymentId: string; number: string; remaining
 | `customers` | `number` (`C-00001` من sequence)، `full_name`، **`name_norm`** (من `normalize_ar`)، `email`، `area`، `address`، `referral_source_id`، `notes`، `whatsapp_consent`، `consent_at`، `merged_into_id` (D-16) |
 | `customer_phones` | `customer_id`، `phone` (مع المقدّمة)، `label`، `is_primary` (واحد بس لكل عميل)، `on_whatsapp` (null/true/false) |
 | `customer_identities` | `customer_id` (واحد لكل عميل)، `id_type` (`national_id`/`passport`/`company`/`other`)، **`number_enc bytea`** (مشفّر بمفتاح `identity_key` بـ Supabase Vault)، **`number_hash`** (HMAC للبحث)، `last4` (D-28). **الكتابة بـ `set_identity()` بس**، والعمودين المشفّرين ما إلهم `select` لأي موظف |
-| `vehicles` | `customer_id`، `plate`، **`plate_norm`**، `make`، `model`، `year`، `chassis_no` |
-| `properties` | `customer_id`، `kind`، `address`، `area`، `description` |
+| `vehicles` | `customer_id` (المالك، وبيتغيّر لما تنباع)، `plate` (زي ما انكتبت)، **`plate_norm`** (أرقام بس، بـ `normalize_plate`)، `make`، `model`، `year`، `chassis_no` (أحرف كبيرة وأرقام). **ما في لوحة ولا شاصي مرتين** بين المركبات الفعّالة (D-38) |
+| `properties` | `customer_id`، `kind` (`house`/`apartment`/`shop`/`building`/`land`/`warehouse`/`other`)، `address`، `area` (واحد منهم على الأقل)، `description` |
 
 ### التأمين
 | الجدول | أهم الحقول |
