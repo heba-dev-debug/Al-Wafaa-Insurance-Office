@@ -50,3 +50,35 @@ export type CustomerRow = {
   whatsappConsent: boolean;
   createdAt: string;
 };
+
+// "في عميل مشابه" (4.2): why they look like the same person.
+export type SimilarCustomer = {
+  id: string;
+  number: string;
+  name: string;
+  area: string | null;
+  phone: string | null;
+  reason: "identity" | "phone" | "name";
+};
+
+export type CustomerInput = {
+  fullName: string;
+  phones: { phone: string; label?: string | null }[]; // the first is the main one
+  email?: string | null;
+  area?: string | null;
+  address?: string | null;
+  referralSourceId?: string | null;
+  notes?: string | null;
+  whatsappConsent: boolean;
+  identity?: { type: "national_id" | "passport" | "company" | "other"; number: string } | null; // empty keeps the saved one
+};
+
+// For the edit form: what's saved, with the identity number masked (D-28).
+export type CustomerForEdit = Omit<CustomerInput, "identity"> & {
+  id: string;
+  number: string;
+  identityLast4: string | null;
+  identityType: string | null;
+};
+
+export type ReferralSource = { id: string; name: string };

@@ -1,0 +1,97 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+
+import type { ActionResult } from "@/lib/actions/types";
+import { requirePermission } from "@/lib/queries/session";
+import type { CustomerInput, SimilarCustomer } from "@/lib/queries/types";
+import { createClient } from "@/lib/supabase/server";
+
+// Customers: writing (B, 4.2). The database decides and checks everything (save_customer, D-36);
+// this turns its answer into an ActionResult.
+
+type Saved = { id: string; number: string };
+
+type DbSimilar = { id: string; number: string; full_name: string; area: string | null; phone: string | null; reason: SimilarCustomer["reason"] };
+type DbResult =
+  | { ok: true; id: string; number: string }
+  | { ok: false; code: string; field?: string; message?: string; similar?: DbSimilar[] };
+
+const toSimilar = (s: DbSimilar): SimilarCustomer => ({
+  id: s.id,
+  number: s.number,
+  name: s.full_name,
+  area: s.area,
+  phone: s.phone,
+  reason: s.reason,
+});
+
+function toPayload(input: CustomerInput, id?: string) {
+  return {
+    id,
+    full_name: input.fullName,
+    email: input.email ?? null,
+    area: input.area ?? null,
+    address: input.address ?? null,
+    referral_source_id: input.referralSourceId || null,
+    notes: input.notes ?? null,
+    whatsapp_consent: input.whatsappConsent,
+    phones: input.phones.filter((p) => p.phone.trim()).map((p) => ({ phone: p.phone, label: p.label ?? null })),
+    identity: input.identity?.number.trim() ? input.identity : null,
+  };
+}
+
+async function save(input: CustomerInput, confirmNew: boolean, id?: string): Promise<ActionResult<Saved>> {
+  const viewer = await requirePermission("customers");
+  if (viewer.role === "followup") {
+    return { ok: false, error: { code: "forbidden", message: "ما عندك صلاحية تضيف أو تعدّل عملاء." } };
+  }
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("save_customer", { p: toPayload(input, id), p_confirm_new: confirmNew });
+  if (error) {
+    return { ok: false, error: { code: "unknown", message: "ما انحفظ العميل. ممكن يزبط من المحاولة الثانية." } };
+  }
+  const res = data as DbResult;
+  if (res.ok) {
+    revalidatePath("/customers");
+    revalidatePath(`/customers/${res.id}`);
+    return { ok: true, data: { id: res.id, number: res.number } };
+  }
+  if (res.code === "duplicate_customer") {
+    return {
+      ok: false,
+      error: { code: "duplicate_customer", message: "في عميل مشابه، وبدها قرار قبل الحفظ.", similar: (res.similar ?? []).map(toSimilar) },
+    };
+  }
+  const code = (["invalid_input", "invalid_phone", "forbidden", "not_found"] as const).find((c) => c === res.code) ?? "unknown";
+  return { ok: false, error: { code, message: res.message ?? "ما انحفظ العميل.", field: res.field } };
+}
+
+/** A new customer. Returns duplicate_customer with the similar ones unless confirmNew (R-2). */
+export async function createCustomer(input: CustomerInput, { confirmNew = false } = {}): Promise<ActionResult<Saved>> {
+  return save(input, confirmNew);
+}
+
+/** Change a customer's details and phones. An empty identity number keeps the saved one. */
+export async function updateCustomer(id: string, input: CustomerInput, { confirmNew = false } = {}): Promise<ActionResult<Saved>> {
+  return save(input, confirmNew, id);
+}
+
+/** For the "في عميل مشابه" box while typing (4.2). */
+export async function checkSimilarCustomers(params: {
+  name?: string;
+  phones?: string[];
+  nationalId?: string;
+  excludeId?: string;
+}): Promise<SimilarCustomer[]> {
+  await requirePermission("customers");
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("find_similar_customers", {
+    p_name: params.name?.trim() || undefined,
+    p_phones: (params.phones ?? []).filter(Boolean),
+    p_identity: params.nationalId?.trim() || undefined,
+    p_exclude: params.excludeId,
+  });
+  if (error) return [];
+  return (data as DbSimilar[]).map(toSimilar);
+}
