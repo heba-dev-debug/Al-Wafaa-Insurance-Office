@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Field, inputClass, type FieldProps } from "@/components/Field";
+import { Field, inputBaseClass, type FieldProps } from "@/components/Field";
 
 // Every phone box in the system (D-13): the country code and the number, sent as one value.
 // "0599123456" with +970 → "+970599123456". The server normalizes and checks it again
@@ -59,7 +59,7 @@ export function PhoneInput({
             aria-label="مقدّمة الدولة"
             value={code}
             onChange={(e) => update({ code: e.target.value, local })}
-            className={`${inputClass} num w-[92px] shrink-0 px-2`}
+            className={`${inputBaseClass} num w-[92px] shrink-0 px-2`}
           >
             {COUNTRIES.map((c) => (
               <option key={c.code} value={c.code}>
@@ -77,7 +77,7 @@ export function PhoneInput({
             value={local}
             onChange={(e) => update({ code, local: e.target.value })}
             onBlur={onBlur}
-            className={`${inputClass} num text-left`}
+            className={`${inputBaseClass} num min-w-0 flex-1 text-left`}
           />
         </div>
       )}
