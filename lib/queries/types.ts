@@ -31,3 +31,22 @@ export type Viewer =
   | { kind: "customer"; customerId: string; firstName: string };
 
 export type StaffViewer = Extract<Viewer, { kind: "staff" }>;
+
+// --- Customers (4.1) ---
+
+export type CustomerFilter = "all" | "consent" | "no_consent" | "has_vehicle";
+export type CustomerSort = "number" | "name" | "created";
+
+// docsCount, balance and flag (DATABASE.md) join this row when policies (4.6),
+// receivables (5.1) and follow-ups (6.2) exist.
+export type CustomerRow = {
+  id: string;
+  number: string; // "C-01842"
+  name: string;
+  phone: string | null; // "+970599123456", the main one
+  area: string | null;
+  referral: string | null;
+  vehicles: number;
+  whatsappConsent: boolean;
+  createdAt: string;
+};
