@@ -61,6 +61,70 @@ export type Database = {
           },
         ]
       }
+      cash_closings: {
+        Row: {
+          counted: Json
+          created_at: string
+          created_by: string | null
+          date: string
+          difference: Json
+          expected: Json
+          id: string
+          note: string | null
+          staff_id: string
+          updated_at: string | null
+          updated_by: string | null
+        }
+        Insert: {
+          counted: Json
+          created_at?: string
+          created_by?: string | null
+          date: string
+          difference: Json
+          expected: Json
+          id?: string
+          note?: string | null
+          staff_id: string
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Update: {
+          counted?: Json
+          created_at?: string
+          created_by?: string | null
+          date?: string
+          difference?: Json
+          expected?: Json
+          id?: string
+          note?: string | null
+          staff_id?: string
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cash_closings_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cash_closings_staff_id_fkey"
+            columns: ["staff_id"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cash_closings_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       customer_identities: {
         Row: {
           archive_reason: string | null
@@ -433,6 +497,232 @@ export type Database = {
           },
         ]
       }
+      payment_allocations: {
+        Row: {
+          amount: number
+          created_at: string
+          created_by: string | null
+          id: string
+          payment_id: string
+          receivable_id: string
+          updated_at: string | null
+          updated_by: string | null
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          payment_id: string
+          receivable_id: string
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          payment_id?: string
+          receivable_id?: string
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_allocations_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payment_allocations_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "payments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payment_allocations_receivable_id_fkey"
+            columns: ["receivable_id"]
+            isOneToOne: false
+            referencedRelation: "receivable_balances"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payment_allocations_receivable_id_fkey"
+            columns: ["receivable_id"]
+            isOneToOne: false
+            referencedRelation: "receivables"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payment_allocations_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payment_reversals: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          payment_id: string
+          reason: string
+          updated_at: string | null
+          updated_by: string | null
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          payment_id: string
+          reason: string
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          payment_id?: string
+          reason?: string
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_reversals_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payment_reversals_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: true
+            referencedRelation: "payments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payment_reversals_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payments: {
+        Row: {
+          amount: number
+          created_at: string
+          created_by: string | null
+          currency: string
+          customer_id: string
+          id: string
+          is_credit: boolean
+          method: string
+          method_details: Json
+          note: string | null
+          number: string
+          paid_at: string
+          payer_kind: string
+          payer_name: string | null
+          payer_phone: string | null
+          payer_relation: string | null
+          received_by: string
+          replaces_payment_id: string | null
+          updated_at: string | null
+          updated_by: string | null
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          created_by?: string | null
+          currency: string
+          customer_id: string
+          id?: string
+          is_credit?: boolean
+          method: string
+          method_details?: Json
+          note?: string | null
+          number?: string
+          paid_at?: string
+          payer_kind?: string
+          payer_name?: string | null
+          payer_phone?: string | null
+          payer_relation?: string | null
+          received_by: string
+          replaces_payment_id?: string | null
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          customer_id?: string
+          id?: string
+          is_credit?: boolean
+          method?: string
+          method_details?: Json
+          note?: string | null
+          number?: string
+          paid_at?: string
+          payer_kind?: string
+          payer_name?: string | null
+          payer_phone?: string | null
+          payer_relation?: string | null
+          received_by?: string
+          replaces_payment_id?: string | null
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payments_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_received_by_fkey"
+            columns: ["received_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_replaces_payment_id_fkey"
+            columns: ["replaces_payment_id"]
+            isOneToOne: false
+            referencedRelation: "payments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       properties: {
         Row: {
           address: string | null
@@ -503,6 +793,102 @@ export type Database = {
           },
           {
             foreignKeyName: "properties_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      receivables: {
+        Row: {
+          amount: number
+          archive_reason: string | null
+          archived_at: string | null
+          archived_by: string | null
+          created_at: string
+          created_by: string | null
+          currency: string
+          customer_id: string
+          description: string
+          due_on: string
+          id: string
+          notes: string | null
+          number: string
+          policy_id: string | null
+          responsible_staff_id: string | null
+          updated_at: string | null
+          updated_by: string | null
+        }
+        Insert: {
+          amount: number
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          customer_id: string
+          description: string
+          due_on: string
+          id?: string
+          notes?: string | null
+          number?: string
+          policy_id?: string | null
+          responsible_staff_id?: string | null
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Update: {
+          amount?: number
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          customer_id?: string
+          description?: string
+          due_on?: string
+          id?: string
+          notes?: string | null
+          number?: string
+          policy_id?: string | null
+          responsible_staff_id?: string | null
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "receivables_archived_by_fkey"
+            columns: ["archived_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "receivables_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "receivables_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "receivables_responsible_staff_id_fkey"
+            columns: ["responsible_staff_id"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "receivables_updated_by_fkey"
             columns: ["updated_by"]
             isOneToOne: false
             referencedRelation: "staff"
@@ -766,7 +1152,52 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      customer_balances: {
+        Row: {
+          credit: number | null
+          currency: string | null
+          customer_id: string | null
+          due: number | null
+          paid: number | null
+          remaining: number | null
+        }
+        Relationships: []
+      }
+      receivable_balances: {
+        Row: {
+          amount: number | null
+          archived_at: string | null
+          created_at: string | null
+          currency: string | null
+          customer_id: string | null
+          description: string | null
+          due_on: string | null
+          id: string | null
+          number: string | null
+          overdue_days: number | null
+          paid: number | null
+          policy_id: string | null
+          remaining: number | null
+          responsible_staff_id: string | null
+          status: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "receivables_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "receivables_responsible_staff_id_fkey"
+            columns: ["responsible_staff_id"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Functions: {
       all_e164: { Args: { p: string[] }; Returns: boolean }
@@ -786,6 +1217,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      check_payment_total: { Args: { p_payment: string }; Returns: undefined }
       current_staff_id: { Args: never; Returns: string }
       customer_list: {
         Args: {
@@ -839,10 +1271,35 @@ export type Database = {
         }[]
       }
       next_customer_number: { Args: never; Returns: string }
+      next_payment_number: { Args: never; Returns: string }
+      next_receivable_number: { Args: never; Returns: string }
       normalize_ar: { Args: { p: string }; Returns: string }
       normalize_identity: { Args: { p: string }; Returns: string }
       normalize_phone: { Args: { p: string }; Returns: string }
       normalize_plate: { Args: { p: string }; Returns: string }
+      receivable_left: {
+        Args: { p_ignore_payment?: string; p_receivable: string }
+        Returns: number
+      }
+      record_payment: {
+        Args: {
+          p_allocations?: Json
+          p_amount: number
+          p_as_credit?: boolean
+          p_currency: string
+          p_customer: string
+          p_method: string
+          p_method_details?: Json
+          p_note?: string
+          p_paid_at?: string
+          p_payer?: Json
+          p_preview?: boolean
+          p_received_by?: string
+          p_replace_reason?: string
+          p_replaces?: string
+        }
+        Returns: Json
+      }
       record_sign_in: {
         Args: {
           p_ip?: string
@@ -855,6 +1312,10 @@ export type Database = {
         Returns: string
       }
       reveal_identity: { Args: { p_customer: string }; Returns: Json }
+      reverse_payment: {
+        Args: { p_payment: string; p_reason: string }
+        Returns: string
+      }
       role_permissions: { Args: { p_role: string }; Returns: string[] }
       set_identity: {
         Args: { p_customer: string; p_number: string; p_type: string }
