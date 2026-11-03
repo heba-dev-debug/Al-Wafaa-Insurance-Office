@@ -61,6 +61,262 @@ export type Database = {
           },
         ]
       }
+      customer_identities: {
+        Row: {
+          archive_reason: string | null
+          archived_at: string | null
+          archived_by: string | null
+          created_at: string
+          created_by: string | null
+          customer_id: string
+          id: string
+          id_type: string
+          last4: string
+          number_enc: string
+          number_hash: string
+          updated_at: string | null
+          updated_by: string | null
+        }
+        Insert: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          customer_id: string
+          id?: string
+          id_type: string
+          last4: string
+          number_enc: string
+          number_hash: string
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Update: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string
+          id?: string
+          id_type?: string
+          last4?: string
+          number_enc?: string
+          number_hash?: string
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_identities_archived_by_fkey"
+            columns: ["archived_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_identities_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_identities_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_identities_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customer_phones: {
+        Row: {
+          archive_reason: string | null
+          archived_at: string | null
+          archived_by: string | null
+          created_at: string
+          created_by: string | null
+          customer_id: string
+          id: string
+          is_primary: boolean
+          label: string | null
+          on_whatsapp: boolean | null
+          phone: string
+          updated_at: string | null
+          updated_by: string | null
+        }
+        Insert: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          customer_id: string
+          id?: string
+          is_primary?: boolean
+          label?: string | null
+          on_whatsapp?: boolean | null
+          phone: string
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Update: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string
+          id?: string
+          is_primary?: boolean
+          label?: string | null
+          on_whatsapp?: boolean | null
+          phone?: string
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_phones_archived_by_fkey"
+            columns: ["archived_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_phones_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_phones_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_phones_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customers: {
+        Row: {
+          address: string | null
+          archive_reason: string | null
+          archived_at: string | null
+          archived_by: string | null
+          area: string | null
+          consent_at: string | null
+          created_at: string
+          created_by: string | null
+          email: string | null
+          full_name: string
+          id: string
+          merged_into_id: string | null
+          name_norm: string | null
+          notes: string | null
+          number: string
+          referral_source_id: string | null
+          updated_at: string | null
+          updated_by: string | null
+          whatsapp_consent: boolean
+        }
+        Insert: {
+          address?: string | null
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          area?: string | null
+          consent_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          email?: string | null
+          full_name: string
+          id?: string
+          merged_into_id?: string | null
+          name_norm?: string | null
+          notes?: string | null
+          number?: string
+          referral_source_id?: string | null
+          updated_at?: string | null
+          updated_by?: string | null
+          whatsapp_consent?: boolean
+        }
+        Update: {
+          address?: string | null
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          area?: string | null
+          consent_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          email?: string | null
+          full_name?: string
+          id?: string
+          merged_into_id?: string | null
+          name_norm?: string | null
+          notes?: string | null
+          number?: string
+          referral_source_id?: string | null
+          updated_at?: string | null
+          updated_by?: string | null
+          whatsapp_consent?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customers_archived_by_fkey"
+            columns: ["archived_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customers_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customers_merged_into_id_fkey"
+            columns: ["merged_into_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customers_referral_source_id_fkey"
+            columns: ["referral_source_id"]
+            isOneToOne: false
+            referencedRelation: "referral_sources"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customers_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       login_events: {
         Row: {
           at: string
@@ -170,6 +426,83 @@ export type Database = {
           },
           {
             foreignKeyName: "office_settings_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      referral_sources: {
+        Row: {
+          archive_reason: string | null
+          archived_at: string | null
+          archived_by: string | null
+          created_at: string
+          created_by: string | null
+          customer_id: string | null
+          id: string
+          kind: string
+          name: string
+          name_norm: string | null
+          sort_order: number
+          updated_at: string | null
+          updated_by: string | null
+        }
+        Insert: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string | null
+          id?: string
+          kind?: string
+          name: string
+          name_norm?: string | null
+          sort_order?: number
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Update: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string | null
+          id?: string
+          kind?: string
+          name?: string
+          name_norm?: string | null
+          sort_order?: number
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "referral_sources_archived_by_fkey"
+            columns: ["archived_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "referral_sources_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "referral_sources_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "referral_sources_updated_by_fkey"
             columns: ["updated_by"]
             isOneToOne: false
             referencedRelation: "staff"
@@ -295,7 +628,13 @@ export type Database = {
         Args: { p_extra: string[]; p_revoked: string[]; p_role: string }
         Returns: string[]
       }
+      find_customers_by_identity: {
+        Args: { p_number: string }
+        Returns: string[]
+      }
       has_permission: { Args: { p: string }; Returns: boolean }
+      identity_hash: { Args: { p_number: string }; Returns: string }
+      identity_key: { Args: never; Returns: string }
       is_e164: { Args: { p: string }; Returns: boolean }
       login_key: { Args: { p_login: string }; Returns: string }
       login_locked_until: {
@@ -314,7 +653,9 @@ export type Database = {
           username: string
         }[]
       }
+      next_customer_number: { Args: never; Returns: string }
       normalize_ar: { Args: { p: string }; Returns: string }
+      normalize_identity: { Args: { p: string }; Returns: string }
       normalize_phone: { Args: { p: string }; Returns: string }
       normalize_plate: { Args: { p: string }; Returns: string }
       record_sign_in: {
@@ -328,7 +669,12 @@ export type Database = {
         }
         Returns: string
       }
+      reveal_identity: { Args: { p_customer: string }; Returns: Json }
       role_permissions: { Args: { p_role: string }; Returns: string[] }
+      set_identity: {
+        Args: { p_customer: string; p_number: string; p_type: string }
+        Returns: string
+      }
       setup_data_table: {
         Args: { p_hidden?: string[]; p_table: unknown }
         Returns: undefined
