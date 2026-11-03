@@ -318,7 +318,7 @@ export type RecordPaymentResult = { paymentId: string; number: string; remaining
 |---|---|
 | `customers` | `number` (`C-00001` من sequence)، `full_name`، **`name_norm`** (من `normalize_ar`)، `email`، `area`، `address`، `referral_source_id`، `notes`، `whatsapp_consent`، `consent_at`، `merged_into_id` (D-16) |
 | `customer_phones` | `customer_id`، `phone` (مع المقدّمة)، `label`، `is_primary` (واحد بس لكل عميل)، `on_whatsapp` (null/true/false) |
-| `customer_identities` | `customer_id` (unique)، `id_type`، **`number_enc bytea`** (مشفّر)، **`number_hash`** (للبحث)، `last4` (D-28) |
+| `customer_identities` | `customer_id` (واحد لكل عميل)، `id_type` (`national_id`/`passport`/`company`/`other`)، **`number_enc bytea`** (مشفّر بمفتاح `identity_key` بـ Supabase Vault)، **`number_hash`** (HMAC للبحث)، `last4` (D-28). **الكتابة بـ `set_identity()` بس**، والعمودين المشفّرين ما إلهم `select` لأي موظف |
 | `vehicles` | `customer_id`، `plate`، **`plate_norm`**، `make`، `model`، `year`، `chassis_no` |
 | `properties` | `customer_id`، `kind`، `address`، `area`، `description` |
 
@@ -428,7 +428,9 @@ scheduled ──► ready ──► sent ──► delivered ──► read
 | `followup_priority(...)` | المنتهي أول، بعدين ما ردّ، بعدين الأقرب، بعدين الأقدم |
 | `confirm_by_token(token, answer)` | بتفحص الـ hash والمدة، بتسجّل الرد، بتوقف الرسائل، وبتعمل متابعة إذا "بدي أجدد" |
 | `portal_view(token)` | بترجع بيانات العميل للبوابة بس، بدون أي إشي حساس، وبتسجّل الفتح |
-| `reveal_identity(customer_id)` | بتفك التشفير لصاحب `sensitive` بس، وبتسجّل |
+| `reveal_identity(customer_id)` | بتفك التشفير لصاحب `sensitive` بس، وبتسجّل **حتى المرفوض**. بترجع `jsonb`: `{ok:true, number}` أو `{ok:false, code:'forbidden'\|'not_found'}` (مش خطأ، عشان السجل ما ينلغى) |
+| `set_identity(customer_id, type, number)` | الطريقة الوحيدة لحفظ رقم الهوية: بتوحّده، بتشفّره، بتحسب الـ hash وآخر 4 (`customers` بدون followup) |
+| `find_customers_by_identity(number)` | العملاء اللي إلهم هالرقم، بالـ hash، بدون ما ينكشف (`customers` بدون followup) |
 | `search_all(q)` | بحث موحّد، بيرجع أول 10 من كل نوع، وبيحترم الصلاحيات |
 | `report_*(filters, page)` | دالة لكل تقرير، بترجع الصفوف والمجاميع |
 | `import_validate(job_id)`، `import_commit(job_id)` | التحقق والاعتماد (التفاصيل بـ [DATA-IMPORT.md](DATA-IMPORT.md)) |
