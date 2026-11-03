@@ -1567,9 +1567,37 @@ export type Database = {
           whatsapp_consent: boolean
         }[]
       }
+      customer_open_receivables: {
+        Args: { p_customer: string }
+        Returns: {
+          amount: string
+          currency: string
+          description: string
+          due_on: string
+          id: string
+          number: string
+          overdue_days: number
+          paid: string
+          remaining: string
+          status: string
+        }[]
+      }
       effective_permissions: {
         Args: { p_extra: string[]; p_revoked: string[]; p_role: string }
         Returns: string[]
+      }
+      finance_stats: {
+        Args: never
+        Returns: {
+          collected_month: string
+          currency: string
+          due_week_total: string
+          open_count: number
+          open_total: string
+          overdue_customers: number
+          overdue_total: string
+          payments_today: number
+        }[]
       }
       find_customers_by_identity: {
         Args: { p_number: string }
@@ -1632,9 +1660,36 @@ export type Database = {
       normalize_identity: { Args: { p: string }; Returns: string }
       normalize_phone: { Args: { p: string }; Returns: string }
       normalize_plate: { Args: { p: string }; Returns: string }
+      payment_detail: { Args: { p_payment: string }; Returns: Json }
       receivable_left: {
         Args: { p_ignore_payment?: string; p_receivable: string }
         Returns: number
+      }
+      receivable_list: {
+        Args: {
+          p_filter?: string
+          p_page?: number
+          p_page_size?: number
+          p_q?: string
+          p_sort?: string
+        }
+        Returns: {
+          amount: string
+          currency: string
+          customer_id: string
+          customer_name: string
+          customer_number: string
+          description: string
+          due_on: string
+          id: string
+          number: string
+          overdue_days: number
+          paid: string
+          policy_id: string
+          remaining: string
+          status: string
+          total: number
+        }[]
       }
       record_payment: {
         Args: {
@@ -1696,6 +1751,7 @@ export type Database = {
         }[]
       }
       staff_auth_email: { Args: { p_staff: string }; Returns: string }
+      staff_name: { Args: { p_staff: string }; Returns: string }
       staff_role: { Args: never; Returns: string }
       tidy_receipt_no: { Args: { p: string }; Returns: string }
       today_hebron: { Args: never; Returns: string }
