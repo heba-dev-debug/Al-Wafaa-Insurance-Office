@@ -145,7 +145,7 @@
 
 | # | المهمة | مين | الحالة |
 |---|---|---|---|
-| 1.3 | migration: `referral_sources`، `customers` (الرقم `C-00001`، الاسم الموحّد، الموافقة)، `customer_phones`، `customer_identities` مشفّرة (D-28) | B | 🔄 (#22) |
+| 1.3 | migration: `referral_sources`، `customers` (الرقم `C-00001`، الاسم الموحّد، الموافقة)، `customer_phones`، `customer_identities` مشفّرة (D-28) | B | ✅ (#22) |
 | 1.4 | migration: `vehicles`، `properties` (D-38) | B | ⬜ |
 | 4.1 | **العملاء:** القائمة، البحث، الفلاتر (عليهم ذمم، بدهم متابعة، ملفات مشابهة)، والتصدير | B | ⬜ |
 | 4.2 | **إضافة عميل وتعديله:** الحقول، الموافقة، و**"في عميل مشابه"** قبل الحفظ | B | ⬜ |
