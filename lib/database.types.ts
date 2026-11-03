@@ -1582,6 +1582,55 @@ export type Database = {
           status: string
         }[]
       }
+      customer_statement: {
+        Args: {
+          p_customer: string
+          p_from?: string
+          p_kind?: string
+          p_method?: string
+          p_page?: number
+          p_page_size?: number
+          p_staff?: string
+          p_to?: string
+        }
+        Returns: {
+          allocations: string
+          at: string
+          balance_after: string
+          credit: string
+          currency: string
+          debit: string
+          description: string
+          id: string
+          kind: string
+          method: string
+          method_details: Json
+          paper_ref: Json
+          payer_kind: string
+          payer_name: string
+          payer_relation: string
+          payment_id: string
+          reason: string
+          ref: string
+          staff_name: string
+          total: number
+        }[]
+      }
+      customer_statement_totals: {
+        Args: { p_customer: string }
+        Returns: {
+          balance: string
+          credit: string
+          currency: string
+          due: string
+          first_payment_at: string
+          last_payment_at: string
+          paid: string
+          payments: number
+          remaining: string
+          reversals: number
+        }[]
+      }
       effective_permissions: {
         Args: { p_extra: string[]; p_revoked: string[]; p_role: string }
         Returns: string[]
