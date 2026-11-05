@@ -3,8 +3,9 @@
 import { revalidatePath } from "next/cache";
 
 import type { ActionErrorCode, ActionResult } from "@/lib/actions/types";
+import { cashAmounts, type DbAmounts } from "@/lib/cash";
 import { requirePermission } from "@/lib/queries/session";
-import type { Money, PaymentInput, PaymentPreview } from "@/lib/queries/types";
+import type { CashAmount, CashCount, Money, PaymentInput, PaymentPreview } from "@/lib/queries/types";
 import { createClient } from "@/lib/supabase/server";
 import { hebronLocalToIso } from "@/lib/time";
 
@@ -17,6 +18,7 @@ const MESSAGES: Partial<Record<ActionErrorCode, string>> = {
   future_date: "تاريخ الدفعة ما بيصير يكون بالمستقبل.",
   duplicate_receipt: "رقم السند هاد مستخدم بنفس الدفتر. تأكدي من الرقم.",
   already_reversed: "هالدفعة انصحّحت قبل.",
+  already_closed: "صندوق هاليوم انسكّر قبل، والإغلاق ما بيتعدّل.",
   forbidden: "ما عندك صلاحية لهالخطوة.",
   not_found: "ما لقينا العميل أو الذمة. ممكن انأرشفت، رجّعي حمّلي الصفحة.",
   invalid_input: "في معلومة ناقصة أو غلط بالدفعة.",
@@ -147,4 +149,42 @@ export async function reversePayment(paymentId: string, reason: string): Promise
   revalidatePath("/finance");
   revalidatePath(`/finance/payments/${paymentId}`);
   return { ok: true, data: { id: data } };
+}
+
+/**
+ * "إغلاق اليوم" (5.5, D-39): what's in your hand for each method and currency. The database
+ * computes what you should have and the difference, saves all three once, and never changes them.
+ */
+export async function closeCashbox(
+  date: string,
+  counted: CashCount,
+  note?: string,
+): Promise<ActionResult<{ id: string; expected: CashAmount[]; counted: CashAmount[]; difference: CashAmount[] }>> {
+  await requirePermission("finance");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    return { ok: false, error: { code: "invalid_input", message: "اليوم مش مفهوم.", field: "date" } };
+  }
+  for (const byCurrency of Object.values(counted)) {
+    for (const amount of Object.values(byCurrency ?? {})) {
+      if (!/^\d{1,12}\.\d{2}$/.test(amount ?? "")) {
+        return { ok: false, error: { code: "invalid_input", message: "اكتبي المبلغ اللي بإيدك لكل طريقة، ولو صفر." } };
+      }
+    }
+  }
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("close_cashbox", {
+    p_date: date,
+    p_counted: counted,
+    p_note: note?.trim() || undefined,
+  });
+  if (error) {
+    if (error.message === "invalid_input" && error.details?.startsWith("count ")) {
+      return { ok: false, error: { code: "invalid_input", message: "اكتبي المبلغ اللي بإيدك لكل طريقة استلمتي فيها، ولو صفر." } };
+    }
+    if (error.message === "future_date") return fail("future_date", "ما بيصير تسكّري يوم لسا ما إجا.");
+    return fromDb(error);
+  }
+  const d = data as unknown as { id: string; expected: DbAmounts; counted: DbAmounts; difference: DbAmounts };
+  revalidatePath("/finance/cashbox");
+  return { ok: true, data: { id: d.id, expected: cashAmounts(d.expected), counted: cashAmounts(d.counted), difference: cashAmounts(d.difference) } };
 }

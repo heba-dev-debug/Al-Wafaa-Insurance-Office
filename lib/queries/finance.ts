@@ -1,8 +1,10 @@
 import "server-only";
 
 import { createClient } from "@/lib/supabase/server";
+import { cashAmounts, type DbAmounts } from "@/lib/cash";
 import { requirePermission } from "@/lib/queries/session";
 import type {
+  Cashbox,
   FinanceStats,
   LedgerOption,
   Money,
@@ -271,4 +273,62 @@ export async function getStatementTotals(customerId: string): Promise<StatementT
     firstPaymentAt: t.first_payment_at,
     lastPaymentAt: t.last_payment_at,
   }));
+}
+
+// --- The day's cashbox (5.5, D-39) ---
+
+type DbCashbox = {
+  date: string;
+  is_owner: boolean;
+  staff: {
+    staff_id: string;
+    name: string;
+    lines: { method: PaymentMethod; currency: string; amount: string; count: number }[];
+    reversed: number;
+    closing: {
+      id: string;
+      expected: DbAmounts;
+      counted: DbAmounts;
+      difference: DbAmounts;
+      note: string | null;
+      at: string;
+      changed_since: boolean;
+    } | null;
+  }[];
+};
+
+/**
+ * A day's cashbox: what each staff member received, by method and currency, and the closing.
+ * Yourself, or (the manager) one staff member or everyone who received that day.
+ * Throws "forbidden" or "future_date" from the database for a day or person you can't see.
+ */
+export async function getCashbox(params: { date?: string; staffId?: string } = {}): Promise<Cashbox> {
+  const viewer = await requirePermission("finance");
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("cashbox", {
+    p_date: params.date && /^\d{4}-\d{2}-\d{2}$/.test(params.date) ? params.date : undefined,
+    p_staff: params.staffId && UUID.test(params.staffId) ? params.staffId : undefined,
+  });
+  if (error) throw new Error(`cashbox: ${error.message}`);
+  const d = data as unknown as DbCashbox;
+  return {
+    date: d.date,
+    isOwner: d.is_owner,
+    staff: d.staff.map((s) => ({
+      staffId: s.staff_id,
+      name: s.name,
+      isMe: s.staff_id === viewer.staffId,
+      received: s.lines.map((l) => ({ method: l.method, amount: money(l.amount, l.currency), count: Number(l.count) })),
+      reversed: Number(s.reversed),
+      closing: s.closing && {
+        id: s.closing.id,
+        expected: cashAmounts(s.closing.expected),
+        counted: cashAmounts(s.closing.counted),
+        difference: cashAmounts(s.closing.difference),
+        note: s.closing.note,
+        at: s.closing.at,
+        changedSince: s.closing.changed_since,
+      },
+    })),
+  };
 }
