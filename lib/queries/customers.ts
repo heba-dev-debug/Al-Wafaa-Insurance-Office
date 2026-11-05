@@ -124,7 +124,7 @@ export async function getCustomerFile(id: string): Promise<CustomerFile | null> 
       .order("created_at"),
     // followup gets no row here (RLS), so nothing about the identity is shown to them.
     supabase.from("customer_identities").select("id_type, last4").eq("customer_id", id).is("archived_at", null).maybeSingle(),
-    supabase.from("vehicles").select("id, plate, make, model, year").eq("customer_id", id).is("archived_at", null).order("created_at"),
+    supabase.from("vehicles").select("id, plate, make, model, year, chassis_no").eq("customer_id", id).is("archived_at", null).order("created_at"),
     supabase
       .from("properties")
       .select("id, kind, address, area, description")
@@ -147,7 +147,7 @@ export async function getCustomerFile(id: string): Promise<CustomerFile | null> 
     whatsappConsent: c.whatsapp_consent,
     consentAt: c.consent_at,
     identity: identity.data ? { type: identity.data.id_type, last4: identity.data.last4 } : null,
-    vehicles: vehicles.data ?? [],
+    vehicles: (vehicles.data ?? []).map((v) => ({ id: v.id, plate: v.plate, make: v.make, model: v.model, year: v.year, chassisNo: v.chassis_no })),
     properties: properties.data ?? [],
   };
 }

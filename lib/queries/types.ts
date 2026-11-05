@@ -103,7 +103,7 @@ export type CustomerFile = {
   properties: Property[];
 };
 
-export type Vehicle = { id: string; plate: string; make: string | null; model: string | null; year: number | null };
+export type Vehicle = { id: string; plate: string; make: string | null; model: string | null; year: number | null; chassisNo: string | null };
 export type Property = { id: string; kind: string; address: string | null; area: string | null; description: string | null };
 
 // --- Money (A, 5.1-5.4). Amounts are text from the database, never JS numbers (D-15) ---

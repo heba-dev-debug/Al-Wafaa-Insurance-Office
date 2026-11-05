@@ -1,28 +1,19 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { Building2, Car, FileText, Pencil, Receipt } from "lucide-react";
+import { FileText, Pencil, Receipt } from "lucide-react";
 import { Card, KpiCard, KpiGrid } from "@/components/Card";
 import { DateText } from "@/components/DateText";
 import { EmptyState } from "@/components/EmptyState";
 import { MoneyText } from "@/components/MoneyText";
 import { StatusTag } from "@/components/StatusTag";
 import { ArchiveCustomer } from "@/components/staff/customers/ArchiveCustomer";
+import { AssetsSection } from "@/components/staff/customers/AssetsSection";
 import { IdentityField } from "@/components/staff/customers/IdentityField";
 import type { CustomerFile, Money, StaffViewer, StatementTotals } from "@/lib/queries/types";
 
 // The customer file (4.3), on the approved design: the ink header, the balance, their documents,
 // and their contact details. Policies and licenses (4.6, 4.9), follow-ups (6.x), WhatsApp buttons
 // (6.3) and the portal link (9.1) join it with their tasks.
-
-const PROPERTY_KIND: Record<string, string> = {
-  house: "منزل",
-  apartment: "شقة",
-  shop: "محل",
-  building: "مبنى",
-  land: "أرض",
-  warehouse: "مخزن",
-  other: "عقار",
-};
 
 const ID_TYPE: Record<string, string> = {
   national_id: "رقم الهوية",
@@ -139,32 +130,12 @@ export function CustomerFileView({
                 text="لما يجهز قسم البوالص والرخص، كل وثيقة إلها كرت هون، والمنتهي أول."
               />
             </Card>
-            {customer.vehicles.map((v) => (
-              <AssetCard
-                key={v.id}
-                icon={<Car className="size-6" strokeWidth={1.7} aria-hidden="true" />}
-                title={[v.make, v.model].filter(Boolean).join(" ") || "مركبة"}
-                sub={
-                  <>
-                    لوحة <span className="num">{v.plate}</span>
-                    {v.year && (
-                      <>
-                        {" "}
-                        · موديل <span className="num">{v.year}</span>
-                      </>
-                    )}
-                  </>
-                }
-              />
-            ))}
-            {customer.properties.map((p) => (
-              <AssetCard
-                key={p.id}
-                icon={<Building2 className="size-6" strokeWidth={1.7} aria-hidden="true" />}
-                title={PROPERTY_KIND[p.kind] ?? "عقار"}
-                sub={[p.address, p.area, p.description].filter(Boolean).join(" · ")}
-              />
-            ))}
+            <AssetsSection
+              customerId={customer.id}
+              vehicles={customer.vehicles}
+              properties={customer.properties}
+              canEdit={canEdit}
+            />
           </section>
         </div>
 
@@ -215,18 +186,6 @@ export function CustomerFileView({
         </aside>
       </div>
     </>
-  );
-}
-
-function AssetCard({ icon, title, sub }: { icon: ReactNode; title: string; sub: ReactNode }) {
-  return (
-    <Card className="flex flex-wrap items-center gap-5">
-      <span className="flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-note-info-bg text-ink-2">{icon}</span>
-      <div className="min-w-0 flex-[1_1_220px]">
-        <div className="text-md font-medium">{title}</div>
-        {sub && <div className="mt-1 text-muted">{sub}</div>}
-      </div>
-    </Card>
   );
 }
 
