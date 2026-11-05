@@ -183,7 +183,7 @@
 
 | # | المهمة | مين | الحالة |
 |---|---|---|---|
-| 1.5 | migration: `insurance_companies`، `insurance_types`، `policies` (الحالة، `renewed_from_id`، `cancel_reason`)، view `policies_with_state` (D-19، D-20) | B | ⬜ |
+| 1.5 | migration: `insurance_companies`، `insurance_types`، `policies` (الحالة، `renewed_from_id`، `cancel_reason`)، view `policies_with_state` (D-19، D-20) | B | 🔄 (#49) |
 | 1.6 | migration: `license_types`، `vehicle_licenses`، `personal_licenses` (+ التجديد والأرقام الحساسة) | B | ⬜ |
 | 4.6 | **البوالص:** القائمة بالحالات والفلاتر | B | ⬜ |
 | 4.7 | **بوليصة جديدة:** الحقول حسب النوع (مركبة / عقار / غيره)، والذمة بتنعمل لحالها، والمرجع الورقي | B | ⬜ |

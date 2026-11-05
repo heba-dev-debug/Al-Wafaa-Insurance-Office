@@ -327,7 +327,7 @@ export type RecordPaymentResult = { paymentId: string; number: string; remaining
 |---|---|
 | `insurance_companies` | `name`، `is_active`، `sort` |
 | `insurance_types` | `name`، `subject` (`vehicle`/`property`/`none`)، `reminder_schedule_id`، `is_active` |
-| `policies` | `number`، `customer_id`، `type_id`، `company_id`، `vehicle_id`، `property_id`، `issued_on`، `starts_on`، **`expires_on`**، `sum_insured`، `premium`، `currency`، `status` (`draft`/`active`/`awaiting_renewal`/`renewed`/`cancelled`)، **`renewed_from_id`**، `cancel_reason`، `referral_source_id`، `responsible_staff_id`، `notes`. قيد: `expires_on > starts_on`، وما في بوليصتين `active` بنفس الرقم والشركة |
+| `policies` | `number`، `customer_id`، `type_id`، `company_id`، `vehicle_id`، `property_id`، `issued_on`، `starts_on`، **`expires_on`**، `sum_insured`، `premium`، `currency`، `status` (`draft`/`active`/`awaiting_renewal`/`renewed`/`cancelled`)، **`renewed_from_id`**، `cancel_reason`، `referral_source_id`، `responsible_staff_id`، `notes`. قيد: `expires_on > starts_on`، وما في بوليصتين حيّتين (`draft`/`active`/`awaiting_renewal`) بنفس الرقم (`number_norm`) والشركة. **المركبة أو العقار لازم يطابقوا نوع التأمين (`subject`) ويكونوا لنفس العميل**، و`renewed` و`cancelled` نهائيين، و`renewed` بس لما تنعمل الجديدة اللي بتأشر عليها (D-19)، ومرة وحدة. والملغاة بدها `cancel_reason` |
 
 ### الرخص
 | الجدول | أهم الحقول |
