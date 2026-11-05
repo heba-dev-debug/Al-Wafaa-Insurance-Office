@@ -9,13 +9,15 @@ import { MoneyText } from "@/components/MoneyText";
 import { Note } from "@/components/Note";
 import { PageHeader } from "@/components/PageHeader";
 import { StatusTag } from "@/components/StatusTag";
+import { DocumentsPanel } from "@/components/staff/archive/DocumentsPanel";
 import { PrintButton, ReverseButton } from "@/components/staff/finance/PaymentActions";
+import { getDocuments } from "@/lib/queries/archive";
 import { getPayment } from "@/lib/queries/finance";
 import { requirePermission } from "@/lib/queries/session";
 import type { PaymentDetail, PaymentMethod } from "@/lib/queries/types";
 import { one } from "@/lib/url";
 
-// A payment's receipt (5.3), printable, and its correction (5.4).
+// A payment's receipt (5.3), printable, its correction (5.4), and the receipt's photo (5.7).
 
 export const metadata: Metadata = { title: "وصل دفعة · مكتب الوفاء" };
 
@@ -46,6 +48,7 @@ async function Receipt({ params, searchParams }: Pick<PageProps<"/finance/paymen
   const [{ id }, query] = await Promise.all([params, searchParams]);
   const p = await getPayment(id);
   if (!p) notFound();
+  const documents = await getDocuments({ kind: "payment", id: p.id });
   const canCorrect = viewer.permissions.includes("finance_correct") && !p.reversal;
 
   const rows: [string, ReactNode][] = [
@@ -176,6 +179,16 @@ async function Receipt({ params, searchParams }: Pick<PageProps<"/finance/paymen
           <ReverseButton paymentId={p.id} />
         </div>
       )}
+
+      <Card className="print:hidden">
+        <DocumentsPanel
+          link={{ kind: "payment", id: p.id }}
+          documents={documents}
+          title="صورة السند والمرفقات"
+          canUpload={viewer.role !== "followup"}
+          canArchive={viewer.permissions.includes("archive") && viewer.role !== "followup"}
+        />
+      </Card>
     </>
   );
 }

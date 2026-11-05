@@ -1,8 +1,9 @@
 import "server-only";
 
+import { listDocuments, signedDocumentUrl } from "@/lib/documents";
 import { createClient } from "@/lib/supabase/server";
-import { requirePermission } from "@/lib/queries/session";
-import type { Ledger, LedgerKind, Money, Page, PaperRefKind, PaperRefRow } from "@/lib/queries/types";
+import { requirePermission, requireStaff } from "@/lib/queries/session";
+import type { DocumentItem, DocumentLink, Ledger, LedgerKind, Money, Page, PaperRefKind, PaperRefRow } from "@/lib/queries/types";
 
 // The archive (A, 5.6, D-29): reading. Writing is in lib/actions/archive.ts.
 
@@ -74,4 +75,18 @@ export async function findPaperRefs(params: {
     page: pageNo,
     pageSize: PAGE_SIZE,
   };
+}
+
+// --- Attachments (5.7, D-30) ---
+
+/** A record's files, newest first. Whoever may see the record sees its files (RLS). */
+export async function getDocuments(link: DocumentLink): Promise<DocumentItem[]> {
+  await requireStaff();
+  return listDocuments(link);
+}
+
+/** A 5-minute link to open a file, or null when it's gone or not yours to see. */
+export async function getDocumentUrl(documentId: string): Promise<string | null> {
+  await requireStaff();
+  return signedDocumentUrl(documentId);
 }
