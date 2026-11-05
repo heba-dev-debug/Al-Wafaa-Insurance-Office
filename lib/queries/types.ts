@@ -312,3 +312,20 @@ export type PaperRefInput = {
   note?: string;
   link: { kind: PaperRefKind; id: string };
 };
+
+// --- Attachments (A, 5.7, D-30) ---
+
+/** What a file can hang on: any record, or a ledger page's paper reference (its photo). */
+export type DocumentLink = {
+  kind: "customer" | "policy" | "vehicle_license" | "personal_license" | "receivable" | "payment" | "paper_ref";
+  id: string;
+};
+
+export type DocumentItem = {
+  id: string;
+  fileName: string;
+  mime: "image/webp" | "image/jpeg" | "image/png" | "application/pdf";
+  sizeBytes: number;
+  createdAt: string;
+  createdBy: string | null;
+};

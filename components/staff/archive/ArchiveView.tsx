@@ -10,13 +10,14 @@ import { inputClass } from "@/components/Field";
 import { MoneyText } from "@/components/MoneyText";
 import { PageHeader } from "@/components/PageHeader";
 import { StatusTag } from "@/components/StatusTag";
+import { DocumentsPanel } from "@/components/staff/archive/DocumentsPanel";
 import { NewLedgerForm } from "@/components/staff/archive/NewLedgerForm";
 import { formatCount } from "@/lib/format";
-import type { Ledger, LedgerKind, Page, PaperRefKind, PaperRefRow } from "@/lib/queries/types";
+import type { DocumentItem, Ledger, LedgerKind, Page, PaperRefKind, PaperRefRow } from "@/lib/queries/types";
 import type { Query } from "@/lib/url";
 
 // The archive (5.6, D-29): find a line in the paper ledgers by ledger, page, receipt or
-// customer, and open the record it points at. The page's photo comes with the attachments (5.7).
+// customer, and open the record it points at; one page shows its photo and files (5.7).
 
 const PATH = "/archive";
 
@@ -206,16 +207,20 @@ export function ArchiveView({
   query,
   filters,
   canAdd,
+  canArchive,
+  page,
 }: {
   ledgers: Ledger[];
   results: Page<PaperRefRow> | null;
   query: Query;
   filters: { ledgerId: string; ledgerPage?: number; receiptNo: string; customer: string };
   canAdd: boolean;
+  canArchive: boolean;
+  /** One ledger page: the reference its photo hangs on, its files, and a link to show the photo. */
+  page: { refId: string; photos: DocumentItem[]; photoUrl: string | null } | null;
 }) {
   const ledger = ledgers.find((l) => l.id === filters.ledgerId);
   const onePage = Boolean(ledger && filters.ledgerPage);
-  const photoId = onePage ? (results?.rows.find((r) => r.photoId)?.photoId ?? null) : null;
   const title = onePage ? (
     <>
       دفتر <span className="num">{ledger!.number}</span> · صفحة <span className="num">{filters.ledgerPage}</span>
@@ -253,11 +258,31 @@ export function ArchiveView({
           {onePage && (
             <Card>
               <h2 className="mb-3 text-lg font-semibold text-ink">صورة الصفحة</h2>
-              <div className="flex aspect-[3/4] flex-col items-center justify-center gap-2 rounded-[12px] border border-dashed border-line bg-table-head text-center text-muted">
-                <ImageIcon className="size-8" strokeWidth={1.5} aria-hidden="true" />
-                {photoId ? "في صورة لهالصفحة، بتنفتح مع المرفقات." : "ما في صورة لهالصفحة لسا."}
-              </div>
-              <p className="mt-2.5 text-sm text-muted">الصورة بتظهر بس للمخوّلين.</p>
+              {page?.photoUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element -- a 5-minute signed link from the private bucket
+                <img
+                  src={page.photoUrl}
+                  alt={`صورة صفحة ${filters.ledgerPage} من دفتر ${ledger!.number}`}
+                  className="w-full rounded-[12px] border border-line object-contain"
+                />
+              ) : (
+                <div className="flex aspect-[3/4] flex-col items-center justify-center gap-2 rounded-[12px] border border-dashed border-line bg-table-head text-center text-muted">
+                  <ImageIcon className="size-8" strokeWidth={1.5} aria-hidden="true" />
+                  ما في صورة لهالصفحة لسا.
+                </div>
+              )}
+              <p className="mt-2.5 mb-5 text-sm text-muted">الصورة بتظهر بس للمخوّلين.</p>
+              {page ? (
+                <DocumentsPanel
+                  link={{ kind: "paper_ref", id: page.refId }}
+                  documents={page.photos}
+                  title="ملفات الصفحة"
+                  canUpload={canAdd}
+                  canArchive={canArchive}
+                />
+              ) : (
+                <p className="text-sm text-muted">بتقدري ترفعي صورة الصفحة لما يكون عليها قيد واحد على الأقل.</p>
+              )}
             </Card>
           )}
         </div>

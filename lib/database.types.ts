@@ -1522,6 +1522,17 @@ export type Database = {
       }
     }
     Functions: {
+      add_document: {
+        Args: {
+          p_file_name: string
+          p_id: string
+          p_kind: string
+          p_mime: string
+          p_size: number
+          p_storage_path: string
+        }
+        Returns: string
+      }
       all_e164: { Args: { p: string[] }; Returns: boolean }
       all_permissions: { Args: never; Returns: string[] }
       archive_record: {
@@ -1539,6 +1550,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      can_attach: { Args: { p_id: string; p_kind: string }; Returns: boolean }
       cashbox: { Args: { p_date?: string; p_staff?: string }; Returns: Json }
       cashbox_expected: {
         Args: { p_date: string; p_staff: string }
@@ -1638,6 +1650,17 @@ export type Database = {
           payments: number
           remaining: string
           reversals: number
+        }[]
+      }
+      document_list: {
+        Args: { p_id: string; p_kind: string }
+        Returns: {
+          created_at: string
+          created_by_name: string
+          file_name: string
+          id: string
+          mime: string
+          size_bytes: number
         }[]
       }
       effective_permissions: {

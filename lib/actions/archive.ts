@@ -4,8 +4,10 @@ import { revalidatePath } from "next/cache";
 
 import type { ActionResult } from "@/lib/actions/types";
 import type { TablesInsert } from "@/lib/database.types";
-import { requirePermission } from "@/lib/queries/session";
-import type { LedgerInput, PaperRefInput, PaperRefKind } from "@/lib/queries/types";
+import { BUCKET, MAX_BYTES, isLink, signedDocumentUrl, sniffMime } from "@/lib/documents";
+import { requirePermission, requireStaff } from "@/lib/queries/session";
+import type { DocumentLink, LedgerInput, PaperRefInput, PaperRefKind } from "@/lib/queries/types";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
 // The archive (A, 5.6, D-29): writing. RLS and the triggers check the rest (one receipt number
@@ -112,4 +114,72 @@ export async function addPaperRef(input: PaperRefInput): Promise<ActionResult<{ 
   }
   revalidatePath("/archive");
   return { ok: true, data: { id: data.id } };
+}
+
+// --- Attachments (5.7, D-30) ---
+
+/**
+ * Attach one file to a record. The browser shrinks photos to WebP first (FileDrop, D-30); here
+ * the first bytes decide the type, the person's own database call decides whether they may,
+ * then the secret key puts it in the private bucket and the row is saved as the person.
+ * FormData: file, kind, id.
+ */
+export async function uploadDocument(form: FormData): Promise<ActionResult<{ id: string }>> {
+  await requireStaff();
+  const file = form.get("file");
+  const link = { kind: String(form.get("kind")), id: String(form.get("id")) } as DocumentLink;
+  if (!isLink(link)) return bad("السجل المربوط مش واضح.");
+  if (!(file instanceof File) || file.size === 0) return bad("اختاري ملف.", "file");
+  if (file.size > MAX_BYTES) return bad("الملف أكبر من 10 ميجا.", "file");
+
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const kind = sniffMime(bytes);
+  if (!kind) return bad("بنقبل صور (WebP، JPG، PNG) أو PDF بس.", "file");
+
+  const supabase = await createClient();
+  const { data: may } = await supabase.rpc("can_attach", { p_kind: link.kind, p_id: link.id });
+  if (may !== true) return { ok: false, error: { code: "forbidden", message: "ما بتقدري ترفعي ملف على هالسجل." } };
+
+  const path = `${link.kind}/${link.id}/${crypto.randomUUID()}.${kind.ext}`;
+  const admin = createAdminClient();
+  const { error: uploadError } = await admin.storage.from(BUCKET).upload(path, bytes, { contentType: kind.mime, upsert: false });
+  if (uploadError) return { ok: false, error: { code: "unknown", message: "ما ارتفع الملف. جرّبي كمان مرة." } };
+
+  const name = file.name.trim() || `ملف.${kind.ext}`;
+  const { data, error } = await supabase.rpc("add_document", {
+    p_kind: link.kind,
+    p_id: link.id,
+    p_storage_path: path,
+    p_file_name: name,
+    p_mime: kind.mime,
+    p_size: bytes.byteLength,
+  });
+  if (error || !data) {
+    // Nothing points at the file we just put there: take it back out.
+    await admin.storage.from(BUCKET).remove([path]);
+    if (error?.message === "forbidden") return { ok: false, error: { code: "forbidden", message: "ما بتقدري ترفعي ملف على هالسجل." } };
+    return { ok: false, error: { code: "unknown", message: "ما انحفظ الملف. جرّبي كمان مرة." } };
+  }
+  revalidatePath("/", "layout");
+  return { ok: true, data: { id: data } };
+}
+
+/** A 5-minute link to open a file (for a click in the browser). */
+export async function openDocument(documentId: string): Promise<ActionResult<{ url: string }>> {
+  await requireStaff();
+  const url = await signedDocumentUrl(documentId);
+  if (!url) return { ok: false, error: { code: "not_found", message: "ما لقينا الملف. ممكن انأرشف." } };
+  return { ok: true, data: { url } };
+}
+
+/** "حذف" a file = archive it, with the reason (D-16, D-30). The file itself stays 90 days. */
+export async function archiveDocument(documentId: string, reason: string): Promise<ActionResult<null>> {
+  await requirePermission("archive");
+  if (!UUID.test(documentId)) return { ok: false, error: { code: "not_found", message: "ما لقينا الملف." } };
+  if (!reason.trim()) return bad("السبب لازم ينكتب.", "reason");
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("archive_record", { p_table: "public.documents", p_id: documentId, p_reason: reason.trim() });
+  if (error || data !== true) return { ok: false, error: { code: "not_found", message: "ما انأرشف الملف: ممكن يكون مؤرشف من قبل." } };
+  revalidatePath("/", "layout");
+  return { ok: true, data: null };
 }

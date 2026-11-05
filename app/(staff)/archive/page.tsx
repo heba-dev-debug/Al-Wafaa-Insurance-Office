@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ArchiveView } from "@/components/staff/archive/ArchiveView";
-import { findPaperRefs, getLedgers } from "@/lib/queries/archive";
+import { findPaperRefs, getDocumentUrl, getDocuments, getLedgers } from "@/lib/queries/archive";
 import { requirePermission } from "@/lib/queries/session";
 import { one } from "@/lib/url";
 
@@ -35,8 +35,16 @@ async function Archive({ searchParams }: Pick<PageProps<"/archive">, "searchPara
     searching ? findPaperRefs({ ledgerId, page: ledgerPage, receiptNo, customer, pageNo }) : null,
   ]);
 
+  // One ledger page: its photo hangs on the page's first paper reference (D-29, D-30).
+  const pageRef = ledgerId && ledgerPage ? results?.rows.find((r) => r.ledger.id === ledgerId && r.page === ledgerPage) : undefined;
+  const photos = pageRef ? await getDocuments({ kind: "paper_ref", id: pageRef.id }) : [];
+  const image = photos.find((d) => d.mime !== "application/pdf");
+  const photoUrl = image ? await getDocumentUrl(image.id) : null;
+
   return (
     <ArchiveView
+      page={pageRef ? { refId: pageRef.id, photos, photoUrl } : null}
+      canArchive={viewer.role !== "followup"}
       ledgers={ledgers}
       results={results}
       query={query}
