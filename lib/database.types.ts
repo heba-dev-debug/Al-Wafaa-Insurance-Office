@@ -482,6 +482,20 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "documents_policy_fk"
+            columns: ["policy_id"]
+            isOneToOne: false
+            referencedRelation: "policies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "documents_policy_fk"
+            columns: ["policy_id"]
+            isOneToOne: false
+            referencedRelation: "policies_with_state"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "documents_receivable_id_fkey"
             columns: ["receivable_id"]
             isOneToOne: false
@@ -497,6 +511,146 @@ export type Database = {
           },
           {
             foreignKeyName: "documents_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      insurance_companies: {
+        Row: {
+          archive_reason: string | null
+          archived_at: string | null
+          archived_by: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          is_active: boolean
+          name: string
+          name_norm: string | null
+          sort_order: number
+          updated_at: string | null
+          updated_by: string | null
+        }
+        Insert: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          name_norm?: string | null
+          sort_order?: number
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Update: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          name_norm?: string | null
+          sort_order?: number
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "insurance_companies_archived_by_fkey"
+            columns: ["archived_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "insurance_companies_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "insurance_companies_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      insurance_types: {
+        Row: {
+          archive_reason: string | null
+          archived_at: string | null
+          archived_by: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          is_active: boolean
+          name: string
+          name_norm: string | null
+          reminder_schedule_id: string | null
+          sort_order: number
+          subject: string
+          updated_at: string | null
+          updated_by: string | null
+        }
+        Insert: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          name_norm?: string | null
+          reminder_schedule_id?: string | null
+          sort_order?: number
+          subject: string
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Update: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          name_norm?: string | null
+          reminder_schedule_id?: string | null
+          sort_order?: number
+          subject?: string
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "insurance_types_archived_by_fkey"
+            columns: ["archived_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "insurance_types_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "insurance_types_updated_by_fkey"
             columns: ["updated_by"]
             isOneToOne: false
             referencedRelation: "staff"
@@ -797,6 +951,20 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "paper_refs_policy_fk"
+            columns: ["policy_id"]
+            isOneToOne: false
+            referencedRelation: "policies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "paper_refs_policy_fk"
+            columns: ["policy_id"]
+            isOneToOne: false
+            referencedRelation: "policies_with_state"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "paper_refs_receivable_id_fkey"
             columns: ["receivable_id"]
             isOneToOne: false
@@ -1045,6 +1213,181 @@ export type Database = {
           },
         ]
       }
+      policies: {
+        Row: {
+          archive_reason: string | null
+          archived_at: string | null
+          archived_by: string | null
+          cancel_reason: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          currency: string
+          customer_id: string
+          expires_on: string
+          id: string
+          issued_on: string | null
+          notes: string | null
+          number: string
+          number_norm: string | null
+          premium: number
+          property_id: string | null
+          referral_source_id: string | null
+          renewed_from_id: string | null
+          responsible_staff_id: string | null
+          starts_on: string
+          status: string
+          sum_insured: number | null
+          type_id: string
+          updated_at: string | null
+          updated_by: string | null
+          vehicle_id: string | null
+        }
+        Insert: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          cancel_reason?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          customer_id: string
+          expires_on: string
+          id?: string
+          issued_on?: string | null
+          notes?: string | null
+          number: string
+          number_norm?: string | null
+          premium: number
+          property_id?: string | null
+          referral_source_id?: string | null
+          renewed_from_id?: string | null
+          responsible_staff_id?: string | null
+          starts_on: string
+          status?: string
+          sum_insured?: number | null
+          type_id: string
+          updated_at?: string | null
+          updated_by?: string | null
+          vehicle_id?: string | null
+        }
+        Update: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          cancel_reason?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          customer_id?: string
+          expires_on?: string
+          id?: string
+          issued_on?: string | null
+          notes?: string | null
+          number?: string
+          number_norm?: string | null
+          premium?: number
+          property_id?: string | null
+          referral_source_id?: string | null
+          renewed_from_id?: string | null
+          responsible_staff_id?: string | null
+          starts_on?: string
+          status?: string
+          sum_insured?: number | null
+          type_id?: string
+          updated_at?: string | null
+          updated_by?: string | null
+          vehicle_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "policies_archived_by_fkey"
+            columns: ["archived_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "policies_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "insurance_companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "policies_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "policies_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "policies_property_id_fkey"
+            columns: ["property_id"]
+            isOneToOne: false
+            referencedRelation: "properties"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "policies_referral_source_id_fkey"
+            columns: ["referral_source_id"]
+            isOneToOne: false
+            referencedRelation: "referral_sources"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "policies_renewed_from_id_fkey"
+            columns: ["renewed_from_id"]
+            isOneToOne: false
+            referencedRelation: "policies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "policies_renewed_from_id_fkey"
+            columns: ["renewed_from_id"]
+            isOneToOne: false
+            referencedRelation: "policies_with_state"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "policies_responsible_staff_id_fkey"
+            columns: ["responsible_staff_id"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "policies_type_id_fkey"
+            columns: ["type_id"]
+            isOneToOne: false
+            referencedRelation: "insurance_types"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "policies_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "policies_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "vehicles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       properties: {
         Row: {
           address: string | null
@@ -1200,6 +1543,20 @@ export type Database = {
             columns: ["customer_id"]
             isOneToOne: false
             referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "receivables_policy_fk"
+            columns: ["policy_id"]
+            isOneToOne: false
+            referencedRelation: "policies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "receivables_policy_fk"
+            columns: ["policy_id"]
+            isOneToOne: false
+            referencedRelation: "policies_with_state"
             referencedColumns: ["id"]
           },
           {
@@ -1485,6 +1842,187 @@ export type Database = {
         }
         Relationships: []
       }
+      policies_with_state: {
+        Row: {
+          archive_reason: string | null
+          archived_at: string | null
+          archived_by: string | null
+          cancel_reason: string | null
+          company_id: string | null
+          created_at: string | null
+          created_by: string | null
+          currency: string | null
+          customer_id: string | null
+          days_left: number | null
+          expires_on: string | null
+          id: string | null
+          issued_on: string | null
+          notes: string | null
+          number: string | null
+          number_norm: string | null
+          premium: number | null
+          property_id: string | null
+          referral_source_id: string | null
+          renewed_from_id: string | null
+          responsible_staff_id: string | null
+          starts_on: string | null
+          state: string | null
+          status: string | null
+          sum_insured: number | null
+          type_id: string | null
+          updated_at: string | null
+          updated_by: string | null
+          vehicle_id: string | null
+        }
+        Insert: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          cancel_reason?: string | null
+          company_id?: string | null
+          created_at?: string | null
+          created_by?: string | null
+          currency?: string | null
+          customer_id?: string | null
+          days_left?: never
+          expires_on?: string | null
+          id?: string | null
+          issued_on?: string | null
+          notes?: string | null
+          number?: string | null
+          number_norm?: string | null
+          premium?: number | null
+          property_id?: string | null
+          referral_source_id?: string | null
+          renewed_from_id?: string | null
+          responsible_staff_id?: string | null
+          starts_on?: string | null
+          state?: never
+          status?: string | null
+          sum_insured?: number | null
+          type_id?: string | null
+          updated_at?: string | null
+          updated_by?: string | null
+          vehicle_id?: string | null
+        }
+        Update: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          cancel_reason?: string | null
+          company_id?: string | null
+          created_at?: string | null
+          created_by?: string | null
+          currency?: string | null
+          customer_id?: string | null
+          days_left?: never
+          expires_on?: string | null
+          id?: string | null
+          issued_on?: string | null
+          notes?: string | null
+          number?: string | null
+          number_norm?: string | null
+          premium?: number | null
+          property_id?: string | null
+          referral_source_id?: string | null
+          renewed_from_id?: string | null
+          responsible_staff_id?: string | null
+          starts_on?: string | null
+          state?: never
+          status?: string | null
+          sum_insured?: number | null
+          type_id?: string | null
+          updated_at?: string | null
+          updated_by?: string | null
+          vehicle_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "policies_archived_by_fkey"
+            columns: ["archived_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "policies_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "insurance_companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "policies_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "policies_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "policies_property_id_fkey"
+            columns: ["property_id"]
+            isOneToOne: false
+            referencedRelation: "properties"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "policies_referral_source_id_fkey"
+            columns: ["referral_source_id"]
+            isOneToOne: false
+            referencedRelation: "referral_sources"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "policies_renewed_from_id_fkey"
+            columns: ["renewed_from_id"]
+            isOneToOne: false
+            referencedRelation: "policies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "policies_renewed_from_id_fkey"
+            columns: ["renewed_from_id"]
+            isOneToOne: false
+            referencedRelation: "policies_with_state"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "policies_responsible_staff_id_fkey"
+            columns: ["responsible_staff_id"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "policies_type_id_fkey"
+            columns: ["type_id"]
+            isOneToOne: false
+            referencedRelation: "insurance_types"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "policies_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "policies_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "vehicles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       receivable_balances: {
         Row: {
           amount: number | null
@@ -1509,6 +2047,20 @@ export type Database = {
             columns: ["customer_id"]
             isOneToOne: false
             referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "receivables_policy_fk"
+            columns: ["policy_id"]
+            isOneToOne: false
+            referencedRelation: "policies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "receivables_policy_fk"
+            columns: ["policy_id"]
+            isOneToOne: false
+            referencedRelation: "policies_with_state"
             referencedColumns: ["id"]
           },
           {
