@@ -1,7 +1,7 @@
 // npm run staff:owner — the first manager account (3.4, D-25). Run once, on your own machine.
 // Asks for the manager's username, name, phone and password in the terminal (the password is
-// never shown or saved anywhere but Supabase Auth). The manager then signs in at /login and
-// sets up the two-step code on the first visit (D-26).
+// never shown or saved anywhere but Supabase Auth). The manager then signs in at /login with the
+// password; the two-step code is optional since D-26 changed (mfa_required can turn it back on).
 //
 // Every other staff member is added from the system by the manager (3.5).
 // Settings come from .env.local (NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SECRET_KEY).
@@ -110,7 +110,7 @@ rl.close();
 // The staff row first (its id names the internal sign-in address), then the login.
 const { data: staff, error: staffError } = await supabase
   .from("staff")
-  .insert({ username, name, phone: phone || null, role: "owner", mfa_required: true })
+  .insert({ username, name, phone: phone || null, role: "owner", mfa_required: false })
   .select("id")
   .single();
 if (staffError) {
@@ -141,4 +141,4 @@ if (linkError) {
 }
 
 console.log(`\nDone. ${name} can sign in at /login as "${username}".`);
-console.log("On the first sign-in the system asks to set up the two-step code (authenticator app).");
+console.log("Use a strong password: since D-26 changed, it is the only thing between the manager account and everything.");

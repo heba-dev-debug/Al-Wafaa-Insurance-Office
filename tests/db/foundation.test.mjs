@@ -73,8 +73,9 @@ describe("who counts as staff", () => {
     assert.deepEqual([...(await perms({ ...ownerNoMfa, aal: "aal2" }))].length, 15);
   });
 
-  test("a manager can't be saved without the two-step code", async () => {
-    await assert.rejects(addStaff(db, { role: "owner", mfa: false }), /staff_owner_needs_mfa/);
+  test("a manager can be saved without the two-step code (D-26 changed), and then needs only the password", async () => {
+    const boss = await addStaff(db, { role: "owner", mfa: false });
+    assert.equal([...(await perms(boss))].length, 15);
   });
 
   test("a visitor has nothing and can't even call has_permission", async () => {
