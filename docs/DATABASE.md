@@ -79,8 +79,8 @@
 | `getPayment(id)` | `PaymentDetail` (مع التصحيحات) | `finance` |
 | **`getCustomerStatement(customerId, { policyId?, from?, to?, method?, staffId?, kinds?, page })`** | `Page<StatementLine>` + `StatementTotals`: كل الحركات من أول يوم، الأقدم أول، **والرصيد بعد كل حركة محسوب بالقاعدة** | `finance` |
 | `getCashbox({ staffId?, date })` | `Cashbox` (حسب الطريقة، والإغلاق) | `finance` |
-| `getLedgers()` | `Ledger[]` | `archive` |
-| `findPaperRefs({ ledgerId?, page?, receiptNo?, customer?, date? })` | `PaperRefRow[]` مع السجل المربوط | `archive` |
+| `getLedgers({ all? })` | `Ledger[]` (مع عدد القيود وآخر صفحة) | `archive` |
+| `findPaperRefs({ ledgerId?, page?, receiptNo?, customer?, pageNo? })` | `Page<PaperRefRow>` مع السجل المربوط وصورة الصفحة | `archive` |
 | `getDocumentUrl(documentId)` | رابط مؤقت 5 دقائق | حسب السجل المربوط |
 
 ### البحث واللوحة والتقارير
@@ -277,7 +277,7 @@ export type ActionErrorCode =
 | `lib/actions/policies.ts` | `createPolicy` (بتعمل الذمة لحالها)، `updatePolicy`، `renewPolicy(oldId, input)`، `cancelPolicy(id, reason)` | `policies` |
 | `lib/actions/licenses.ts` | `createLicense`، `renewLicense`، `cancelLicense` | `licenses` |
 | `lib/actions/finance.ts` | `createReceivable`، **`previewPayment(input)`** (الملخص قبل الحفظ: المتبقي قبل وبعد، بدون ما يحفظ)، `recordPayment(input)`، `reversePayment(id, reason, replacement?)`، `closeCashbox(date, counted, note?)` | `finance` (+`finance_correct`) |
-| `lib/actions/archive.ts` | `createLedger`، `addPaperRef`، `uploadDocument` (بعد التصغير بالمتصفح)، `archiveDocument` | `archive` |
+| `lib/actions/archive.ts` | `createLedger`، `archiveLedger(id, reason)`، `addPaperRef`، `uploadDocument` (بعد التصغير بالمتصفح)، `archiveDocument` | `archive` |
 | `lib/actions/followup.ts` | `logWhatsappAttempt(followUpId, kind)`، `recordContactResult(input)`، `assignFollowUp`، `closeFollowUp(reason)` | `followup` |
 | `lib/actions/public.ts` | `confirmReminder(token, answer: "received" \| "renew")` | — (بالـ token) |
 | `lib/actions/reports.ts` | `logExport(key, filters, rowCount)` | `export` |

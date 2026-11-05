@@ -254,3 +254,61 @@ export type CashboxStaff = {
 };
 
 export type Cashbox = { date: string; isOwner: boolean; staff: CashboxStaff[] };
+
+// --- The archive and ledgers (A, 5.6, D-29) ---
+
+export type LedgerKind = "receipts" | "policies" | "other";
+
+export type Ledger = {
+  id: string;
+  kind: LedgerKind;
+  number: number;
+  label: string | null;
+  startedOn: string | null;
+  endedOn: string | null;
+  notes: string | null;
+  archived: boolean;
+  refs: number;
+  lastPage: number | null;
+};
+
+export type PaperRefKind = "payment" | "receivable" | "customer" | "policy" | "vehicle_license" | "personal_license";
+
+/** One line of a ledger with the record it points at. customer and amount are null without the permission to see them. */
+export type PaperRefRow = {
+  id: string;
+  ledger: { id: string; kind: LedgerKind; number: number; label: string | null };
+  page: number;
+  line: number | null;
+  receiptNo: string | null;
+  entryDate: string | null;
+  note: string | null;
+  kind: PaperRefKind;
+  recordId: string;
+  recordRef: string | null; // "P-00012", "R-00003", "C-01842"
+  customer: { id: string; number: string; name: string } | null;
+  amount: Money | null;
+  reversed: boolean;
+  /** The page's photo (5.7), when one was uploaded. */
+  photoId: string | null;
+};
+
+export type LedgerInput = {
+  kind: LedgerKind;
+  number: number;
+  label?: string;
+  startedOn?: string;
+  endedOn?: string;
+  notes?: string;
+};
+
+/** A paper line for any record (D-29): exactly one of the links. */
+export type PaperRefInput = {
+  ledgerId: string;
+  page: number;
+  line?: number;
+  receiptNo?: string;
+  entryDate?: string;
+  note?: string;
+  link: { kind: PaperRefKind; id: string };
+};
