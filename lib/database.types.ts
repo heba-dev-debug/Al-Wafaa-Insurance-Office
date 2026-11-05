@@ -1682,6 +1682,21 @@ export type Database = {
       identity_hash: { Args: { p_number: string }; Returns: string }
       identity_key: { Args: never; Returns: string }
       is_e164: { Args: { p: string }; Returns: boolean }
+      ledger_list: {
+        Args: { p_all?: boolean }
+        Returns: {
+          archived_at: string
+          ended_on: string
+          id: string
+          kind: string
+          label: string
+          last_page: number
+          notes: string
+          number: number
+          refs: number
+          started_on: string
+        }[]
+      }
       login_key: { Args: { p_login: string }; Returns: string }
       login_locked_until: {
         Args: { p_login: string; p_staff?: string }
@@ -1718,6 +1733,39 @@ export type Database = {
       normalize_identity: { Args: { p: string }; Returns: string }
       normalize_phone: { Args: { p: string }; Returns: string }
       normalize_plate: { Args: { p: string }; Returns: string }
+      paper_ref_search: {
+        Args: {
+          p_customer?: string
+          p_ledger?: string
+          p_page?: number
+          p_page_no?: number
+          p_page_size?: number
+          p_receipt?: string
+        }
+        Returns: {
+          amount: string
+          currency: string
+          customer_id: string
+          customer_name: string
+          customer_number: string
+          entry_date: string
+          id: string
+          kind: string
+          ledger_id: string
+          ledger_kind: string
+          ledger_label: string
+          ledger_number: number
+          line: number
+          note: string
+          page: number
+          photo_id: string
+          receipt_no: string
+          record_id: string
+          record_ref: string
+          reversed: boolean
+          total: number
+        }[]
+      }
       payment_detail: { Args: { p_payment: string }; Returns: Json }
       receivable_left: {
         Args: { p_ignore_payment?: string; p_receivable: string }
