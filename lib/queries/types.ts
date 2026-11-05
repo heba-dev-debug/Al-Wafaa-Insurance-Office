@@ -384,3 +384,26 @@ export type AuditEntry = {
   staff: { id: string; name: string } | null;
   recordRef: string | null; // "P-00012", "C-01842", a username…
 };
+
+// --- Policies (4.6) ---
+
+// D-20: saved by a staff action (draft, awaiting_renewal, renewed, cancelled), or from the date.
+export type PolicyState = "active" | "expiring" | "expired" | "awaiting_renewal" | "draft" | "renewed" | "cancelled";
+export type PolicyStateFilter = PolicyState | "all";
+export type PolicySort = "expires" | "customer" | "premium";
+
+export type PolicyRow = {
+  id: string;
+  number: string;
+  customer: { id: string; number: string; name: string };
+  type: string;
+  company: string;
+  subject: string | null; // the plate, or the property's address and area
+  expiresOn: string;
+  premium: Money;
+  remaining: Money | null; // null without the finance permission (D-24)
+  state: PolicyState;
+  daysLeft: number;
+};
+
+export type Option = { id: string; name: string };
