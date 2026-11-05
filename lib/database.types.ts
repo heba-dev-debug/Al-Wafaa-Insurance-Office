@@ -2152,6 +2152,10 @@ export type Database = {
         Args: { p_id: string; p_reason: string; p_table: unknown }
         Returns: boolean
       }
+      audit_category: {
+        Args: { p_action: string; p_table: string }
+        Returns: string
+      }
       audit_event: {
         Args: {
           p_action: string
@@ -2162,6 +2166,35 @@ export type Database = {
           p_table: string
         }
         Returns: undefined
+      }
+      audit_list: {
+        Args: {
+          p_category?: string
+          p_from?: string
+          p_page?: number
+          p_page_size?: number
+          p_q?: string
+          p_record?: string
+          p_staff?: string
+          p_table?: string
+          p_to?: string
+        }
+        Returns: {
+          action: string
+          after: Json
+          at: string
+          before: Json
+          category: string
+          changed_fields: string[]
+          id: number
+          reason: string
+          record_id: string
+          record_ref: string
+          staff_id: string
+          staff_name: string
+          table_name: string
+          total: number
+        }[]
       }
       can_attach: { Args: { p_id: string; p_kind: string }; Returns: boolean }
       cashbox: { Args: { p_date?: string; p_staff?: string }; Returns: Json }

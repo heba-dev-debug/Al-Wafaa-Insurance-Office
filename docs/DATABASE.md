@@ -42,7 +42,7 @@
 | `getViewer()` | `Viewer`: زائر، موظف بصلاحياته، أو عميل من رابط | — |
 | `getOfficeSettings()` | `OfficeSettings` | أي موظف |
 | `getStaffMembers()`، `getStaffMember(id)`، `getRolePermissions()` | `StaffMember[]`، وصلاحيات كل دور من القاعدة | `staff` |
-| `getAuditLog({ table?, recordId?, staffId?, from?, to?, page })` | `Page<AuditEntry>` | `audit` |
+| `getAuditLog({ category?, q?, staffId?, table?, recordId?, from?, to?, page })` | `Page<AuditEntry>` (قبل وبعد للحقول اللي تغيّرت بس) | `audit` |
 
 ### شغل اليوم والمتابعة
 | الدالة | بترجع | الصلاحية |

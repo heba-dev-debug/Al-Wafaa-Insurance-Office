@@ -364,3 +364,23 @@ export type StaffInput = {
 
 /** The link the person activates their account with, and the WhatsApp message carrying it. */
 export type StaffInvite = { staffId: string; link: string; expiresAt: string; whatsappText: string; whatsappUrl: string | null };
+
+// --- The audit log (A, 3.6, D-17) ---
+
+export type AuditCategory = "all" | "finance" | "customers" | "policies" | "archive" | "security";
+export type AuditAction = "insert" | "update" | "archive" | "reveal" | "export" | "import" | "login";
+
+export type AuditEntry = {
+  id: number;
+  at: string;
+  table: string;
+  recordId: string | null;
+  action: AuditAction;
+  category: Exclude<AuditCategory, "all"> | "other";
+  /** Only the fields that changed (an update), or the new row (an insert). Hidden values show as "[hidden]". */
+  before: Record<string, unknown> | null;
+  after: Record<string, unknown> | null;
+  reason: string | null;
+  staff: { id: string; name: string } | null;
+  recordRef: string | null; // "P-00012", "C-01842", a username…
+};
