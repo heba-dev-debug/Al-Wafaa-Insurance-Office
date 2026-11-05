@@ -34,8 +34,8 @@ describe("roles give the permissions in D-24", () => {
     ]);
   });
 
-  test("followup has follow-up, and reads customers and policies", async () => {
-    assert.deepEqual(await perms(followup), ["customers", "followup", "policies"]);
+  test("followup has follow-up, and reads customers, policies and licenses (1.6)", async () => {
+    assert.deepEqual(await perms(followup), ["customers", "followup", "licenses", "policies"]);
     assert.equal(await can(followup, "finance"), false);
   });
 
