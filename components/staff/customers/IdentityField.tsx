@@ -1,0 +1,68 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Eye, EyeOff, LoaderCircle } from "lucide-react";
+import { revealIdentity } from "@/lib/actions/customers";
+
+const SHOW_FOR_MS = 30_000;
+
+/**
+ * "•••••• 5678" with an eye button (D-28). The full number comes from the server only for staff
+ * with the sensitive permission, every reveal is logged there, and it hides again after 30 seconds.
+ */
+export function IdentityField({ customerId, last4, canReveal }: { customerId: string; last4: string; canReveal: boolean }) {
+  const [number, setNumber] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!number) return;
+    const timer = setTimeout(() => setNumber(null), SHOW_FOR_MS);
+    return () => clearTimeout(timer);
+  }, [number]);
+
+  async function reveal() {
+    setPending(true);
+    setError(null);
+    const res = await revealIdentity(customerId);
+    setPending(false);
+    if (res.ok) setNumber(res.data.number);
+    else setError(res.error.message);
+  }
+
+  return (
+    <div>
+      <div className="flex items-center gap-2">
+        <span className="num text-[14.5px] font-medium">{number ?? `•••••• ${last4}`}</span>
+        {canReveal &&
+          (number ? (
+            <button
+              type="button"
+              onClick={() => setNumber(null)}
+              aria-label="إخفاء رقم الهوية"
+              className="flex size-9 items-center justify-center rounded-small text-ink-2 hover:bg-table-head"
+            >
+              <EyeOff className="size-[18px]" aria-hidden="true" />
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={reveal}
+              disabled={pending}
+              aria-label="إظهار رقم الهوية"
+              className="flex size-9 items-center justify-center rounded-small text-ink-2 hover:bg-table-head"
+            >
+              {pending ? (
+                <LoaderCircle className="size-[18px] animate-spin motion-reduce:animate-none" aria-hidden="true" />
+              ) : (
+                <Eye className="size-[18px]" aria-hidden="true" />
+              )}
+            </button>
+          ))}
+      </div>
+      <p className="text-[12.5px] text-muted" aria-live="polite">
+        {error ?? (number ? "بيختفي بعد 30 ثانية. الإظهار انسجّل باسمك." : null)}
+      </p>
+    </div>
+  );
+}

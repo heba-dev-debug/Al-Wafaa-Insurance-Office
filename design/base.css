@@ -34,6 +34,7 @@
   --nav-group: #7f93a4;    /* group titles in the sidebar */
   --nav-hover: #163448;    /* sidebar link hover */
   --nav-line: #1f3f55;     /* line above the signed-in staff member */
+  --ink-border: #3b5a70;   /* outlined buttons and chips on ink (customer header, phone card) */
   --on-ink-faint: #9fb0bf; /* captions on ink */
 
   /* Status (D-10): always paired with a text label, never color alone */

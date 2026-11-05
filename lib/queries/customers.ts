@@ -2,7 +2,7 @@ import "server-only";
 
 import { createClient } from "@/lib/supabase/server";
 import { requirePermission } from "@/lib/queries/session";
-import type { CustomerFilter, CustomerForEdit, CustomerRow, CustomerSort, Page, ReferralSource } from "@/lib/queries/types";
+import type { CustomerFile, CustomerFilter, CustomerForEdit, CustomerRow, CustomerSort, Page, ReferralSource } from "@/lib/queries/types";
 
 // Customers: reading (B, 4.1-4.5). Writing is in lib/actions/customers.ts.
 
@@ -99,4 +99,55 @@ export async function getReferralSources(): Promise<ReferralSource[]> {
     .order("sort_order")
     .order("name");
   return data ?? [];
+}
+
+/** Everything the customer file shows (4.3), or null when not found or archived. */
+export async function getCustomerFile(id: string): Promise<CustomerFile | null> {
+  await requirePermission("customers");
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
+  const supabase = await createClient();
+  const { data: c } = await supabase
+    .from("customers")
+    .select("id, number, full_name, created_at, email, area, address, notes, whatsapp_consent, consent_at, referral_sources(name)")
+    .eq("id", id)
+    .is("archived_at", null)
+    .maybeSingle();
+  if (!c) return null;
+
+  const [phones, identity, vehicles, properties] = await Promise.all([
+    supabase
+      .from("customer_phones")
+      .select("phone, label, is_primary")
+      .eq("customer_id", id)
+      .is("archived_at", null)
+      .order("is_primary", { ascending: false })
+      .order("created_at"),
+    // followup gets no row here (RLS), so nothing about the identity is shown to them.
+    supabase.from("customer_identities").select("id_type, last4").eq("customer_id", id).is("archived_at", null).maybeSingle(),
+    supabase.from("vehicles").select("id, plate, make, model, year").eq("customer_id", id).is("archived_at", null).order("created_at"),
+    supabase
+      .from("properties")
+      .select("id, kind, address, area, description")
+      .eq("customer_id", id)
+      .is("archived_at", null)
+      .order("created_at"),
+  ]);
+
+  return {
+    id: c.id,
+    number: c.number,
+    name: c.full_name,
+    createdAt: c.created_at,
+    phones: (phones.data ?? []).map((p) => ({ number: p.phone, label: p.label, isPrimary: p.is_primary })),
+    email: c.email,
+    area: c.area,
+    address: c.address,
+    referral: c.referral_sources?.name ?? null,
+    notes: c.notes,
+    whatsappConsent: c.whatsapp_consent,
+    consentAt: c.consent_at,
+    identity: identity.data ? { type: identity.data.id_type, last4: identity.data.last4 } : null,
+    vehicles: vehicles.data ?? [],
+    properties: properties.data ?? [],
+  };
 }

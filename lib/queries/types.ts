@@ -83,6 +83,29 @@ export type CustomerForEdit = Omit<CustomerInput, "identity"> & {
 
 export type ReferralSource = { id: string; name: string };
 
+// The customer file (4.3). Policies, licenses, follow-ups and the portal link join it with
+// 4.6, 4.9, 6.x and 9.1; the balance comes from getStatementTotals (A, 5.8).
+export type CustomerFile = {
+  id: string;
+  number: string;
+  name: string;
+  createdAt: string;
+  phones: { number: string; label: string | null; isPrimary: boolean }[];
+  email: string | null;
+  area: string | null;
+  address: string | null;
+  referral: string | null;
+  notes: string | null;
+  whatsappConsent: boolean;
+  consentAt: string | null;
+  identity: { type: string; last4: string } | null; // masked; the full number only via revealIdentity (D-28)
+  vehicles: Vehicle[];
+  properties: Property[];
+};
+
+export type Vehicle = { id: string; plate: string; make: string | null; model: string | null; year: number | null };
+export type Property = { id: string; kind: string; address: string | null; area: string | null; description: string | null };
+
 // --- Money (A, 5.1-5.4). Amounts are text from the database, never JS numbers (D-15) ---
 
 export type ReceivableStatus = "unpaid" | "partial" | "paid" | "overdue";

@@ -33,6 +33,7 @@
   --color-nav-group: #7f93a4;
   --color-nav-hover: #163448;
   --color-nav-line: #1f3f55;
+  --color-ink-border: #3b5a70;
   --color-on-ink-faint: #9fb0bf;
 
   /* Status: always paired with a text label, never color alone */
