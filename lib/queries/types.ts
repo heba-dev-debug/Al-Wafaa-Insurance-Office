@@ -329,3 +329,38 @@ export type DocumentItem = {
   createdAt: string;
   createdBy: string | null;
 };
+
+// --- Staff and permissions (A, 3.5, D-24, D-25) ---
+
+export type StaffMember = {
+  id: string;
+  username: string;
+  name: string;
+  phone: string | null;
+  email: string | null;
+  role: StaffRole;
+  extraPermissions: Permission[];
+  revokedPermissions: Permission[];
+  /** What the role gives, plus extra, minus revoked: computed by the database. */
+  permissions: Permission[];
+  access: "anywhere" | "office_only";
+  mfaRequired: boolean;
+  isActive: boolean;
+  activated: boolean;
+  /** An activation link is waiting, until then. */
+  inviteExpiresAt: string | null;
+  lastLoginAt: string | null;
+};
+
+export type StaffInput = {
+  username: string;
+  name: string;
+  phone?: string; // "+970599123456" (PhoneInput)
+  role: StaffRole;
+  extraPermissions: Permission[];
+  revokedPermissions?: Permission[];
+  access: "anywhere" | "office_only";
+};
+
+/** The link the person activates their account with, and the WhatsApp message carrying it. */
+export type StaffInvite = { staffId: string; link: string; expiresAt: string; whatsappText: string; whatsappUrl: string | null };

@@ -230,3 +230,47 @@ export async function signOutEverywhere() {
   await clearSignInCookies();
   redirect("/login");
 }
+
+/**
+ * The activation link (3.5, D-25): the person chooses their own password, nobody else ever sees
+ * it. The server creates their login with the secret key and ties it to the staff row; the link
+ * then stops working. They sign in at /login after.
+ */
+export async function activateAccount(token: string, password: string): Promise<ActionResult<{ username: string }>> {
+  const expired = {
+    ok: false as const,
+    error: { code: "not_found" as const, message: "الرابط انتهى أو انستعمل قبل. اطلب من المدير رابط جديد." },
+  };
+  if (!/^[0-9a-f]{48}$/.test(token ?? "")) return expired;
+  if (typeof password !== "string" || password.length < 8 || password.length > 72) {
+    return { ok: false, error: { code: "invalid_input", message: "كلمة السر لازم تكون 8 أحرف على الأقل.", field: "password" } };
+  }
+
+  const admin = createAdminClient();
+  const { data: rows } = await admin.rpc("invite_lookup", { p_token: token });
+  const who = rows?.[0];
+  if (!who) return expired;
+
+  const { data: email } = await admin.rpc("staff_auth_email", { p_staff: who.staff_id });
+  if (!email) return fail("unknown", TRY_AGAIN);
+  const { data: created, error: createError } = await admin.auth.admin.createUser({
+    email,
+    password,
+    email_confirm: true,
+    user_metadata: { staff_id: who.staff_id },
+  });
+  if (createError || !created.user) {
+    const weak = createError?.message?.toLowerCase().includes("password");
+    return weak
+      ? { ok: false, error: { code: "invalid_input", message: "كلمة السر ضعيفة. اختار وحدة أطول أو فيها أرقام وحروف.", field: "password" } }
+      : fail("unknown", TRY_AGAIN);
+  }
+
+  const { data: used } = await admin.rpc("use_staff_invite", { p_token: token, p_user: created.user.id });
+  if (used !== true) {
+    // The link stopped working meanwhile (used in another tab, replaced, or the account switched off).
+    await admin.auth.admin.deleteUser(created.user.id);
+    return expired;
+  }
+  return { ok: true, data: { username: who.username } };
+}

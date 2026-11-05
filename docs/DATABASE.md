@@ -41,7 +41,7 @@
 |---|---|---|
 | `getViewer()` | `Viewer`: زائر، موظف بصلاحياته، أو عميل من رابط | — |
 | `getOfficeSettings()` | `OfficeSettings` | أي موظف |
-| `getStaffMembers()` | `StaffMember[]` | `staff` |
+| `getStaffMembers()`، `getStaffMember(id)`، `getRolePermissions()` | `StaffMember[]`، وصلاحيات كل دور من القاعدة | `staff` |
 | `getAuditLog({ table?, recordId?, staffId?, from?, to?, page })` | `Page<AuditEntry>` | `audit` |
 
 ### شغل اليوم والمتابعة
@@ -271,7 +271,7 @@ export type ActionErrorCode =
 | الملف | الدوال | الصلاحية |
 |---|---|---|
 | `lib/actions/auth.ts` | `signIn`، `verifyMfa`، `signOut`، `signOutEverywhere`، `activateAccount(token, password)` | — |
-| `lib/actions/staff.ts` | `inviteStaff` (بترجع رابط التفعيل ونص واتساب)، `updateStaff`، `deactivateStaff` | `staff` |
+| `lib/actions/staff.ts` | `inviteStaff(input)` (بترجع رابط التفعيل ونص واتساب ورابط wa.me)، `resendInvite(id)`، `updateStaff(id, input)`، `setStaffActive(id, active, reason)` | `staff` |
 | `lib/actions/customers.ts` | `createCustomer` (بترجع `duplicate_customer` مع المشابهين إلا إذا `confirmNew`)، `updateCustomer`، `archiveCustomer(reason)`، `mergeCustomers(keepId, mergeId, reason)`، `setIdentity`، `createPortalLink` | `customers` (+`sensitive`) |
 | `lib/actions/assets.ts` | `saveVehicle`، `saveProperty`، `archiveVehicle` | `customers` |
 | `lib/actions/policies.ts` | `createPolicy` (بتعمل الذمة لحالها)، `updatePolicy`، `renewPolicy(oldId, input)`، `cancelPolicy(id, reason)` | `policies` |
