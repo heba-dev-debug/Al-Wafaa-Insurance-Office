@@ -95,3 +95,34 @@ export async function checkSimilarCustomers(params: {
   if (error) return [];
   return (data as DbSimilar[]).map(toSimilar);
 }
+
+/**
+ * The full identity number, for staff with the sensitive permission (D-28). The database logs
+ * every call, refused ones too, and the screen hides the number again after 30 seconds.
+ */
+export async function revealIdentity(customerId: string): Promise<ActionResult<{ number: string }>> {
+  await requirePermission("customers");
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("reveal_identity", { p_customer: customerId });
+  if (error) return { ok: false, error: { code: "unknown", message: "ما قدرنا نفتح الرقم." } };
+  const res = data as { ok: boolean; number?: string; code?: string };
+  if (res.ok && res.number) return { ok: true, data: { number: res.number } };
+  if (res.code === "not_found") return { ok: false, error: { code: "not_found", message: "ما في رقم هوية محفوظ." } };
+  return { ok: false, error: { code: "forbidden", message: "إظهار الرقم بيحتاج صلاحية «البيانات الحساسة»." } };
+}
+
+/** Archive a customer with a reason (D-16). Nothing is deleted; the audit log keeps it all. */
+export async function archiveCustomer(customerId: string, reason: string): Promise<ActionResult<null>> {
+  const viewer = await requirePermission("customers");
+  if (viewer.role === "followup") {
+    return { ok: false, error: { code: "forbidden", message: "ما عندك صلاحية تأرشف عملاء." } };
+  }
+  if (!reason.trim()) return { ok: false, error: { code: "invalid_input", message: "السبب لازم ينكتب.", field: "reason" } };
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("archive_record", { p_table: "public.customers", p_id: customerId, p_reason: reason.trim() });
+  if (error || data !== true) {
+    return { ok: false, error: { code: "not_found", message: "ما انأرشف: ممكن يكون مؤرشف من قبل أو انحذف من القائمة." } };
+  }
+  revalidatePath("/customers");
+  return { ok: true, data: null };
+}

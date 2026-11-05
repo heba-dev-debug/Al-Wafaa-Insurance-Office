@@ -97,8 +97,7 @@ export function CustomerForm({ customer, sources }: { customer?: CustomerForEdit
     setServerErrors({});
     const result = customer ? await updateCustomer(customer.id, input(), { confirmNew }) : await createCustomer(input(), { confirmNew });
     if (result.ok) {
-      // Until the customer file (4.3) exists, land on the list showing the saved customer.
-      router.push(`/customers?q=${encodeURIComponent(result.data.number)}`);
+      router.push(`/customers/${result.data.id}`);
       router.refresh();
       return;
     }
