@@ -1539,10 +1539,19 @@ export type Database = {
         }
         Returns: undefined
       }
+      cashbox: { Args: { p_date?: string; p_staff?: string }; Returns: Json }
+      cashbox_expected: {
+        Args: { p_date: string; p_staff: string }
+        Returns: Json
+      }
       check_payment_total: { Args: { p_payment: string }; Returns: undefined }
       check_receipt_free: {
         Args: { p_except: string; p_ledger: string; p_receipt: string }
         Returns: undefined
+      }
+      close_cashbox: {
+        Args: { p_counted: Json; p_date: string; p_note?: string }
+        Returns: Json
       }
       current_staff_id: { Args: never; Returns: string }
       customer_list: {

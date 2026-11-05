@@ -23,6 +23,7 @@ export type ActionErrorCode =
   | "future_date"
   | "already_renewed"
   | "already_reversed"
+  | "already_closed" // the day's cashbox was closed already (D-39)
   | "stale" // someone changed the record at the same time; reload
   | "rate_limited"
   | "wrong_credentials"

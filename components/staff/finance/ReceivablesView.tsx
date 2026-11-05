@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Form from "next/form";
-import { Banknote, Receipt, Search } from "lucide-react";
+import { Banknote, Receipt, Search, Wallet } from "lucide-react";
 import { ButtonLink, buttonClass } from "@/components/Button";
 import { Card, CardHeader, KpiCard, KpiGrid } from "@/components/Card";
 import { DataTable, type Column } from "@/components/DataTable";
@@ -145,9 +145,14 @@ export function ReceivablesView({
         title="الذمم والدفعات"
         eyebrow="المستحق والمحصّل والمتبقي"
         actions={
-          <ButtonLink href="/finance/pay" variant="primary" icon={<Receipt className="size-4" aria-hidden="true" />}>
-            تسجيل دفعة
-          </ButtonLink>
+          <div className="flex flex-wrap gap-2">
+            <ButtonLink href="/finance/cashbox" icon={<Wallet className="size-4" aria-hidden="true" />}>
+              صندوق اليوم
+            </ButtonLink>
+            <ButtonLink href="/finance/pay" variant="primary" icon={<Receipt className="size-4" aria-hidden="true" />}>
+              تسجيل دفعة
+            </ButtonLink>
+          </div>
         }
       />
 

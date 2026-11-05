@@ -260,7 +260,7 @@ export type ActionErrorCode =
   | "duplicate_receipt"    // رقم السند موجود بنفس الدفتر
   | "overpayment"          // الدفعة أكبر من المتبقي
   | "currency_mismatch" | "future_date"
-  | "already_renewed" | "already_reversed"
+  | "already_renewed" | "already_reversed" | "already_closed"
   | "stale"                // حدا عدّل السجل بنفس الوقت، رجّع حمّل
   | "rate_limited" | "wrong_credentials"
   | "account_locked"       // 5 محاولات غلط: موقوف 15 دقيقة (D-26)
@@ -276,7 +276,7 @@ export type ActionErrorCode =
 | `lib/actions/assets.ts` | `saveVehicle`، `saveProperty`، `archiveVehicle` | `customers` |
 | `lib/actions/policies.ts` | `createPolicy` (بتعمل الذمة لحالها)، `updatePolicy`، `renewPolicy(oldId, input)`، `cancelPolicy(id, reason)` | `policies` |
 | `lib/actions/licenses.ts` | `createLicense`، `renewLicense`، `cancelLicense` | `licenses` |
-| `lib/actions/finance.ts` | `createReceivable`، **`previewPayment(input)`** (الملخص قبل الحفظ: المتبقي قبل وبعد، بدون ما يحفظ)، `recordPayment(input)`، `reversePayment(id, reason, replacement?)`، `closeCashbox(date, countedAmounts)` | `finance` (+`finance_correct`) |
+| `lib/actions/finance.ts` | `createReceivable`، **`previewPayment(input)`** (الملخص قبل الحفظ: المتبقي قبل وبعد، بدون ما يحفظ)، `recordPayment(input)`، `reversePayment(id, reason, replacement?)`، `closeCashbox(date, counted, note?)` | `finance` (+`finance_correct`) |
 | `lib/actions/archive.ts` | `createLedger`، `addPaperRef`، `uploadDocument` (بعد التصغير بالمتصفح)، `archiveDocument` | `archive` |
 | `lib/actions/followup.ts` | `logWhatsappAttempt(followUpId, kind)`، `recordContactResult(input)`، `assignFollowUp`، `closeFollowUp(reason)` | `followup` |
 | `lib/actions/public.ts` | `confirmReminder(token, answer: "received" \| "renew")` | — (بالـ token) |
@@ -423,7 +423,7 @@ scheduled ──► ready ──► sent ──► delivered ──► read
 | `record_payment(...)` | بتفحص كل قواعد D-15، بتوزّع، بتربط المرجع، بترجع المتبقي، بمعاملة وحدة |
 | `reverse_payment(id, reason)` | القيد العكسي. وللتصحيح مع دفعة صحيحة بنفس الخطوة: `record_payment(… p_replaces, p_replace_reason)` |
 | `customer_statement(customer_id, filters)` | الذمم والدفعات والتصحيحات كحركات مرتّبة بالوقت، مع **الرصيد التراكمي** (`sum() over (order by at)`) بدون الدفعات المصحّحة |
-| `close_cashbox(staff, date, counted)` | بتحسب المتوقع من الدفعات، بتحفظ الفرق، وما بتتعاد |
+| `cashbox(date, staff?)` و `close_cashbox(date, counted, note)` | الصندوق: المستلم حسب الطريقة والعملة (بدون المصحّح). الإغلاق للموظف نفسه بس: بتحسب المتوقع من الدفعات والفرق، بتحفظهم مرة وحدة (`already_closed`)، وما بتتعدّل |
 | `generate_reminders(day)` | كل يوم (`pg_cron`): لكل وثيقة `active` بتنتهي حسب الجدول، بتعمل التنبيه والمتابعة (إذا مش موجودين)، وبتحسب الأولوية، وبتحوّل اللي ما ردّ |
 | `followup_priority(...)` | المنتهي أول، بعدين ما ردّ، بعدين الأقرب، بعدين الأقدم |
 | `confirm_by_token(token, answer)` | بتفحص الـ hash والمدة، بتسجّل الرد، بتوقف الرسائل، وبتعمل متابعة إذا "بدي أجدد" |

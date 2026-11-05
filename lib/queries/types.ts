@@ -224,3 +224,33 @@ export type StatementTotals = {
   firstPaymentAt: string | null;
   lastPaymentAt: string | null;
 };
+
+// --- The day's cashbox (A, 5.5, D-39). Amounts are text, computed by the database ---
+
+/** What was received, a count or a difference: one amount per method and currency. */
+export type CashAmount = { method: PaymentMethod; amount: Money };
+
+/** "إغلاق اليوم": what's in hand, { cash: { ILS: "1200.00" } }. */
+export type CashCount = Partial<Record<PaymentMethod, Partial<Record<Money["currency"], string>>>>;
+
+export type CashClosing = {
+  id: string;
+  expected: CashAmount[];
+  counted: CashAmount[];
+  difference: CashAmount[];
+  note: string | null;
+  at: string;
+  /** A payment was recorded or reversed after closing: today's total no longer matches. */
+  changedSince: boolean;
+};
+
+export type CashboxStaff = {
+  staffId: string;
+  name: string;
+  isMe: boolean;
+  received: (CashAmount & { count: number })[];
+  reversed: number;
+  closing: CashClosing | null;
+};
+
+export type Cashbox = { date: string; isOwner: boolean; staff: CashboxStaff[] };
