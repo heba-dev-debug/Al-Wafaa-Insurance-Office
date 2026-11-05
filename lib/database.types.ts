@@ -1743,6 +1743,67 @@ export type Database = {
           },
         ]
       }
+      staff_invites: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          expires_at: string
+          id: string
+          revoked_at: string | null
+          staff_id: string
+          token_hash: string
+          updated_at: string | null
+          updated_by: string | null
+          used_at: string | null
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          expires_at: string
+          id?: string
+          revoked_at?: string | null
+          staff_id: string
+          token_hash: string
+          updated_at?: string | null
+          updated_by?: string | null
+          used_at?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          expires_at?: string
+          id?: string
+          revoked_at?: string | null
+          staff_id?: string
+          token_hash?: string
+          updated_at?: string | null
+          updated_by?: string | null
+          used_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "staff_invites_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "staff_invites_staff_id_fkey"
+            columns: ["staff_id"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "staff_invites_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       vehicles: {
         Row: {
           archive_reason: string | null
@@ -2266,6 +2327,7 @@ export type Database = {
           username: string
         }[]
       }
+      invite_token_hash: { Args: { p_token: string }; Returns: string }
       is_e164: { Args: { p: string }; Returns: boolean }
       ledger_list: {
         Args: { p_all?: boolean }
@@ -2287,6 +2349,7 @@ export type Database = {
         Args: { p_login: string; p_staff?: string }
         Returns: string
       }
+      may_manage_staff: { Args: { p_staff: string }; Returns: boolean }
       may_see_linked: {
         Args: {
           p_customer: string
@@ -2427,6 +2490,10 @@ export type Database = {
         Args: { p_customer: string; p_number: string; p_type: string }
         Returns: string
       }
+      set_staff_active: {
+        Args: { p_active: boolean; p_reason: string; p_staff: string }
+        Returns: boolean
+      }
       setup_data_table: {
         Args: { p_hidden?: string[]; p_table: unknown }
         Returns: undefined
@@ -2440,10 +2507,6 @@ export type Database = {
           mfa_required: boolean
           staff_id: string
         }[]
-      }
-      set_staff_active: {
-        Args: { p_active: boolean; p_reason: string; p_staff: string }
-        Returns: boolean
       }
       staff_auth_email: { Args: { p_staff: string }; Returns: string }
       staff_list: {
@@ -2468,12 +2531,12 @@ export type Database = {
       }
       staff_name: { Args: { p_staff: string }; Returns: string }
       staff_role: { Args: never; Returns: string }
+      tidy_receipt_no: { Args: { p: string }; Returns: string }
+      today_hebron: { Args: never; Returns: string }
       use_staff_invite: {
         Args: { p_token: string; p_user: string }
         Returns: boolean
       }
-      tidy_receipt_no: { Args: { p: string }; Returns: string }
-      today_hebron: { Args: never; Returns: string }
     }
     Enums: {
       [_ in never]: never
