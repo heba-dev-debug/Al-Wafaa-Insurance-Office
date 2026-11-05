@@ -2448,6 +2448,44 @@ export type Database = {
         }[]
       }
       payment_detail: { Args: { p_payment: string }; Returns: Json }
+      policy_list: {
+        Args: {
+          p_company?: string
+          p_dir?: string
+          p_expires_before?: string
+          p_page?: number
+          p_page_size?: number
+          p_q?: string
+          p_sort?: string
+          p_staff?: string
+          p_state?: string
+          p_type?: string
+        }
+        Returns: {
+          company_name: string
+          currency: string
+          customer_id: string
+          customer_name: string
+          customer_number: string
+          days_left: number
+          expires_on: string
+          id: string
+          number: string
+          premium: string
+          remaining: string
+          state: string
+          subject: string
+          total: number
+          type_name: string
+        }[]
+      }
+      policy_state_counts: {
+        Args: never
+        Returns: {
+          n: number
+          state: string
+        }[]
+      }
       receivable_left: {
         Args: { p_ignore_payment?: string; p_receivable: string }
         Returns: number
