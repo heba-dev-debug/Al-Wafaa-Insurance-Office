@@ -2117,6 +2117,7 @@ export type Database = {
         Args: { p_counted: Json; p_date: string; p_note?: string }
         Returns: Json
       }
+      create_staff_invite: { Args: { p_staff: string }; Returns: string }
       current_staff_id: { Args: never; Returns: string }
       customer_list: {
         Args: {
@@ -2256,6 +2257,15 @@ export type Database = {
       has_permission: { Args: { p: string }; Returns: boolean }
       identity_hash: { Args: { p_number: string }; Returns: string }
       identity_key: { Args: never; Returns: string }
+      invite_lookup: {
+        Args: { p_token: string }
+        Returns: {
+          expires_at: string
+          name: string
+          staff_id: string
+          username: string
+        }[]
+      }
       is_e164: { Args: { p: string }; Returns: boolean }
       ledger_list: {
         Args: { p_all?: boolean }
@@ -2431,9 +2441,37 @@ export type Database = {
           staff_id: string
         }[]
       }
+      set_staff_active: {
+        Args: { p_active: boolean; p_reason: string; p_staff: string }
+        Returns: boolean
+      }
       staff_auth_email: { Args: { p_staff: string }; Returns: string }
+      staff_list: {
+        Args: never
+        Returns: {
+          access: string
+          activated: boolean
+          email: string
+          extra_permissions: string[]
+          id: string
+          invite_expires_at: string
+          is_active: boolean
+          last_login_at: string
+          mfa_required: boolean
+          name: string
+          permissions: string[]
+          phone: string
+          revoked_permissions: string[]
+          role: string
+          username: string
+        }[]
+      }
       staff_name: { Args: { p_staff: string }; Returns: string }
       staff_role: { Args: never; Returns: string }
+      use_staff_invite: {
+        Args: { p_token: string; p_user: string }
+        Returns: boolean
+      }
       tidy_receipt_no: { Args: { p: string }; Returns: string }
       today_hebron: { Args: never; Returns: string }
     }
