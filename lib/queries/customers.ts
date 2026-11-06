@@ -106,12 +106,18 @@ export async function getCustomerFile(id: string): Promise<CustomerFile | null> 
   await requirePermission("customers");
   if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
   const supabase = await createClient();
-  const { data: c } = await supabase
+  // Two links join customers and referral_sources (who referred this customer, and a source that
+  // is a customer), so the embed names the one it means.
+  const { data: c, error } = await supabase
     .from("customers")
-    .select("id, number, full_name, created_at, email, area, address, notes, whatsapp_consent, consent_at, referral_sources(name)")
+    .select(
+      "id, number, full_name, created_at, email, area, address, notes, whatsapp_consent, consent_at, referral_sources!customers_referral_source_id_fkey(name)",
+    )
     .eq("id", id)
     .is("archived_at", null)
     .maybeSingle();
+  // A failed query is an error page, never a quiet "not found" that hides it.
+  if (error) throw new Error(`customer file: ${error.message}`);
   if (!c) return null;
 
   const [phones, identity, vehicles, properties] = await Promise.all([
