@@ -2,9 +2,20 @@ import "server-only";
 
 import { createClient } from "@/lib/supabase/server";
 import { requirePermission } from "@/lib/queries/session";
-import type { Money, Option, Page, PolicyRow, PolicySort, PolicyState, PolicyStateFilter } from "@/lib/queries/types";
+import type {
+  InsuranceSubject,
+  Money,
+  Option,
+  Page,
+  PolicyFormData,
+  PolicyRow,
+  PolicySort,
+  PolicyState,
+  PolicyStateFilter,
+} from "@/lib/queries/types";
 
-// Policies: reading (B, 4.6-4.8). Search, filters and sorting run in the database (policy_list).
+// Policies: reading (B, 4.6-4.8). Search, filters and sorting run in the database (policy_list);
+// the new-policy form reads its choices here too (4.7).
 
 export const POLICY_STATES: PolicyStateFilter[] = [
   "active", "expiring", "expired", "awaiting_renewal", "draft", "cancelled", "renewed", "all",
@@ -79,4 +90,44 @@ export async function getPolicyLookups(): Promise<{ types: Option[]; companies: 
     supabase.from("insurance_companies").select("id, name").is("archived_at", null).order("sort_order").order("name"),
   ]);
   return { types: types.data ?? [], companies: companies.data ?? [] };
+}
+
+/** What the new-policy form shows for one customer (4.7), or null when the customer isn't there. */
+export async function getPolicyFormData(customerId: string): Promise<PolicyFormData | null> {
+  const viewer = await requirePermission("policies");
+  if (!UUID.test(customerId)) return null;
+  const supabase = await createClient();
+  const { data: c, error } = await supabase
+    .from("customers")
+    .select("id, number, full_name")
+    .eq("id", customerId)
+    .is("archived_at", null)
+    .maybeSingle();
+  if (error) throw new Error(`policy form customer: ${error.message}`);
+  if (!c) return null;
+
+  const [vehicles, properties, types, companies, ledgers] = await Promise.all([
+    supabase.from("vehicles").select("id, plate, make, model, year, chassis_no").eq("customer_id", c.id).is("archived_at", null).order("created_at"),
+    supabase.from("properties").select("id, kind, address, area, description").eq("customer_id", c.id).is("archived_at", null).order("created_at"),
+    supabase.from("insurance_types").select("id, name, subject").eq("is_active", true).is("archived_at", null).order("sort_order").order("name"),
+    supabase.from("insurance_companies").select("id, name").eq("is_active", true).is("archived_at", null).order("sort_order").order("name"),
+    // Empty without archive (RLS), and then the form hides "المرجع الورقي".
+    viewer.permissions.includes("archive")
+      ? supabase.from("ledgers").select("id, number, label, kind").in("kind", ["policies", "receipts"]).is("archived_at", null).order("kind").order("number", { ascending: false })
+      : Promise.resolve({ data: [] as { id: string; number: number; label: string | null; kind: string }[] }),
+  ]);
+
+  return {
+    customer: {
+      id: c.id,
+      number: c.number,
+      name: c.full_name,
+      vehicles: (vehicles.data ?? []).map((v) => ({ id: v.id, plate: v.plate, make: v.make, model: v.model, year: v.year, chassisNo: v.chassis_no })),
+      properties: properties.data ?? [],
+    },
+    types: (types.data ?? []).map((t) => ({ id: t.id, name: t.name, subject: t.subject as InsuranceSubject })),
+    companies: companies.data ?? [],
+    ledgers: (ledgers.data ?? []).map((l) => ({ id: l.id, number: l.number, label: l.label })),
+    canAddAssets: viewer.permissions.includes("customers") && viewer.role !== "followup",
+  };
 }

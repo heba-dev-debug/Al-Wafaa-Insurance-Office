@@ -407,3 +407,38 @@ export type PolicyRow = {
 };
 
 export type Option = { id: string; name: string };
+
+// --- A new policy (4.7) ---
+
+export type InsuranceSubject = "vehicle" | "property" | "none";
+export type PolicyTypeOption = Option & { subject: InsuranceSubject };
+
+/** Everything the new-policy form needs to show its choices. */
+export type PolicyFormData = {
+  customer: { id: string; number: string; name: string; vehicles: Vehicle[]; properties: Property[] };
+  types: PolicyTypeOption[];
+  companies: Option[];
+  /** Ledgers for "المرجع الورقي"; empty without the archive permission. */
+  ledgers: LedgerOption[];
+  canAddAssets: boolean;
+};
+
+export type PolicyInput = {
+  customerId: string;
+  typeId: string;
+  companyId: string;
+  number: string;
+  issuedOn?: string | null;
+  startsOn: string;
+  expiresOn: string;
+  sumInsured?: string | null; // "1250.50", never a JS number (D-15)
+  premium: string;
+  currency: Money["currency"];
+  responsibleStaffId?: string | null;
+  notes?: string | null;
+  vehicleId?: string | null;
+  newVehicle?: { plate: string; make?: string | null; model?: string | null; year?: string | null } | null;
+  propertyId?: string | null;
+  newProperty?: { kind: string; address?: string | null; area?: string | null } | null;
+  paperRef?: { ledgerId: string; page: string; line?: string | null; receiptNo?: string | null } | null;
+};
