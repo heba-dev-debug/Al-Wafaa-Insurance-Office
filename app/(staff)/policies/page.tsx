@@ -52,6 +52,7 @@ async function Policies({ searchParams }: Pick<PageProps<"/policies">, "searchPa
       sort={sort}
       dir={dir}
       showMoney={viewer.permissions.includes("finance")}
+      canAdd={viewer.role !== "followup"}
     />
   );
 }

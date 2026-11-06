@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { FileText, Pencil, Receipt } from "lucide-react";
+import { FileText, Pencil, Plus, Receipt } from "lucide-react";
 import { Card, KpiCard, KpiGrid } from "@/components/Card";
 import { DateText } from "@/components/DateText";
 import { EmptyState } from "@/components/EmptyState";
@@ -39,6 +39,7 @@ export function CustomerFileView({
 }) {
   const canEdit = viewer.role !== "followup";
   const canPay = viewer.permissions.includes("finance");
+  const canAddPolicy = canEdit && viewer.permissions.includes("policies");
   const canReveal = viewer.permissions.includes("sensitive");
 
   return (
@@ -70,12 +71,18 @@ export function CustomerFileView({
               </Link>
             )}
             {canPay && (
-              <Link
-                href={`/finance/pay?customer=${customer.id}`}
-                className="inline-flex min-h-control items-center gap-2 rounded-control bg-gold px-4 font-medium text-ink hover:bg-gold/90"
-              >
+              <Link href={`/finance/pay?customer=${customer.id}`} className={heroButton}>
                 <Receipt className="size-4" aria-hidden="true" />
                 تسجيل دفعة
+              </Link>
+            )}
+            {canAddPolicy && (
+              <Link
+                href={`/policies/new?customer=${customer.id}`}
+                className="inline-flex min-h-control items-center gap-2 rounded-control bg-gold px-4 font-medium text-ink hover:bg-gold/90"
+              >
+                <Plus className="size-4" aria-hidden="true" />
+                بوليصة جديدة
               </Link>
             )}
           </div>

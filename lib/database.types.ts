@@ -2887,6 +2887,7 @@ export type Database = {
         Args: { p_counted: Json; p_date: string; p_note?: string }
         Returns: Json
       }
+      create_policy: { Args: { p: Json }; Returns: Json }
       create_staff_invite: { Args: { p_staff: string }; Returns: string }
       current_staff_id: { Args: never; Returns: string }
       customer_list: {
