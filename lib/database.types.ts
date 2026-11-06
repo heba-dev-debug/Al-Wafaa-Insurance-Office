@@ -1842,6 +1842,7 @@ export type Database = {
           created_by: string | null
           customer_id: string | null
           id: string
+          is_active: boolean
           kind: string
           name: string
           name_norm: string | null
@@ -1857,6 +1858,7 @@ export type Database = {
           created_by?: string | null
           customer_id?: string | null
           id?: string
+          is_active?: boolean
           kind?: string
           name: string
           name_norm?: string | null
@@ -1872,6 +1874,7 @@ export type Database = {
           created_by?: string | null
           customer_id?: string | null
           id?: string
+          is_active?: boolean
           kind?: string
           name?: string
           name_norm?: string | null

@@ -407,3 +407,10 @@ export type PolicyRow = {
 };
 
 export type Option = { id: string; name: string };
+
+// --- The lists in settings (4.10) ---
+
+export type SettingsList = "types" | "companies" | "licenses" | "sources";
+
+/** One entry in a settings list. `group` is the type's subject, the license kind, or the source kind. */
+export type SettingsListItem = { id: string; name: string; group: string | null; active: boolean };
