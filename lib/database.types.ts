@@ -482,6 +482,20 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "documents_personal_license_fk"
+            columns: ["personal_license_id"]
+            isOneToOne: false
+            referencedRelation: "personal_licenses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "documents_personal_license_fk"
+            columns: ["personal_license_id"]
+            isOneToOne: false
+            referencedRelation: "personal_licenses_with_state"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "documents_policy_fk"
             columns: ["policy_id"]
             isOneToOne: false
@@ -514,6 +528,20 @@ export type Database = {
             columns: ["updated_by"]
             isOneToOne: false
             referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "documents_vehicle_license_fk"
+            columns: ["vehicle_license_id"]
+            isOneToOne: false
+            referencedRelation: "vehicle_licenses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "documents_vehicle_license_fk"
+            columns: ["vehicle_license_id"]
+            isOneToOne: false
+            referencedRelation: "vehicle_licenses_with_state"
             referencedColumns: ["id"]
           },
         ]
@@ -724,6 +752,79 @@ export type Database = {
           },
           {
             foreignKeyName: "ledgers_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      license_types: {
+        Row: {
+          archive_reason: string | null
+          archived_at: string | null
+          archived_by: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          is_active: boolean
+          kind: string
+          name: string
+          name_norm: string | null
+          reminder_schedule_id: string | null
+          sort_order: number
+          updated_at: string | null
+          updated_by: string | null
+        }
+        Insert: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_active?: boolean
+          kind: string
+          name: string
+          name_norm?: string | null
+          reminder_schedule_id?: string | null
+          sort_order?: number
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Update: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_active?: boolean
+          kind?: string
+          name?: string
+          name_norm?: string | null
+          reminder_schedule_id?: string | null
+          sort_order?: number
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "license_types_archived_by_fkey"
+            columns: ["archived_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "license_types_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "license_types_updated_by_fkey"
             columns: ["updated_by"]
             isOneToOne: false
             referencedRelation: "staff"
@@ -951,6 +1052,20 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "paper_refs_personal_license_fk"
+            columns: ["personal_license_id"]
+            isOneToOne: false
+            referencedRelation: "personal_licenses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "paper_refs_personal_license_fk"
+            columns: ["personal_license_id"]
+            isOneToOne: false
+            referencedRelation: "personal_licenses_with_state"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "paper_refs_policy_fk"
             columns: ["policy_id"]
             isOneToOne: false
@@ -983,6 +1098,20 @@ export type Database = {
             columns: ["updated_by"]
             isOneToOne: false
             referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "paper_refs_vehicle_license_fk"
+            columns: ["vehicle_license_id"]
+            isOneToOne: false
+            referencedRelation: "vehicle_licenses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "paper_refs_vehicle_license_fk"
+            columns: ["vehicle_license_id"]
+            isOneToOne: false
+            referencedRelation: "vehicle_licenses_with_state"
             referencedColumns: ["id"]
           },
         ]
@@ -1206,6 +1335,135 @@ export type Database = {
           },
           {
             foreignKeyName: "payments_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      personal_licenses: {
+        Row: {
+          archive_reason: string | null
+          archived_at: string | null
+          archived_by: string | null
+          cancel_reason: string | null
+          category: string | null
+          created_at: string
+          created_by: string | null
+          customer_id: string
+          expires_on: string
+          id: string
+          issued_on: string | null
+          notes: string | null
+          number_enc: string | null
+          number_hash: string | null
+          number_last4: string | null
+          renewed_from_id: string | null
+          responsible_staff_id: string | null
+          status: string
+          type_id: string
+          updated_at: string | null
+          updated_by: string | null
+        }
+        Insert: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          cancel_reason?: string | null
+          category?: string | null
+          created_at?: string
+          created_by?: string | null
+          customer_id: string
+          expires_on: string
+          id?: string
+          issued_on?: string | null
+          notes?: string | null
+          number_enc?: string | null
+          number_hash?: string | null
+          number_last4?: string | null
+          renewed_from_id?: string | null
+          responsible_staff_id?: string | null
+          status?: string
+          type_id: string
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Update: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          cancel_reason?: string | null
+          category?: string | null
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string
+          expires_on?: string
+          id?: string
+          issued_on?: string | null
+          notes?: string | null
+          number_enc?: string | null
+          number_hash?: string | null
+          number_last4?: string | null
+          renewed_from_id?: string | null
+          responsible_staff_id?: string | null
+          status?: string
+          type_id?: string
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "personal_licenses_archived_by_fkey"
+            columns: ["archived_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "personal_licenses_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "personal_licenses_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "personal_licenses_renewed_from_id_fkey"
+            columns: ["renewed_from_id"]
+            isOneToOne: false
+            referencedRelation: "personal_licenses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "personal_licenses_renewed_from_id_fkey"
+            columns: ["renewed_from_id"]
+            isOneToOne: false
+            referencedRelation: "personal_licenses_with_state"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "personal_licenses_responsible_staff_id_fkey"
+            columns: ["responsible_staff_id"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "personal_licenses_type_id_fkey"
+            columns: ["type_id"]
+            isOneToOne: false
+            referencedRelation: "license_types"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "personal_licenses_updated_by_fkey"
             columns: ["updated_by"]
             isOneToOne: false
             referencedRelation: "staff"
@@ -1804,6 +2062,149 @@ export type Database = {
           },
         ]
       }
+      vehicle_licenses: {
+        Row: {
+          archive_reason: string | null
+          archived_at: string | null
+          archived_by: string | null
+          cancel_reason: string | null
+          created_at: string
+          created_by: string | null
+          customer_id: string
+          expires_on: string
+          id: string
+          issued_on: string | null
+          notes: string | null
+          number_enc: string | null
+          number_hash: string | null
+          number_last4: string | null
+          policy_id: string | null
+          renewed_from_id: string | null
+          responsible_staff_id: string | null
+          status: string
+          updated_at: string | null
+          updated_by: string | null
+          vehicle_id: string
+        }
+        Insert: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          cancel_reason?: string | null
+          created_at?: string
+          created_by?: string | null
+          customer_id: string
+          expires_on: string
+          id?: string
+          issued_on?: string | null
+          notes?: string | null
+          number_enc?: string | null
+          number_hash?: string | null
+          number_last4?: string | null
+          policy_id?: string | null
+          renewed_from_id?: string | null
+          responsible_staff_id?: string | null
+          status?: string
+          updated_at?: string | null
+          updated_by?: string | null
+          vehicle_id: string
+        }
+        Update: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          cancel_reason?: string | null
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string
+          expires_on?: string
+          id?: string
+          issued_on?: string | null
+          notes?: string | null
+          number_enc?: string | null
+          number_hash?: string | null
+          number_last4?: string | null
+          policy_id?: string | null
+          renewed_from_id?: string | null
+          responsible_staff_id?: string | null
+          status?: string
+          updated_at?: string | null
+          updated_by?: string | null
+          vehicle_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vehicle_licenses_archived_by_fkey"
+            columns: ["archived_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_licenses_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_licenses_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_licenses_policy_id_fkey"
+            columns: ["policy_id"]
+            isOneToOne: false
+            referencedRelation: "policies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_licenses_policy_id_fkey"
+            columns: ["policy_id"]
+            isOneToOne: false
+            referencedRelation: "policies_with_state"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_licenses_renewed_from_id_fkey"
+            columns: ["renewed_from_id"]
+            isOneToOne: false
+            referencedRelation: "vehicle_licenses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_licenses_renewed_from_id_fkey"
+            columns: ["renewed_from_id"]
+            isOneToOne: false
+            referencedRelation: "vehicle_licenses_with_state"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_licenses_responsible_staff_id_fkey"
+            columns: ["responsible_staff_id"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_licenses_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_licenses_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "vehicles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       vehicles: {
         Row: {
           archive_reason: string | null
@@ -1902,6 +2303,135 @@ export type Database = {
           remaining: number | null
         }
         Relationships: []
+      }
+      personal_licenses_with_state: {
+        Row: {
+          archive_reason: string | null
+          archived_at: string | null
+          archived_by: string | null
+          cancel_reason: string | null
+          category: string | null
+          created_at: string | null
+          created_by: string | null
+          customer_id: string | null
+          days_left: number | null
+          expires_on: string | null
+          id: string | null
+          issued_on: string | null
+          notes: string | null
+          number_last4: string | null
+          renewed_from_id: string | null
+          responsible_staff_id: string | null
+          state: string | null
+          status: string | null
+          type_id: string | null
+          updated_at: string | null
+          updated_by: string | null
+        }
+        Insert: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          cancel_reason?: string | null
+          category?: string | null
+          created_at?: string | null
+          created_by?: string | null
+          customer_id?: string | null
+          days_left?: never
+          expires_on?: string | null
+          id?: string | null
+          issued_on?: string | null
+          notes?: string | null
+          number_last4?: string | null
+          renewed_from_id?: string | null
+          responsible_staff_id?: string | null
+          state?: never
+          status?: string | null
+          type_id?: string | null
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Update: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          cancel_reason?: string | null
+          category?: string | null
+          created_at?: string | null
+          created_by?: string | null
+          customer_id?: string | null
+          days_left?: never
+          expires_on?: string | null
+          id?: string | null
+          issued_on?: string | null
+          notes?: string | null
+          number_last4?: string | null
+          renewed_from_id?: string | null
+          responsible_staff_id?: string | null
+          state?: never
+          status?: string | null
+          type_id?: string | null
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "personal_licenses_archived_by_fkey"
+            columns: ["archived_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "personal_licenses_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "personal_licenses_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "personal_licenses_renewed_from_id_fkey"
+            columns: ["renewed_from_id"]
+            isOneToOne: false
+            referencedRelation: "personal_licenses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "personal_licenses_renewed_from_id_fkey"
+            columns: ["renewed_from_id"]
+            isOneToOne: false
+            referencedRelation: "personal_licenses_with_state"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "personal_licenses_responsible_staff_id_fkey"
+            columns: ["responsible_staff_id"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "personal_licenses_type_id_fkey"
+            columns: ["type_id"]
+            isOneToOne: false
+            referencedRelation: "license_types"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "personal_licenses_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       policies_with_state: {
         Row: {
@@ -2129,6 +2659,149 @@ export type Database = {
             columns: ["responsible_staff_id"]
             isOneToOne: false
             referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      vehicle_licenses_with_state: {
+        Row: {
+          archive_reason: string | null
+          archived_at: string | null
+          archived_by: string | null
+          cancel_reason: string | null
+          created_at: string | null
+          created_by: string | null
+          customer_id: string | null
+          days_left: number | null
+          expires_on: string | null
+          id: string | null
+          issued_on: string | null
+          notes: string | null
+          number_last4: string | null
+          policy_id: string | null
+          renewed_from_id: string | null
+          responsible_staff_id: string | null
+          state: string | null
+          status: string | null
+          updated_at: string | null
+          updated_by: string | null
+          vehicle_id: string | null
+        }
+        Insert: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          cancel_reason?: string | null
+          created_at?: string | null
+          created_by?: string | null
+          customer_id?: string | null
+          days_left?: never
+          expires_on?: string | null
+          id?: string | null
+          issued_on?: string | null
+          notes?: string | null
+          number_last4?: string | null
+          policy_id?: string | null
+          renewed_from_id?: string | null
+          responsible_staff_id?: string | null
+          state?: never
+          status?: string | null
+          updated_at?: string | null
+          updated_by?: string | null
+          vehicle_id?: string | null
+        }
+        Update: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          cancel_reason?: string | null
+          created_at?: string | null
+          created_by?: string | null
+          customer_id?: string | null
+          days_left?: never
+          expires_on?: string | null
+          id?: string | null
+          issued_on?: string | null
+          notes?: string | null
+          number_last4?: string | null
+          policy_id?: string | null
+          renewed_from_id?: string | null
+          responsible_staff_id?: string | null
+          state?: never
+          status?: string | null
+          updated_at?: string | null
+          updated_by?: string | null
+          vehicle_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vehicle_licenses_archived_by_fkey"
+            columns: ["archived_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_licenses_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_licenses_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_licenses_policy_id_fkey"
+            columns: ["policy_id"]
+            isOneToOne: false
+            referencedRelation: "policies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_licenses_policy_id_fkey"
+            columns: ["policy_id"]
+            isOneToOne: false
+            referencedRelation: "policies_with_state"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_licenses_renewed_from_id_fkey"
+            columns: ["renewed_from_id"]
+            isOneToOne: false
+            referencedRelation: "vehicle_licenses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_licenses_renewed_from_id_fkey"
+            columns: ["renewed_from_id"]
+            isOneToOne: false
+            referencedRelation: "vehicle_licenses_with_state"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_licenses_responsible_staff_id_fkey"
+            columns: ["responsible_staff_id"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_licenses_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_licenses_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "vehicles"
             referencedColumns: ["id"]
           },
         ]
@@ -2548,6 +3221,10 @@ export type Database = {
         Returns: string
       }
       reveal_identity: { Args: { p_customer: string }; Returns: Json }
+      reveal_license_number: {
+        Args: { p_id: string; p_kind: string }
+        Returns: Json
+      }
       reverse_payment: {
         Args: { p_payment: string; p_reason: string }
         Returns: string
@@ -2560,6 +3237,10 @@ export type Database = {
       set_identity: {
         Args: { p_customer: string; p_number: string; p_type: string }
         Returns: string
+      }
+      set_license_number: {
+        Args: { p_id: string; p_kind: string; p_number: string }
+        Returns: boolean
       }
       set_staff_active: {
         Args: { p_active: boolean; p_reason: string; p_staff: string }
