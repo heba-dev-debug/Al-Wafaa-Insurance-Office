@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Form from "next/form";
-import { FileText, Search } from "lucide-react";
+import { FileText, Plus, Search } from "lucide-react";
 import { buttonClass } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { DataTable, type Column } from "@/components/DataTable";
@@ -44,6 +44,7 @@ export function PoliciesView({
   sort,
   dir,
   showMoney,
+  canAdd,
 }: {
   data: Page<PolicyRow>;
   counts: Partial<Record<PolicyState, number>>;
@@ -57,6 +58,7 @@ export function PoliciesView({
   sort: PolicySort;
   dir: "asc" | "desc";
   showMoney: boolean;
+  canAdd: boolean;
 }) {
   const all = Object.values(counts).reduce((a, b) => a + (b ?? 0), 0);
   const moreFilters = Boolean(typeId || companyId || expiresBefore);
@@ -124,6 +126,14 @@ export function PoliciesView({
     <>
       <PageHeader
         title="البوالص"
+        actions={
+          canAdd && (
+            <Link href="/policies/new" className={buttonClass("primary")}>
+              <Plus className="size-4" aria-hidden="true" />
+              بوليصة جديدة
+            </Link>
+          )
+        }
         eyebrow={
           <>
             كل أنواع التأمين · <span className="num">{formatCount(all)}</span> بوليصة
@@ -198,7 +208,7 @@ export function PoliciesView({
               <EmptyState
                 icon={FileText}
                 title={all === 0 ? "لسا ما في بوالص" : "ما في بوالص بهالحالة"}
-                text={all === 0 ? "أول بوليصة بتنضاف من ملف العميل، لما يجهز نموذج البوليصة (4.7)." : undefined}
+                text={all === 0 ? "أول بوليصة بتنضاف من «بوليصة جديدة» أو من ملف العميل." : undefined}
               />
             )
           }
