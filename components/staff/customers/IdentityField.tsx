@@ -16,12 +16,15 @@ export function IdentityField({
   last4,
   canReveal,
   reveal: revealAction,
+  label = "رقم الهوية",
 }: {
   customerId?: string;
   last4: string;
   canReveal: boolean;
   /** Another number to reveal (a license, 4.9); a server action bound to its record. */
   reveal?: () => Promise<ActionResult<{ number: string }>>;
+  /** What the number is, for the buttons' names ("رقم الرخصة"). */
+  label?: string;
 }) {
   const [number, setNumber] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -51,7 +54,7 @@ export function IdentityField({
             <button
               type="button"
               onClick={() => setNumber(null)}
-              aria-label="إخفاء رقم الهوية"
+              aria-label={`إخفاء ${label}`}
               className="flex size-9 items-center justify-center rounded-small text-ink-2 hover:bg-table-head"
             >
               <EyeOff className="size-[18px]" aria-hidden="true" />
@@ -61,7 +64,7 @@ export function IdentityField({
               type="button"
               onClick={reveal}
               disabled={pending}
-              aria-label="إظهار رقم الهوية"
+              aria-label={`إظهار ${label}`}
               className="flex size-9 items-center justify-center rounded-small text-ink-2 hover:bg-table-head"
             >
               {pending ? (

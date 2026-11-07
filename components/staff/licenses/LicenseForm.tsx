@@ -130,7 +130,10 @@ export function LicenseForm({ data, renewFrom, initialKind }: { data?: LicenseFo
         <p className="text-ink-2">
           {old.vehicle ? (
             <>
-              رخصة المركبة <span className="num font-medium">{old.vehicle.plate}</span>
+              رخصة المركبة{" "}
+              <bdi dir="ltr" className="num font-medium">
+                {old.vehicle.plate}
+              </bdi>
             </>
           ) : (
             <>

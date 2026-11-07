@@ -41,7 +41,17 @@ export function LicenseView({
 }) {
   const live = license.status === "active" || license.status === "awaiting_renewal";
   const base = `/licenses/${license.kind}/${license.id}`;
-  const title = license.vehicle ? `رخصة مركبة ${license.vehicle.plate}` : `${license.type?.name ?? "رخصة"}`;
+  // The plate is isolated left-to-right, or "9-1234-95" reads backwards inside Arabic text.
+  const title = license.vehicle ? (
+    <>
+      رخصة مركبة{" "}
+      <bdi dir="ltr" className="num">
+        {license.vehicle.plate}
+      </bdi>
+    </>
+  ) : (
+    (license.type?.name ?? "رخصة")
+  );
 
   return (
     <div className="flex flex-col gap-6">
@@ -51,10 +61,17 @@ export function LicenseView({
             <Link href={license.kind === "vehicle" ? "/licenses" : "/licenses?kind=personal"} className="hover:underline">
               الرخص
             </Link>{" "}
-            / {license.vehicle ? <span className="num">{license.vehicle.plate}</span> : license.customer.name}
+            /{" "}
+            {license.vehicle ? (
+              <bdi dir="ltr" className="num">
+                {license.vehicle.plate}
+              </bdi>
+            ) : (
+              license.customer.name
+            )}
           </nav>
           <h1 className="mt-2 flex flex-wrap items-center gap-3 text-xl font-semibold text-ink">
-            <span dir="auto">{title}</span>
+            <span>{title}</span>
             {stateTag(license.state, license.daysLeft)}
           </h1>
         </div>
@@ -101,6 +118,7 @@ export function LicenseView({
                   <IdentityField
                     last4={license.last4}
                     canReveal={canReveal}
+                    label="رقم الرخصة"
                     reveal={revealLicenseNumber.bind(null, license.kind, license.id)}
                   />
                 ) : (
