@@ -478,3 +478,77 @@ export type PolicyDetail = {
   /** The renewal chain, newest first, this one included. */
   chain: { id: string; number: string; startsOn: string; expiresOn: string; premium: Money; status: PolicyDetail["status"]; isThis: boolean }[];
 };
+
+// --- Licenses (4.9) ---
+
+export type LicenseKind = "vehicle" | "personal";
+export type LicenseStateFilter = PolicyState | "all";
+
+export type LicenseRow = {
+  id: string;
+  customer: { id: string; number: string; name: string };
+  /** The plate (vehicle) or the license type (personal). */
+  subject: string;
+  /** Make, model and year, or the class. */
+  detail: string | null;
+  last4: string | null;
+  expiresOn: string;
+  policy: { id: string; number: string } | null;
+  responsible: string | null;
+  state: PolicyState;
+  daysLeft: number;
+};
+
+export type LicenseStats = {
+  active: number;
+  expiring: number;
+  expired: number;
+  renewedThisMonth: number;
+  vehicleTotal: number;
+  personalTotal: number;
+};
+
+export type LicenseDetail = {
+  id: string;
+  kind: LicenseKind;
+  state: PolicyState;
+  status: Exclude<PolicyState, "expiring" | "expired">;
+  daysLeft: number;
+  issuedOn: string | null;
+  expiresOn: string;
+  last4: string | null;
+  cancelReason: string | null;
+  notes: string | null;
+  createdAt: string;
+  createdBy: string | null;
+  responsible: string | null;
+  customer: { id: string; number: string; name: string };
+  vehicle: { id: string; plate: string; make: string | null; model: string | null; year: number | null } | null;
+  policy: { id: string; number: string } | null;
+  type: Option | null;
+  category: string | null;
+  chain: { id: string; issuedOn: string | null; expiresOn: string; status: LicenseDetail["status"]; isThis: boolean }[];
+};
+
+/** What the license form needs for one customer. */
+export type LicenseFormData = {
+  customer: { id: string; number: string; name: string; vehicles: Vehicle[] };
+  /** Live vehicle policies, to link a vehicle license to (optional). */
+  policies: { id: string; number: string; vehicleId: string }[];
+  personalTypes: Option[];
+  canAddAssets: boolean;
+};
+
+export type LicenseInput = {
+  kind: LicenseKind;
+  customerId: string;
+  issuedOn?: string | null;
+  expiresOn: string;
+  number?: string | null;
+  notes?: string | null;
+  vehicleId?: string | null;
+  newVehicle?: { plate: string; make?: string | null; model?: string | null; year?: string | null } | null;
+  policyId?: string | null;
+  typeId?: string | null;
+  category?: string | null;
+};

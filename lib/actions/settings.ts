@@ -27,12 +27,10 @@ const GROUP: Record<SettingsList, { column: "subject" | "kind"; values: string[]
 
 // What already points at an entry; while anything does, its group can't change (a vehicle type
 // with vehicle policies can't become a property type).
-const USED_BY: Partial<Record<SettingsList, { table: "policies" | "vehicle_licenses" | "personal_licenses"; column: string }[]>> = {
+const USED_BY: Partial<Record<SettingsList, { table: "policies" | "personal_licenses"; column: string }[]>> = {
   types: [{ table: "policies", column: "type_id" }],
-  licenses: [
-    { table: "vehicle_licenses", column: "type_id" },
-    { table: "personal_licenses", column: "type_id" },
-  ],
+  // Vehicle licenses have no type column; only personal ones point at a license type.
+  licenses: [{ table: "personal_licenses", column: "type_id" }],
 };
 
 type Fail = { ok: false; error: { code: "invalid_input" | "forbidden" | "not_found" | "unknown"; message: string; field?: string } };

@@ -2873,6 +2873,7 @@ export type Database = {
         }[]
       }
       can_attach: { Args: { p_id: string; p_kind: string }; Returns: boolean }
+      cancel_license: { Args: { p_id: string; p_kind: string; p_reason: string }; Returns: Json }
       cashbox: { Args: { p_date?: string; p_staff?: string }; Returns: Json }
       cashbox_expected: {
         Args: { p_date: string; p_staff: string }
@@ -3053,6 +3054,37 @@ export type Database = {
           number: number
           refs: number
           started_on: string
+        }[]
+      }
+      license_detail: { Args: { p_id: string; p_kind: string }; Returns: Json }
+      license_list: {
+        Args: { p_kind?: string; p_page?: number; p_page_size?: number; p_q?: string; p_state?: string }
+        Returns: {
+          customer_id: string
+          customer_name: string
+          customer_number: string
+          days_left: number
+          detail: string
+          expires_on: string
+          id: string
+          number_last4: string
+          policy_id: string
+          policy_number: string
+          responsible: string
+          state: string
+          subject: string
+          total: number
+        }[]
+      }
+      license_stats: {
+        Args: { p_kind?: string }
+        Returns: {
+          active: number
+          expired: number
+          expiring: number
+          personal_total: number
+          renewed_this_month: number
+          vehicle_total: number
         }[]
       }
       login_key: { Args: { p_login: string }; Returns: string }
@@ -3241,6 +3273,7 @@ export type Database = {
         Args: { p: Json; p_confirm_new?: boolean }
         Returns: Json
       }
+      save_license: { Args: { p: Json }; Returns: Json }
       set_identity: {
         Args: { p_customer: string; p_number: string; p_type: string }
         Returns: string
