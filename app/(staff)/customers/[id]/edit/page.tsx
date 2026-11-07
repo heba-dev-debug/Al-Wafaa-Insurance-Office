@@ -21,8 +21,9 @@ async function EditCustomer({ params }: Pick<PageProps<"/customers/[id]/edit">, 
   const viewer = await requirePermission("customers");
   if (viewer.role === "followup") redirect("/no-access?need=customers");
   const { id } = await params;
-  const [customer, sources] = await Promise.all([getCustomerForEdit(id), getReferralSources()]);
+  const customer = await getCustomerForEdit(id);
   if (!customer) notFound();
+  const sources = await getReferralSources(customer.referralSourceId);
   return (
     <>
       <PageHeader

@@ -88,17 +88,20 @@ export async function getCustomerForEdit(id: string): Promise<CustomerForEdit | 
   };
 }
 
-/** "مين أحاله؟" choices, in the order set in settings (4.10). */
-export async function getReferralSources(): Promise<ReferralSource[]> {
+/**
+ * "مين أحاله؟" choices, in the order set in settings (4.10). Stopped ones aren't offered, except
+ * `keep`: the one a customer being edited already has.
+ */
+export async function getReferralSources(keep?: string | null): Promise<ReferralSource[]> {
   await requirePermission("customers");
   const supabase = await createClient();
   const { data } = await supabase
     .from("referral_sources")
-    .select("id, name")
+    .select("id, name, is_active")
     .is("archived_at", null)
     .order("sort_order")
     .order("name");
-  return data ?? [];
+  return (data ?? []).filter((s) => s.is_active || s.id === keep).map((s) => ({ id: s.id, name: s.name }));
 }
 
 /** Everything the customer file shows (4.3), or null when not found or archived. */

@@ -442,3 +442,9 @@ export type PolicyInput = {
   newProperty?: { kind: string; address?: string | null; area?: string | null } | null;
   paperRef?: { ledgerId: string; page: string; line?: string | null; receiptNo?: string | null } | null;
 };
+// --- The lists in settings (4.10) ---
+
+export type SettingsList = "types" | "companies" | "licenses" | "sources";
+
+/** One entry in a settings list. `group` is the type's subject, the license kind, or the source kind. */
+export type SettingsListItem = { id: string; name: string; group: string | null; active: boolean };
