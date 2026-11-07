@@ -10,8 +10,8 @@ import { MoneyField } from "@/components/MoneyField";
 import { Note } from "@/components/Note";
 import { RadioChips } from "@/components/RadioChips";
 import { PROPERTY_KINDS } from "@/components/staff/customers/AssetsSection";
-import { createPolicy } from "@/lib/actions/policies";
-import type { Money, PolicyFormData, PolicyInput } from "@/lib/queries/types";
+import { createPolicy, renewPolicy } from "@/lib/actions/policies";
+import type { Money, PolicyDetail, PolicyFormData, PolicyInput } from "@/lib/queries/types";
 
 // A new policy (4.7). The fields follow the insurance type: a vehicle (choose one or add one), a
 // property, or nothing. Saving makes the receivable for the premium by itself (create_policy).
@@ -31,27 +31,52 @@ function nextYear(date: string): string {
   return `${Number(m[1]) + 1}-${m[2]}-${day}`;
 }
 
-export function PolicyForm({ data }: { data: PolicyFormData }) {
+/**
+ * `renewFrom`: the renewal form (4.8). Filled from the old policy (type, company, the vehicle or
+ * property, the amounts); the number and the new dates are left empty (PLAN-B 4.8).
+ */
+export function PolicyForm({ data, renewFrom }: { data: PolicyFormData; renewFrom?: PolicyDetail }) {
   const router = useRouter();
   const { customer, types, companies, ledgers, canAddAssets } = data;
+  const old = renewFrom;
+  // Only offer the old type or company if they're still in use (not stopped in settings).
+  const oldType = old && types.some((t) => t.id === old.type.id) ? old.type.id : "";
+  const oldCompany = old && companies.some((c) => c.id === old.company.id) ? old.company.id : "";
 
-  const [typeId, setTypeId] = useState("");
-  const [companyId, setCompanyId] = useState("");
+  const [typeId, setTypeId] = useState(oldType);
+  const [companyId, setCompanyId] = useState(oldCompany);
   const [number, setNumber] = useState("");
   const [issuedOn, setIssuedOn] = useState("");
+  // A renewal usually starts the day the old one ends; the date is still left for the person to set.
   const [startsOn, setStartsOn] = useState("");
   const [expiresOn, setExpiresOn] = useState("");
-  const [premium, setPremium] = useState("");
-  const [sumInsured, setSumInsured] = useState("");
-  const [currency, setCurrency] = useState<Money["currency"]>("ILS");
+  const [premium, setPremium] = useState(old?.premium.amount ?? "");
+  const [sumInsured, setSumInsured] = useState(old?.sumInsured?.amount ?? "");
+  const [currency, setCurrency] = useState<Money["currency"]>(old?.premium.currency ?? "ILS");
   const [notes, setNotes] = useState("");
 
-  const [vehicleId, setVehicleId] = useState(customer.vehicles.length ? customer.vehicles[0].id : canAddAssets ? NEW : "");
+  const [vehicleId, setVehicleId] = useState(
+    old?.vehicle && customer.vehicles.some((v) => v.id === old.vehicle!.id)
+      ? old.vehicle.id
+      : customer.vehicles.length
+        ? customer.vehicles[0].id
+        : canAddAssets
+          ? NEW
+          : "",
+  );
   const [plate, setPlate] = useState("");
   const [make, setMake] = useState("");
   const [model, setModel] = useState("");
   const [year, setYear] = useState("");
-  const [propertyId, setPropertyId] = useState(customer.properties.length ? customer.properties[0].id : canAddAssets ? NEW : "");
+  const [propertyId, setPropertyId] = useState(
+    old?.property && customer.properties.some((x) => x.id === old.property!.id)
+      ? old.property.id
+      : customer.properties.length
+        ? customer.properties[0].id
+        : canAddAssets
+          ? NEW
+          : "",
+  );
   const [propertyKind, setPropertyKind] = useState("house");
   const [propertyAddress, setPropertyAddress] = useState("");
   const [propertyArea, setPropertyArea] = useState("");
@@ -121,9 +146,9 @@ export function PolicyForm({ data }: { data: PolicyFormData }) {
     setPending(true);
     setFormError(null);
     setServerErrors({});
-    const result = await createPolicy(input());
+    const result = old ? await renewPolicy(old.id, input()) : await createPolicy(input());
     if (result.ok) {
-      router.push(`/customers/${customer.id}`);
+      router.push(`/policies/${result.data.id}`);
       router.refresh();
       return;
     }
@@ -340,9 +365,9 @@ export function PolicyForm({ data }: { data: PolicyFormData }) {
 
       <FormActions>
         <Button type="submit" variant="primary" pending={pending} pendingLabel="جاري الحفظ…">
-          حفظ البوليصة
+          {old ? "حفظ التجديد" : "حفظ البوليصة"}
         </Button>
-        <Link href={`/customers/${customer.id}`} className={buttonClass("secondary")}>
+        <Link href={old ? `/policies/${old.id}` : `/customers/${customer.id}`} className={buttonClass("secondary")}>
           إلغاء
         </Link>
       </FormActions>

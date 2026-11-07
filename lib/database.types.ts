@@ -2887,6 +2887,7 @@ export type Database = {
         Args: { p_counted: Json; p_date: string; p_note?: string }
         Returns: Json
       }
+      cancel_policy: { Args: { p_id: string; p_reason: string }; Returns: Json }
       create_policy: { Args: { p: Json }; Returns: Json }
       create_staff_invite: { Args: { p_staff: string }; Returns: string }
       current_staff_id: { Args: never; Returns: string }
@@ -3125,6 +3126,7 @@ export type Database = {
         }[]
       }
       payment_detail: { Args: { p_payment: string }; Returns: Json }
+      policy_detail: { Args: { p_id: string }; Returns: Json }
       policy_list: {
         Args: {
           p_company?: string
@@ -3224,6 +3226,7 @@ export type Database = {
         }
         Returns: string
       }
+      renew_policy: { Args: { p: Json; p_old: string }; Returns: Json }
       reveal_identity: { Args: { p_customer: string }; Returns: Json }
       reveal_license_number: {
         Args: { p_id: string; p_kind: string }

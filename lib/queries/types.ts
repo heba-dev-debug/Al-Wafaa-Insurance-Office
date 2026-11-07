@@ -448,3 +448,33 @@ export type SettingsList = "types" | "companies" | "licenses" | "sources";
 
 /** One entry in a settings list. `group` is the type's subject, the license kind, or the source kind. */
 export type SettingsListItem = { id: string; name: string; group: string | null; active: boolean };
+
+// --- One policy (4.8) ---
+
+export type PolicyDetail = {
+  id: string;
+  number: string;
+  state: PolicyState;
+  status: Exclude<PolicyState, "expiring" | "expired">;
+  daysLeft: number;
+  issuedOn: string | null;
+  startsOn: string;
+  expiresOn: string;
+  sumInsured: Money | null;
+  premium: Money;
+  cancelReason: string | null;
+  notes: string | null;
+  createdAt: string;
+  createdBy: string | null;
+  responsible: string | null;
+  customer: { id: string; number: string; name: string };
+  type: PolicyTypeOption;
+  company: Option;
+  vehicle: { id: string; plate: string; make: string | null; model: string | null; year: number | null } | null;
+  property: { id: string; kind: string; address: string | null; area: string | null } | null;
+  /** One line per currency; null without the finance permission (D-24). */
+  money: { due: Money; paid: Money; remaining: Money; payments: number }[] | null;
+  paperRefs: { ledgerNumber: number; ledgerLabel: string | null; page: number; line: number | null; receiptNo: string | null }[];
+  /** The renewal chain, newest first, this one included. */
+  chain: { id: string; number: string; startsOn: string; expiresOn: string; premium: Money; status: PolicyDetail["status"]; isThis: boolean }[];
+};
