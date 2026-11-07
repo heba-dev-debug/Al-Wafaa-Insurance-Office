@@ -67,7 +67,11 @@ export function PoliciesView({
     {
       key: "number",
       header: "البوليصة",
-      cell: (p) => <span className="num font-medium text-ink">{p.number}</span>,
+      cell: (p) => (
+        <Link href={`/policies/${p.id}`} className="num font-medium text-ink hover:underline">
+          {p.number}
+        </Link>
+      ),
     },
     {
       key: "customer",

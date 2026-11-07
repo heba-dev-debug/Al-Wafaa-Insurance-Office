@@ -7,6 +7,7 @@ import type {
   Money,
   Option,
   Page,
+  PolicyDetail,
   PolicyFormData,
   PolicyRow,
   PolicySort,
@@ -129,5 +130,90 @@ export async function getPolicyFormData(customerId: string): Promise<PolicyFormD
     companies: companies.data ?? [],
     ledgers: (ledgers.data ?? []).map((l) => ({ id: l.id, number: l.number, label: l.label })),
     canAddAssets: viewer.permissions.includes("customers") && viewer.role !== "followup",
+  };
+}
+
+type DbDetail = {
+  id: string;
+  number: string;
+  state: PolicyDetail["state"];
+  status: PolicyDetail["status"];
+  days_left: number;
+  issued_on: string | null;
+  starts_on: string;
+  expires_on: string;
+  sum_insured: string | null;
+  premium: string;
+  currency: string;
+  cancel_reason: string | null;
+  notes: string | null;
+  created_at: string;
+  created_by: string | null;
+  responsible: string | null;
+  customer: PolicyDetail["customer"];
+  type: { id: string; name: string; subject: InsuranceSubject };
+  company: Option;
+  vehicle: PolicyDetail["vehicle"];
+  property: PolicyDetail["property"];
+  money: { currency: string; due: string; paid: string; remaining: string; payments: number }[] | null;
+  paper_refs: { ledger_number: number; ledger_label: string | null; page: number; line: number | null; receipt_no: string | null }[];
+  chain: { id: string; number: string; starts_on: string; expires_on: string; premium: string; currency: string; status: PolicyDetail["status"]; is_this: boolean }[];
+};
+
+/** One policy with everything its page shows (4.8), or null when it isn't there. */
+export async function getPolicy(id: string): Promise<PolicyDetail | null> {
+  await requirePermission("policies");
+  if (!UUID.test(id)) return null;
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("policy_detail", { p_id: id });
+  if (error) throw new Error(`policy_detail: ${error.message}`);
+  if (!data) return null;
+  const d = data as unknown as DbDetail;
+  return {
+    id: d.id,
+    number: d.number,
+    state: d.state,
+    status: d.status,
+    daysLeft: d.days_left,
+    issuedOn: d.issued_on,
+    startsOn: d.starts_on,
+    expiresOn: d.expires_on,
+    sumInsured: d.sum_insured === null ? null : money(d.sum_insured, d.currency),
+    premium: money(d.premium, d.currency),
+    cancelReason: d.cancel_reason,
+    notes: d.notes,
+    createdAt: d.created_at,
+    createdBy: d.created_by,
+    responsible: d.responsible,
+    customer: d.customer,
+    type: d.type,
+    company: d.company,
+    vehicle: d.vehicle,
+    property: d.property,
+    money:
+      d.money === null
+        ? null
+        : d.money.map((m) => ({
+            due: money(m.due, m.currency),
+            paid: money(m.paid, m.currency),
+            remaining: money(m.remaining, m.currency),
+            payments: m.payments,
+          })),
+    paperRefs: d.paper_refs.map((r) => ({
+      ledgerNumber: r.ledger_number,
+      ledgerLabel: r.ledger_label,
+      page: r.page,
+      line: r.line,
+      receiptNo: r.receipt_no,
+    })),
+    chain: (d.chain ?? []).map((c) => ({
+      id: c.id,
+      number: c.number,
+      startsOn: c.starts_on,
+      expiresOn: c.expires_on,
+      premium: money(c.premium, c.currency),
+      status: c.status,
+      isThis: c.is_this,
+    })),
   };
 }
