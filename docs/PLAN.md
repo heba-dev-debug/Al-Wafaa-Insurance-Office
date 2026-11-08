@@ -183,8 +183,8 @@
 
 | # | المهمة | مين | الحالة |
 |---|---|---|---|
-| 1.5 | migration: `insurance_companies`، `insurance_types`، `policies` (الحالة، `renewed_from_id`، `cancel_reason`)، view `policies_with_state` (D-19، D-20) | B | 🔄 (#49) |
-| 1.6 | migration: `license_types`، `vehicle_licenses`، `personal_licenses` (+ التجديد والأرقام الحساسة) | B | 🔄 (#59) |
+| 1.5 | migration: `insurance_companies`، `insurance_types`، `policies` (الحالة، `renewed_from_id`، `cancel_reason`)، view `policies_with_state` (D-19، D-20) | B | ✅ (#49) |
+| 1.6 | migration: `license_types`، `vehicle_licenses`، `personal_licenses` (+ التجديد والأرقام الحساسة) | B | ✅ (#59) |
 | 4.6 | **البوالص:** القائمة بالحالات والفلاتر | B | ✅ (#60) |
 | 4.7 | **بوليصة جديدة:** الحقول حسب النوع (مركبة / عقار / غيره)، والذمة بتنعمل لحالها، والمرجع الورقي | B | ✅ (#63) |
 | 4.8 | **تفاصيل البوليصة:** البيانات، الحساب، التجديدات، التنبيهات، المرفقات. و**التجديد** (بوليصة جديدة مربوطة) و**الإلغاء بسبب** | B | ✅ (#66) |
@@ -236,8 +236,8 @@
 
 | # | المهمة | مين | الحالة |
 |---|---|---|---|
-| 1.9 | migration **التنبيهات**: `reminder_schedules`، `reminders`، `message_attempts`، `follow_up_tasks`، `contact_logs`، `confirmation_links` (D-18، D-21، D-23) | B | ⬜ |
-| 6.1 | **محرّك التنبيهات:** `generate_reminders()` كل يوم 9:00 بتوقيت فلسطين (`pg_cron`) حسب `reminder_schedules`، وبيوقف بالتجديد أو الإغلاق (D-21) | B | ⬜ |
+| 1.9 | migration **التنبيهات**: `reminder_schedules`، `reminders`، `message_attempts`، `follow_up_tasks`، `contact_logs`، `confirmation_links` (D-18، D-21، D-23) | B | ✅ (#69) |
+| 6.1 | **محرّك التنبيهات:** `generate_reminders()` كل يوم 9:00 بتوقيت فلسطين (`pg_cron`) حسب `reminder_schedules`، وبيوقف بالتجديد أو الإغلاق (D-21) | B | ✅ (#70) |
 | 6.2 | **"شغل اليوم":** الأرقام، والقائمة مرتّبة بالأولوية، والفلاتر، والتوزيع على الموظفين | B | ⬜ |
 | 6.3 | **أزرار واتساب:** رسالة جاهزة (`wa.me`) ومكالمة، وتسجيل كل محاولة، و"انبعتت" (D-22) | B | ⬜ |
 | 6.4 | **نتيجة الاتصال:** النتيجة، الخطوة الجاية، الموعد، الملاحظات، وإيقاف الرسائل لما العميل يرد | B | ⬜ |
