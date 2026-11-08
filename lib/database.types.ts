@@ -3027,6 +3027,48 @@ export type Database = {
           score: number
         }[]
       }
+      followup_queue: {
+        Args: { p_filter?: string; p_mine?: boolean; p_page?: number; p_page_size?: number }
+        Returns: {
+          assigned_name: string
+          assigned_to: string
+          customer_id: string
+          customer_name: string
+          customer_number: string
+          days_left: number
+          detail: string
+          expires_on: string
+          id: string
+          kind_label: string
+          last_contact_at: string
+          last_outcome: string
+          messages_sent: number
+          phone: string
+          priority: number
+          renewal_requested: boolean
+          replied: boolean
+          status: string
+          subject_id: string
+          subject_type: string
+          total: number
+          unanswered: number
+          whatsapp_consent: boolean
+        }[]
+      }
+      followup_stats: {
+        Args: never
+        Returns: {
+          due_expired: number
+          due_today: number
+          escalated: number
+          expiring: number
+          expiring_7_licenses: number
+          expiring_7_policies: number
+          mine: number
+          no_reply: number
+          renew: number
+        }[]
+      }
       has_permission: { Args: { p: string }; Returns: boolean }
       identity_hash: { Args: { p_number: string }; Returns: string }
       identity_key: { Args: never; Returns: string }

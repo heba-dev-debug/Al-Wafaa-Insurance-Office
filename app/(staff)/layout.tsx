@@ -1,6 +1,6 @@
 import { Suspense, type ReactNode } from "react";
 import { StaffShell } from "@/components/StaffShell";
-import { MOCK_SHELL_COUNTS } from "@/lib/mocks/viewer";
+import { getShellCounts } from "@/lib/queries/followup";
 import { requireStaff } from "@/lib/queries/session";
 
 // Every staff screen: the signed-in staff member, or the right sign-in step (3.3).
@@ -15,9 +15,10 @@ export default function StaffLayout({ children }: LayoutProps<"/">) {
 
 async function SignedIn({ children }: { children: ReactNode }) {
   const viewer = await requireStaff();
-  // The badge counts stay mock until "شغل اليوم" (6.2) and the messages (6.7) exist.
+  // Today's follow-up list and what's assigned to me (6.2).
+  const counts = await getShellCounts(viewer);
   return (
-    <StaffShell viewer={viewer} counts={MOCK_SHELL_COUNTS}>
+    <StaffShell viewer={viewer} counts={counts}>
       {children}
     </StaffShell>
   );
