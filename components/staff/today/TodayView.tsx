@@ -8,6 +8,7 @@ import { FilterChips } from "@/components/FilterChips";
 import { MoneyText } from "@/components/MoneyText";
 import { PageHeader } from "@/components/PageHeader";
 import { StatusTag, type StatusTone } from "@/components/StatusTag";
+import { WhatsAppButtons } from "@/components/staff/today/WhatsAppButtons";
 import { daysLeftLabel, formatCount } from "@/lib/format";
 import type { ContactOutcome, FinanceStats, FollowUpFilter, FollowUpRow, FollowUpStats, Page } from "@/lib/queries/types";
 import { withQuery, type Query } from "@/lib/url";
@@ -121,16 +122,16 @@ export function TodayView({
       key: "actions",
       header: "إجراءات",
       srOnlyHeader: true,
-      cell: (r) =>
-        r.renewalRequested ? (
-          <Link href={subjectHref(r)} className={buttonClass("secondary", "sm", "border-ok/30 bg-ok-bg text-ok")}>
-            جدّد الآن
-          </Link>
-        ) : (
-          <Link href={`/customers/${r.customer.id}`} className={buttonClass("secondary", "sm")}>
-            ملف العميل
-          </Link>
-        ),
+      cell: (r) => (
+        <div className="flex items-start gap-2">
+          <WhatsAppButtons followUpId={r.id} canMessage={r.customer.whatsappConsent} hasPhone={Boolean(r.customer.phone)} />
+          {r.renewalRequested && (
+            <Link href={subjectHref(r)} className={buttonClass("secondary", "sm", "border-ok/30 bg-ok-bg text-ok")}>
+              جدّد الآن
+            </Link>
+          )}
+        </div>
+      ),
     },
   ];
 
@@ -222,6 +223,7 @@ export function TodayView({
                   {phoneText(r.customer.phone)}
                 </span>
               </div>
+              <WhatsAppButtons followUpId={r.id} canMessage={r.customer.whatsappConsent} hasPhone={Boolean(r.customer.phone)} />
             </li>
           ))}
         </ul>
