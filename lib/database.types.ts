@@ -3134,6 +3134,7 @@ export type Database = {
         Args: { p_login: string; p_staff?: string }
         Returns: string
       }
+      mark_whatsapp_sent: { Args: { p_attempt: string }; Returns: Json }
       may_manage_staff: { Args: { p_staff: string }; Returns: boolean }
       may_see_linked: {
         Args: {
@@ -3365,6 +3366,7 @@ export type Database = {
       }
       staff_name: { Args: { p_staff: string }; Returns: string }
       staff_role: { Args: never; Returns: string }
+      start_whatsapp: { Args: { p_follow_up: string; p_kind: string }; Returns: Json }
       tidy_receipt_no: { Args: { p: string }; Returns: string }
       today_hebron: { Args: never; Returns: string }
       use_staff_invite: {
