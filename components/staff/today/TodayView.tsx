@@ -91,7 +91,7 @@ export function TodayView({
           {r.subject.detail && (
             <>
               {" "}
-              · <bdi className="num text-muted">{r.subject.detail}</bdi>
+              · <bdi dir="ltr" className="num text-muted">{r.subject.detail}</bdi>
             </>
           )}
         </Link>
@@ -211,7 +211,7 @@ export function TodayView({
                 {r.subject.detail && (
                   <>
                     {" "}
-                    · <bdi className="num">{r.subject.detail}</bdi>
+                    · <bdi dir="ltr" className="num">{r.subject.detail}</bdi>
                   </>
                 )}
               </Link>

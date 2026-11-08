@@ -18,5 +18,6 @@ export function MoneyText({
 }) {
   if (!value) return <span className="text-muted">—</span>;
   const color = tone === "ok" ? "text-ok" : tone === "danger" ? "text-danger" : "";
-  return <span className={`num font-semibold ${color} ${className}`}>{formatMoney(value, { compact })}</span>;
+  // whitespace-nowrap: the currency sign never ends up on a line apart from its amount.
+  return <span className={`num whitespace-nowrap font-semibold ${color} ${className}`}>{formatMoney(value, { compact })}</span>;
 }
