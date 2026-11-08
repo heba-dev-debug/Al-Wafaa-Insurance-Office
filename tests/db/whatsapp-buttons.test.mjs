@@ -82,6 +82,25 @@ describe("a message", () => {
   });
 });
 
+describe("a message outside the steps", () => {
+  test("no reminder waiting: a 'manual' one for today, counted once «انبعتت»", async () => {
+    const task = await taskFor();
+    const subject = await one(db, "select subject_id from public.follow_up_tasks where id = $1", [task]);
+    // Today's step was already sent, so nothing is waiting.
+    await db.query("update public.reminders set status = 'sent' where subject_id = $1", [subject]);
+    const res = await start(office, task, "message");
+    assert.equal(res.ok, true, JSON.stringify(res));
+    const reminder = await one(db, "select row_to_json(r) from public.reminders r where subject_id = $1 and step_key = 'manual'", [subject]);
+    assert.equal(reminder.status, "ready");
+    assert.equal(reminder.message_text, res.text);
+    await sent(office, res.attempt_id);
+    assert.equal(await one(db, "select status from public.reminders where id = $1", [reminder.id]), "sent");
+    const again = await start(office, task, "message");
+    assert.equal(again.ok, true);
+    assert.equal(Number(await one(db, "select count(*) from public.reminders where subject_id = $1 and step_key = 'manual'", [subject])), 1);
+  });
+});
+
 describe("rights", () => {
   test("without followup: refused; staff can't read the hash", async () => {
     const task = await taskFor();
