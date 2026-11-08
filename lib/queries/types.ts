@@ -552,3 +552,37 @@ export type LicenseInput = {
   typeId?: string | null;
   category?: string | null;
 };
+
+// --- Follow-up: «شغل اليوم» (6.2) ---
+
+export type FollowUpFilter = "all" | "expired" | "no_reply" | "expiring" | "renew" | "escalated";
+export type SubjectType = "policy" | "vehicle_license" | "personal_license";
+export type ContactOutcome = "will_renew" | "no_answer" | "remind_later" | "renewed_elsewhere" | "declined" | "wrong_number";
+
+export type FollowUpRow = {
+  id: string;
+  customer: { id: string; number: string; name: string; phone: string | null; whatsappConsent: boolean };
+  subject: { type: SubjectType; id: string; kind: string; detail: string | null };
+  expiresOn: string;
+  daysLeft: number;
+  status: "open" | "snoozed" | "escalated";
+  priority: number;
+  unanswered: number;
+  replied: boolean;
+  renewalRequested: boolean;
+  messagesSent: number;
+  lastContact: { at: string; outcome: ContactOutcome } | null;
+  assignedTo: { id: string; name: string | null } | null;
+};
+
+export type FollowUpStats = {
+  dueToday: number;
+  dueExpired: number;
+  noReply: number;
+  expiring: number;
+  renew: number;
+  escalated: number;
+  mine: number;
+  expiring7Policies: number;
+  expiring7Licenses: number;
+};
