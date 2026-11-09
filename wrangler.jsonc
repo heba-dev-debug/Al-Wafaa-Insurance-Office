@@ -1,0 +1,17 @@
+// The Worker that serves the site (D-04, task 0.8). Built by OpenNext in GitHub Actions only
+// (.github/workflows/deploy.yml): never deployed from a laptop, the build would carry .env.local.
+// SUPABASE_SECRET_KEY is a Worker secret (Cloudflare → Worker → Settings → Variables and Secrets).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wafaa",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
