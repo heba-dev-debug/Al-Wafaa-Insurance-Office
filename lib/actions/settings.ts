@@ -122,6 +122,9 @@ export async function saveReminderSettings(input: ReminderSettingsInput): Promis
       return fail("invalid_input", "لمدة كم يوم: من 1 لـ 90.", "afterMax");
     }
   }
+  if (!Number.isInteger(input.managerAfterDays) || input.managerAfterDays < 1 || input.managerAfterDays > 30) {
+    return fail("invalid_input", "التحويل للمدير بعد 1 لـ 30 يوم.", "managerAfterDays");
+  }
   const whatsapp = input.officeWhatsapp?.trim() || null;
   if (whatsapp && !E164.test(whatsapp)) return fail("invalid_input", "رقم واتساب المكتب مش صحيح.", "officeWhatsapp");
 
@@ -147,7 +150,12 @@ export async function saveReminderSettings(input: ReminderSettingsInput): Promis
   if (!office) return fail("not_found", "إعدادات المكتب مش موجودة.");
   const b = await supabase
     .from("office_settings")
-    .update({ reminder_send_time: input.sendTime, escalate_after_unanswered: input.escalateAfter, whatsapp })
+    .update({
+      reminder_send_time: input.sendTime,
+      escalate_after_unanswered: input.escalateAfter,
+      manager_after_days: input.managerAfterDays,
+      whatsapp,
+    })
     .eq("id", office.id)
     .select("id");
   if (b.error || !b.data?.length) return fail("unknown", "ما انحفظت إعدادات المكتب. جرّبي كمان مرة.");

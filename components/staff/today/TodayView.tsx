@@ -106,7 +106,7 @@ export function TodayView({
           <StatusTag tone={tone(r)}>{daysLeftLabel(r.daysLeft)}</StatusTag>
           {r.status === "escalated" && (
             <span className="ms-1.5">
-              <StatusTag tone="danger">محوّلة</StatusTag>
+              <StatusTag tone="danger">{r.managerEscalated ? "للمدير" : "محوّلة"}</StatusTag>
             </span>
           )}
           <div className="mt-1 text-[12.5px] text-muted">{contactSummary(r)}</div>

@@ -779,6 +779,8 @@ export type Database = {
       }
       follow_up_tasks: {
         Row: {
+          escalated_at: string | null
+          manager_escalated_at: string | null
           assigned_to: string | null
           close_note: string | null
           close_reason: string | null
@@ -798,6 +800,8 @@ export type Database = {
           updated_by: string | null
         }
         Insert: {
+          escalated_at?: string | null
+          manager_escalated_at?: string | null
           assigned_to?: string | null
           close_note?: string | null
           close_reason?: string | null
@@ -817,6 +821,8 @@ export type Database = {
           updated_by?: string | null
         }
         Update: {
+          escalated_at?: string | null
+          manager_escalated_at?: string | null
           assigned_to?: string | null
           close_note?: string | null
           close_reason?: string | null
@@ -1479,6 +1485,7 @@ export type Database = {
       }
       office_settings: {
         Row: {
+          manager_after_days: number
           address: string | null
           created_at: string
           created_by: string | null
@@ -1498,6 +1505,7 @@ export type Database = {
           whatsapp_api_enabled: boolean
         }
         Insert: {
+          manager_after_days?: number
           address?: string | null
           created_at?: string
           created_by?: string | null
@@ -1517,6 +1525,7 @@ export type Database = {
           whatsapp_api_enabled?: boolean
         }
         Update: {
+          manager_after_days?: number
           address?: string | null
           created_at?: string
           created_by?: string | null
@@ -3870,6 +3879,7 @@ export type Database = {
           kind_label: string
           last_contact_at: string
           last_outcome: string
+          manager_escalated: boolean
           messages_sent: number
           phone: string
           priority: number

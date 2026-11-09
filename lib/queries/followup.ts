@@ -45,6 +45,7 @@ export async function getFollowUps(params: { filter?: FollowUpFilter; mine?: boo
       messagesSent: r.messages_sent,
       lastContact: r.last_contact_at ? { at: r.last_contact_at, outcome: r.last_outcome as ContactOutcome } : null,
       assignedTo: r.assigned_to ? { id: r.assigned_to, name: r.assigned_name } : null,
+      managerEscalated: r.manager_escalated,
     })),
     total: data.length ? Number(data[0].total) : 0,
     page,
@@ -102,7 +103,7 @@ export async function getFollowUp(id: string): Promise<FollowUpDetail | null> {
   const supabase = await createClient();
   const { data: f, error } = await supabase
     .from("follow_up_tasks")
-    .select("id, subject_type, subject_id, customer_id, status, priority, unanswered_count, customer_replied_at, renewal_requested_at, assigned_to")
+    .select("id, subject_type, subject_id, customer_id, status, priority, unanswered_count, customer_replied_at, renewal_requested_at, assigned_to, manager_escalated_at")
     .eq("id", id)
     .maybeSingle();
   if (error) throw new Error(`follow-up: ${error.message}`);
@@ -160,6 +161,7 @@ export async function getFollowUp(id: string): Promise<FollowUpDetail | null> {
     messagesSent: sent.count ?? 0,
     lastContact: last ? { at: last.at, outcome: last.outcome as ContactOutcome } : null,
     assignedTo: f.assigned_to ? { id: f.assigned_to, name: names.get(f.assigned_to) ?? null } : null,
+    managerEscalated: f.manager_escalated_at !== null,
     history: (logs.data ?? []).map((l) => ({
       at: l.at,
       kind: l.kind,

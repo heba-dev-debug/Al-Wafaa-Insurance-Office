@@ -38,7 +38,7 @@ export async function getReminderSettings(): Promise<ReminderSettings> {
   const supabase = await createClient();
   const [schedule, office, run] = await Promise.all([
     supabase.from("reminder_schedules").select("id, steps, after_every_days, after_max_days").eq("is_default", true).maybeSingle(),
-    supabase.from("office_settings").select("name, reminder_send_time, escalate_after_unanswered, whatsapp").limit(1).maybeSingle(),
+    supabase.from("office_settings").select("name, reminder_send_time, escalate_after_unanswered, manager_after_days, whatsapp").limit(1).maybeSingle(),
     supabase.from("reminder_runs").select("day, ran_at, result").order("day", { ascending: false }).limit(1).maybeSingle(),
   ]);
   if (schedule.error) throw new Error(`reminder schedule: ${schedule.error.message}`);
@@ -55,6 +55,7 @@ export async function getReminderSettings(): Promise<ReminderSettings> {
     afterEnabled: schedule.data.after_max_days > 0,
     sendTime: String(office.data?.reminder_send_time ?? "09:00").slice(0, 5),
     escalateAfter: office.data?.escalate_after_unanswered ?? 2,
+    managerAfterDays: office.data?.manager_after_days ?? 3,
     officeName: office.data?.name ?? "مكتب الوفاء للتأمين",
     officeWhatsapp: office.data?.whatsapp ?? null,
     lastRun: run.data
