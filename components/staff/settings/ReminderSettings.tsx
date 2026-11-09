@@ -33,6 +33,7 @@ export function ReminderSettingsForm({ settings }: { settings: ReminderSettings 
   const [afterEvery, setAfterEvery] = useState(String(settings.afterEvery));
   const [afterMax, setAfterMax] = useState(String(settings.afterEnabled ? settings.afterMax : 14));
   const [escalateAfter, setEscalateAfter] = useState(String(settings.escalateAfter));
+  const [managerAfter, setManagerAfter] = useState(String(settings.managerAfterDays));
   const [sendTime, setSendTime] = useState(settings.sendTime);
   const [whatsapp, setWhatsapp] = useState(settings.officeWhatsapp ?? "");
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -51,6 +52,7 @@ export function ReminderSettingsForm({ settings }: { settings: ReminderSettings 
       afterMax: Number(afterMax),
       sendTime,
       escalateAfter: Number(escalateAfter),
+      managerAfterDays: Number(managerAfter),
       officeWhatsapp: whatsapp || null,
     });
     setPending(false);
@@ -124,6 +126,14 @@ export function ReminderSettingsForm({ settings }: { settings: ReminderSettings 
                 { value: "3", label: "3 رسائل بدون رد" },
               ]}
               error={errors.escalateAfter}
+            />
+            <SelectField
+              label="المتأخر بيروح للمدير بعد"
+              value={managerAfter}
+              onChange={(e) => setManagerAfter(e.target.value)}
+              options={[1, 2, 3, 5, 7, 14].map((d) => ({ value: String(d), label: d === 1 ? "يوم بدون تواصل" : d === 2 ? "يومين بدون تواصل" : `${d} أيام بدون تواصل` }))}
+              error={errors.managerAfterDays}
+              hint="من الانتهاء أو من التحويل، إذا ما حدا تواصل مع العميل."
             />
             <TextField
               label="وقت تجهيز التنبيهات"

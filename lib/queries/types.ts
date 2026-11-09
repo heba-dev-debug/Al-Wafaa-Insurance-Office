@@ -573,6 +573,8 @@ export type FollowUpRow = {
   messagesSent: number;
   lastContact: { at: string; outcome: ContactOutcome } | null;
   assignedTo: { id: string; name: string | null } | null;
+  /** Late, or escalated by hand: the manager has it (6.5). */
+  managerEscalated: boolean;
 };
 
 export type FollowUpStats = {
@@ -726,6 +728,7 @@ export type ReminderSettings = {
   afterEnabled: boolean;
   sendTime: string; // "09:00"
   escalateAfter: number;
+  managerAfterDays: number;
   officeName: string;
   officeWhatsapp: string | null;
   lastRun: { day: string; ranAt: string; reminders: number; tasksOpened: number } | null;
@@ -738,5 +741,6 @@ export type ReminderSettingsInput = {
   afterMax: number;
   sendTime: string;
   escalateAfter: number;
+  managerAfterDays: number;
   officeWhatsapp: string | null;
 };
