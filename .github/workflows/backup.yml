@@ -42,7 +42,7 @@ jobs:
     outputs:
       ready: ${{ steps.ready.outputs.ready }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Is the backup set up?
         id: ready
@@ -60,7 +60,7 @@ jobs:
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         if: steps.ready.outputs.ready == 'true'
         with:
           node-version: 22
@@ -98,7 +98,7 @@ jobs:
 
       - name: Keep on GitHub (30 days)
         if: steps.ready.outputs.ready == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: al-wafaa-db-${{ env.STAMP }}
           path: al-wafaa-db-${{ env.STAMP }}.tar.gz.gpg
