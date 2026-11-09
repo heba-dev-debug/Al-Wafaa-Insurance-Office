@@ -694,3 +694,21 @@ export type Confirmation =
       officeWhatsapp: string | null;
     }
   | { state: "expired" | "not_found"; office: string | null; officeWhatsapp: string | null };
+
+// --- «التنبيهات والرسائل» (6.7) ---
+
+export type MessageFilter = "all" | "ready" | "sent" | "no_reply" | "renew" | "escalated";
+
+export type MessageRow = {
+  id: string;
+  scheduledFor: string;
+  sentAt: string | null;
+  step: string;
+  status: string;
+  customer: { id: string; name: string };
+  document: { kind: string; detail: string | null; expiresOn: string };
+  answer: ConfirmAnswer | null;
+  task: { id: string | null; status: string | null; replied: boolean; assignedName: string | null };
+};
+
+export type MessageStats = { sent: number; ready: number; answered: number; renew: number; escalated: number };
