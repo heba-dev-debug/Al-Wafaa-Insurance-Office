@@ -125,6 +125,173 @@ export type Database = {
           },
         ]
       }
+      confirmation_links: {
+        Row: {
+          answered: string | null
+          answered_at: string | null
+          created_at: string
+          created_by: string | null
+          customer_id: string
+          expires_at: string
+          id: string
+          reminder_id: string | null
+          revoked_at: string | null
+          subject_id: string
+          subject_type: string
+          token_hash: string
+          updated_at: string | null
+          updated_by: string | null
+        }
+        Insert: {
+          answered?: string | null
+          answered_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          customer_id: string
+          expires_at: string
+          id?: string
+          reminder_id?: string | null
+          revoked_at?: string | null
+          subject_id: string
+          subject_type: string
+          token_hash: string
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Update: {
+          answered?: string | null
+          answered_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string
+          expires_at?: string
+          id?: string
+          reminder_id?: string | null
+          revoked_at?: string | null
+          subject_id?: string
+          subject_type?: string
+          token_hash?: string
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "confirmation_links_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "confirmation_links_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "confirmation_links_reminder_id_fkey"
+            columns: ["reminder_id"]
+            isOneToOne: false
+            referencedRelation: "reminders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "confirmation_links_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      contact_logs: {
+        Row: {
+          at: string
+          created_at: string
+          created_by: string | null
+          customer_id: string
+          follow_up_id: string | null
+          id: string
+          kind: string
+          next_on: string | null
+          next_step: string | null
+          note: string | null
+          outcome: string
+          staff_id: string | null
+          updated_at: string | null
+          updated_by: string | null
+        }
+        Insert: {
+          at?: string
+          created_at?: string
+          created_by?: string | null
+          customer_id: string
+          follow_up_id?: string | null
+          id?: string
+          kind: string
+          next_on?: string | null
+          next_step?: string | null
+          note?: string | null
+          outcome: string
+          staff_id?: string | null
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Update: {
+          at?: string
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string
+          follow_up_id?: string | null
+          id?: string
+          kind?: string
+          next_on?: string | null
+          next_step?: string | null
+          note?: string | null
+          outcome?: string
+          staff_id?: string | null
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contact_logs_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "contact_logs_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "contact_logs_follow_up_id_fkey"
+            columns: ["follow_up_id"]
+            isOneToOne: false
+            referencedRelation: "follow_up_tasks"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "contact_logs_staff_id_fkey"
+            columns: ["staff_id"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "contact_logs_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       customer_identities: {
         Row: {
           archive_reason: string | null
@@ -546,6 +713,95 @@ export type Database = {
           },
         ]
       }
+      follow_up_tasks: {
+        Row: {
+          assigned_to: string | null
+          close_note: string | null
+          close_reason: string | null
+          created_at: string
+          created_by: string | null
+          customer_id: string
+          customer_replied_at: string | null
+          due_on: string
+          id: string
+          priority: number
+          renewal_requested_at: string | null
+          status: string
+          subject_id: string
+          subject_type: string
+          unanswered_count: number
+          updated_at: string | null
+          updated_by: string | null
+        }
+        Insert: {
+          assigned_to?: string | null
+          close_note?: string | null
+          close_reason?: string | null
+          created_at?: string
+          created_by?: string | null
+          customer_id: string
+          customer_replied_at?: string | null
+          due_on: string
+          id?: string
+          priority?: number
+          renewal_requested_at?: string | null
+          status?: string
+          subject_id: string
+          subject_type: string
+          unanswered_count?: number
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Update: {
+          assigned_to?: string | null
+          close_note?: string | null
+          close_reason?: string | null
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string
+          customer_replied_at?: string | null
+          due_on?: string
+          id?: string
+          priority?: number
+          renewal_requested_at?: string | null
+          status?: string
+          subject_id?: string
+          subject_type?: string
+          unanswered_count?: number
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "follow_up_tasks_assigned_to_fkey"
+            columns: ["assigned_to"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "follow_up_tasks_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "follow_up_tasks_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "follow_up_tasks_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       insurance_companies: {
         Row: {
           archive_reason: string | null
@@ -675,6 +931,13 @@ export type Database = {
             columns: ["created_by"]
             isOneToOne: false
             referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "insurance_types_reminder_schedule_fk"
+            columns: ["reminder_schedule_id"]
+            isOneToOne: false
+            referencedRelation: "reminder_schedules"
             referencedColumns: ["id"]
           },
           {
@@ -824,6 +1087,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "license_types_reminder_schedule_fk"
+            columns: ["reminder_schedule_id"]
+            isOneToOne: false
+            referencedRelation: "reminder_schedules"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "license_types_updated_by_fkey"
             columns: ["updated_by"]
             isOneToOne: false
@@ -867,6 +1137,99 @@ export type Database = {
           {
             foreignKeyName: "login_events_staff_id_fkey"
             columns: ["staff_id"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      message_attempts: {
+        Row: {
+          at: string
+          channel: string
+          created_at: string
+          created_by: string | null
+          customer_id: string
+          error: string | null
+          id: string
+          kind: string
+          mode: string
+          phone: string
+          provider_message_id: string | null
+          reminder_id: string | null
+          staff_id: string | null
+          status: string
+          updated_at: string | null
+          updated_by: string | null
+        }
+        Insert: {
+          at?: string
+          channel?: string
+          created_at?: string
+          created_by?: string | null
+          customer_id: string
+          error?: string | null
+          id?: string
+          kind: string
+          mode?: string
+          phone: string
+          provider_message_id?: string | null
+          reminder_id?: string | null
+          staff_id?: string | null
+          status?: string
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Update: {
+          at?: string
+          channel?: string
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string
+          error?: string | null
+          id?: string
+          kind?: string
+          mode?: string
+          phone?: string
+          provider_message_id?: string | null
+          reminder_id?: string | null
+          staff_id?: string | null
+          status?: string
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "message_attempts_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "message_attempts_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "message_attempts_reminder_id_fkey"
+            columns: ["reminder_id"]
+            isOneToOne: false
+            referencedRelation: "reminders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "message_attempts_staff_id_fkey"
+            columns: ["staff_id"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "message_attempts_updated_by_fkey"
+            columns: ["updated_by"]
             isOneToOne: false
             referencedRelation: "staff"
             referencedColumns: ["id"]
@@ -1913,6 +2276,173 @@ export type Database = {
           },
         ]
       }
+      reminder_runs: {
+        Row: {
+          day: string
+          ran_at: string
+          result: Json
+        }
+        Insert: {
+          day: string
+          ran_at?: string
+          result: Json
+        }
+        Update: {
+          day?: string
+          ran_at?: string
+          result?: Json
+        }
+        Relationships: []
+      }
+      reminder_schedules: {
+        Row: {
+          after_every_days: number
+          after_max_days: number
+          archive_reason: string | null
+          archived_at: string | null
+          archived_by: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          is_active: boolean
+          is_default: boolean
+          name: string
+          sort_order: number
+          steps: Json
+          updated_at: string | null
+          updated_by: string | null
+        }
+        Insert: {
+          after_every_days?: number
+          after_max_days?: number
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_active?: boolean
+          is_default?: boolean
+          name: string
+          sort_order?: number
+          steps: Json
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Update: {
+          after_every_days?: number
+          after_max_days?: number
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_active?: boolean
+          is_default?: boolean
+          name?: string
+          sort_order?: number
+          steps?: Json
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reminder_schedules_archived_by_fkey"
+            columns: ["archived_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reminder_schedules_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reminder_schedules_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      reminders: {
+        Row: {
+          channel: string
+          created_at: string
+          created_by: string | null
+          customer_id: string
+          id: string
+          message_text: string | null
+          scheduled_for: string
+          status: string
+          step_key: string
+          stopped_reason: string | null
+          subject_id: string
+          subject_type: string
+          updated_at: string | null
+          updated_by: string | null
+        }
+        Insert: {
+          channel?: string
+          created_at?: string
+          created_by?: string | null
+          customer_id: string
+          id?: string
+          message_text?: string | null
+          scheduled_for: string
+          status?: string
+          step_key: string
+          stopped_reason?: string | null
+          subject_id: string
+          subject_type: string
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Update: {
+          channel?: string
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string
+          id?: string
+          message_text?: string | null
+          scheduled_for?: string
+          status?: string
+          step_key?: string
+          stopped_reason?: string | null
+          subject_id?: string
+          subject_type?: string
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reminders_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reminders_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reminders_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       staff: {
         Row: {
           access: string
@@ -2304,6 +2834,21 @@ export type Database = {
           due: number | null
           paid: number | null
           remaining: number | null
+        }
+        Relationships: []
+      }
+      expiring_documents: {
+        Row: {
+          customer_id: string | null
+          detail: string | null
+          expires_on: string | null
+          kind_label: string | null
+          reminder_schedule_id: string | null
+          responsible_staff_id: string | null
+          status: string | null
+          subject_id: string | null
+          subject_type: string | null
+          title: string | null
         }
         Relationships: []
       }
@@ -2873,7 +3418,11 @@ export type Database = {
         }[]
       }
       can_attach: { Args: { p_id: string; p_kind: string }; Returns: boolean }
-      cancel_license: { Args: { p_id: string; p_kind: string; p_reason: string }; Returns: Json }
+      cancel_license: {
+        Args: { p_id: string; p_kind: string; p_reason: string }
+        Returns: Json
+      }
+      cancel_policy: { Args: { p_id: string; p_reason: string }; Returns: Json }
       cashbox: { Args: { p_date?: string; p_staff?: string }; Returns: Json }
       cashbox_expected: {
         Args: { p_date: string; p_staff: string }
@@ -2888,7 +3437,10 @@ export type Database = {
         Args: { p_counted: Json; p_date: string; p_note?: string }
         Returns: Json
       }
-      cancel_policy: { Args: { p_id: string; p_reason: string }; Returns: Json }
+      close_document_followup: {
+        Args: { p_id: string; p_status: string; p_type: string }
+        Returns: undefined
+      }
       create_policy: { Args: { p: Json }; Returns: Json }
       create_staff_invite: { Args: { p_staff: string }; Returns: string }
       current_staff_id: { Args: never; Returns: string }
@@ -3027,8 +3579,21 @@ export type Database = {
           score: number
         }[]
       }
+      followup_priority: {
+        Args: {
+          p_days_left: number
+          p_renewal_requested: boolean
+          p_unanswered: number
+        }
+        Returns: number
+      }
       followup_queue: {
-        Args: { p_filter?: string; p_mine?: boolean; p_page?: number; p_page_size?: number }
+        Args: {
+          p_filter?: string
+          p_mine?: boolean
+          p_page?: number
+          p_page_size?: number
+        }
         Returns: {
           assigned_name: string
           assigned_to: string
@@ -3069,6 +3634,7 @@ export type Database = {
           renew: number
         }[]
       }
+      generate_reminders: { Args: { p_day?: string }; Returns: Json }
       has_permission: { Args: { p: string }; Returns: boolean }
       identity_hash: { Args: { p_number: string }; Returns: string }
       identity_key: { Args: never; Returns: string }
@@ -3100,7 +3666,13 @@ export type Database = {
       }
       license_detail: { Args: { p_id: string; p_kind: string }; Returns: Json }
       license_list: {
-        Args: { p_kind?: string; p_page?: number; p_page_size?: number; p_q?: string; p_state?: string }
+        Args: {
+          p_kind?: string
+          p_page?: number
+          p_page_size?: number
+          p_q?: string
+          p_state?: string
+        }
         Returns: {
           customer_id: string
           customer_name: string
@@ -3301,6 +3873,16 @@ export type Database = {
         }
         Returns: string
       }
+      reminder_text: {
+        Args: {
+          p_day: string
+          p_expires: string
+          p_name: string
+          p_office: string
+          p_title: string
+        }
+        Returns: string
+      }
       renew_policy: { Args: { p: Json; p_old: string }; Returns: Json }
       reveal_identity: { Args: { p_customer: string }; Returns: Json }
       reveal_license_number: {
@@ -3312,6 +3894,8 @@ export type Database = {
         Returns: string
       }
       role_permissions: { Args: { p_role: string }; Returns: string[] }
+      run_reminders_if_due: { Args: never; Returns: Json }
+      save_contact_result: { Args: { p: Json }; Returns: Json }
       save_customer: {
         Args: { p: Json; p_confirm_new?: boolean }
         Returns: Json
@@ -3366,7 +3950,14 @@ export type Database = {
       }
       staff_name: { Args: { p_staff: string }; Returns: string }
       staff_role: { Args: never; Returns: string }
-      start_whatsapp: { Args: { p_follow_up: string; p_kind: string }; Returns: Json }
+      start_whatsapp: {
+        Args: { p_follow_up: string; p_kind: string }
+        Returns: Json
+      }
+      subject_customer: {
+        Args: { p_id: string; p_type: string }
+        Returns: string
+      }
       tidy_receipt_no: { Args: { p: string }; Returns: string }
       today_hebron: { Args: never; Returns: string }
       use_staff_invite: {

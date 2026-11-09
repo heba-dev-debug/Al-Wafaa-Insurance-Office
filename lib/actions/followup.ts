@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 
 import type { ActionErrorCode, ActionResult } from "@/lib/actions/types";
 import { requirePermission } from "@/lib/queries/session";
+import type { ContactResultInput } from "@/lib/queries/types";
 import { createClient } from "@/lib/supabase/server";
 
 // Follow-up: writing (B, 6.3-6.5). The database logs and decides (start_whatsapp,
@@ -57,4 +58,29 @@ export async function markWhatsappSent(attemptId: string): Promise<ActionResult<
   if (error || !res?.ok) return { ok: false, error: { code: "unknown", message: res?.message ?? "ما انحفظ. جرّبي كمان مرة." } };
   revalidatePath("/today");
   return { ok: true, data: null };
+}
+
+/** Save what happened on a call or message (6.4); the database moves the follow-up on. */
+export async function saveContactResult(input: ContactResultInput): Promise<ActionResult<{ status: string }>> {
+  await requirePermission("followup");
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("save_contact_result", {
+    p: {
+      follow_up_id: input.followUpId,
+      outcome: input.outcome,
+      next_step: input.nextStep,
+      next_on: input.nextOn || null,
+      note: input.note?.trim() || null,
+      kind: input.kind ?? "whatsapp_call",
+    },
+  });
+  if (error) return { ok: false, error: { code: "unknown", message: "ما انحفظت النتيجة. جرّبي كمان مرة." } };
+  const res = data as { ok: true; status: string } | { ok: false; code: string; field?: string; message?: string };
+  if (!res.ok) {
+    const code = CODES.find((c) => c === res.code) ?? "unknown";
+    return { ok: false, error: { code, message: res.message ?? "ما انحفظت النتيجة.", field: res.field } };
+  }
+  revalidatePath("/today");
+  revalidatePath(`/today/${input.followUpId}`);
+  return { ok: true, data: { status: res.status } };
 }
