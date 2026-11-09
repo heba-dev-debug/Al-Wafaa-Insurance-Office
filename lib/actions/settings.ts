@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 
 import type { ActionResult } from "@/lib/actions/types";
 import { requirePermission } from "@/lib/queries/session";
-import type { SettingsList } from "@/lib/queries/types";
+import type { ReminderSettingsInput, SettingsList } from "@/lib/queries/types";
 import { createClient } from "@/lib/supabase/server";
 
 // The lists in settings (B, 4.10): add, rename, and stop or start again. Never deleted: a stopped
@@ -96,6 +96,62 @@ export async function setListItemActive(list: SettingsList, id: string, active: 
     return fail("unknown", "ما انحفظ. ممكن يزبط من المحاولة الثانية.");
   }
   if (!data?.length) return fail("not_found", "هاد العنصر مش موجود، أو ما عندك صلاحية.");
+  revalidatePath("/settings");
+  return { ok: true, data: null };
+}
+
+const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
+const E164 = /^\+[1-9]\d{7,14}$/;
+
+/**
+ * The reminder settings (6.8, D-21): which steps are on, the messages after expiry, the send
+ * time, escalation after how many unanswered messages, and the office's WhatsApp number (the
+ * «تواصل مع المكتب» button on the customer's page). RLS decides who may (settings).
+ */
+export async function saveReminderSettings(input: ReminderSettingsInput): Promise<ActionResult<null>> {
+  await requirePermission("settings");
+  if (!TIME.test(input.sendTime)) return fail("invalid_input", "وقت الإرسال مش صحيح.", "sendTime");
+  if (!Number.isInteger(input.escalateAfter) || input.escalateAfter < 1 || input.escalateAfter > 10) {
+    return fail("invalid_input", "التحويل بعد 1 لـ 10 رسائل.", "escalateAfter");
+  }
+  if (input.afterEnabled) {
+    if (!Number.isInteger(input.afterEvery) || input.afterEvery < 1 || input.afterEvery > 30) {
+      return fail("invalid_input", "كل كم يوم: من 1 لـ 30.", "afterEvery");
+    }
+    if (!Number.isInteger(input.afterMax) || input.afterMax < 1 || input.afterMax > 90) {
+      return fail("invalid_input", "لمدة كم يوم: من 1 لـ 90.", "afterMax");
+    }
+  }
+  const whatsapp = input.officeWhatsapp?.trim() || null;
+  if (whatsapp && !E164.test(whatsapp)) return fail("invalid_input", "رقم واتساب المكتب مش صحيح.", "officeWhatsapp");
+
+  const supabase = await createClient();
+  const { data: schedule } = await supabase.from("reminder_schedules").select("id, steps").eq("is_default", true).maybeSingle();
+  if (!schedule) return fail("not_found", "جدول التنبيه الأساسي مش موجود.");
+  // Only "on/off" changes; the steps' days stay the schedule's own.
+  const on = new Map(input.steps.map((x) => [x.key, x.enabled]));
+  const steps = (schedule.steps as { key: string; offset: number; enabled?: boolean }[]).map((x) => ({
+    key: x.key,
+    offset: x.offset,
+    enabled: on.has(x.key) ? Boolean(on.get(x.key)) : x.enabled !== false,
+  }));
+
+  const a = await supabase
+    .from("reminder_schedules")
+    .update({ steps, after_every_days: input.afterEnabled ? input.afterEvery : 3, after_max_days: input.afterEnabled ? input.afterMax : 0 })
+    .eq("id", schedule.id)
+    .select("id");
+  if (a.error || !a.data?.length) return fail("forbidden", "ما انحفظت المواعيد: بدها صلاحية الإعدادات.");
+
+  const { data: office } = await supabase.from("office_settings").select("id").limit(1).maybeSingle();
+  if (!office) return fail("not_found", "إعدادات المكتب مش موجودة.");
+  const b = await supabase
+    .from("office_settings")
+    .update({ reminder_send_time: input.sendTime, escalate_after_unanswered: input.escalateAfter, whatsapp })
+    .eq("id", office.id)
+    .select("id");
+  if (b.error || !b.data?.length) return fail("unknown", "ما انحفظت إعدادات المكتب. جرّبي كمان مرة.");
+
   revalidatePath("/settings");
   return { ok: true, data: null };
 }

@@ -138,7 +138,7 @@ export function MessagesView({
         title="التنبيهات والرسائل"
         eyebrow="آخر 7 أيام"
         actions={
-          <Link href="/settings?list=reminders" className={buttonClass("secondary")}>
+          <Link href="/settings" className={buttonClass("secondary")}>
             <Settings className="size-4" aria-hidden="true" />
             مواعيد التنبيه
           </Link>
