@@ -433,7 +433,7 @@ scheduled ──► ready ──► sent ──► delivered ──► read
 | `find_customers_by_identity(number)` | العملاء اللي إلهم هالرقم، بالـ hash، بدون ما ينكشف (`customers` بدون followup) |
 | `search_all(q)` | بحث موحّد، بيرجع أول 10 من كل نوع، وبيحترم الصلاحيات |
 | `report_*(filters, page)` | دالة لكل تقرير، بترجع الصفوف والمجاميع |
-| `import_validate(job_id)`، `import_commit(job_id)` | التحقق والاعتماد (التفاصيل بـ [DATA-IMPORT.md](DATA-IMPORT.md)) |
+| `import_validate(job, after, limit)`، `import_fix_row`، `import_resolve_row`، `import_commit_start/rows/finish(job)` | التحقق (500 صف بالمرة)، التصحيح والقرار، والاعتماد (صف صف، والصف الغلط بيرجع لحاله) والمطابقة. الاعتماد للمدير بس. الذمم والدفعات المستوردة فيها `import_row_id` (التفاصيل بـ [DATA-IMPORT.md](DATA-IMPORT.md)) |
 | `audit_trigger()` | الـ trigger العام لسجل التعديلات |
 | `forbid_payment_change()` | الـ trigger اللي بيرفض تعديل الدفعات وحذفها |
 
