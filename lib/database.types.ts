@@ -871,6 +871,7 @@ export type Database = {
           archive_reason: string | null
           archived_at: string | null
           archived_by: string | null
+          balance_date: string | null
           committed_at: string | null
           committed_by: string | null
           created_at: string
@@ -884,6 +885,7 @@ export type Database = {
           sheet: string | null
           status: string
           storage_path: string | null
+          sums: Json | null
           totals: Json
           updated_at: string | null
           updated_by: string | null
@@ -892,6 +894,7 @@ export type Database = {
           archive_reason?: string | null
           archived_at?: string | null
           archived_by?: string | null
+          balance_date?: string | null
           committed_at?: string | null
           committed_by?: string | null
           created_at?: string
@@ -905,6 +908,7 @@ export type Database = {
           sheet?: string | null
           status?: string
           storage_path?: string | null
+          sums?: Json | null
           totals?: Json
           updated_at?: string | null
           updated_by?: string | null
@@ -913,6 +917,7 @@ export type Database = {
           archive_reason?: string | null
           archived_at?: string | null
           archived_by?: string | null
+          balance_date?: string | null
           committed_at?: string | null
           committed_by?: string | null
           created_at?: string
@@ -926,6 +931,7 @@ export type Database = {
           sheet?: string | null
           status?: string
           storage_path?: string | null
+          sums?: Json | null
           totals?: Json
           updated_at?: string | null
           updated_by?: string | null
@@ -966,11 +972,13 @@ export type Database = {
           created_at: string
           created_by: string | null
           created_ids: Json | null
+          fixes: Json
           id: string
           issues: Json
           job_id: string
           parsed: Json | null
           raw: Json
+          raw_hash: string | null
           resolution: string | null
           row_no: number
           status: string
@@ -981,11 +989,13 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           created_ids?: Json | null
+          fixes?: Json
           id?: string
           issues?: Json
           job_id: string
           parsed?: Json | null
           raw: Json
+          raw_hash?: string | null
           resolution?: string | null
           row_no: number
           status?: string
@@ -996,11 +1006,13 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           created_ids?: Json | null
+          fixes?: Json
           id?: string
           issues?: Json
           job_id?: string
           parsed?: Json | null
           raw?: Json
+          raw_hash?: string | null
           resolution?: string | null
           row_no?: number
           status?: string
@@ -3867,6 +3879,50 @@ export type Database = {
       has_permission: { Args: { p: string }; Returns: boolean }
       identity_hash: { Args: { p_number: string }; Returns: string }
       identity_key: { Args: never; Returns: string }
+      import_check_access: { Args: never; Returns: undefined }
+      import_check_row: {
+        Args: {
+          p_fixes: Json
+          p_job: string
+          p_mapping: Json
+          p_raw: Json
+          p_raw_hash: string
+          p_row_no: number
+        }
+        Returns: Json
+      }
+      import_fields: { Args: never; Returns: string[] }
+      import_fix_row: { Args: { p_fixes: Json; p_row: string }; Returns: Json }
+      import_money: {
+        Args: { p_paid: string; p_premium: string; p_remaining: string }
+        Returns: Json
+      }
+      import_parse_amount: {
+        Args: { p: string }
+        Returns: Record<string, unknown>
+      }
+      import_parse_currency: { Args: { p: string }; Returns: string }
+      import_parse_date: {
+        Args: { p: string }
+        Returns: Record<string, unknown>
+      }
+      import_parse_phones: {
+        Args: { p1: string; p2: string }
+        Returns: Record<string, unknown>
+      }
+      import_resolve_row: {
+        Args: { p_resolution: string; p_row: string }
+        Returns: undefined
+      }
+      import_store_check: { Args: { p_row: string }; Returns: Json }
+      import_validate: {
+        Args: { p_after?: number; p_job: string; p_limit?: number }
+        Returns: Json
+      }
+      import_value: {
+        Args: { p_field: string; p_fixes: Json; p_mapping: Json; p_raw: Json }
+        Returns: string
+      }
       invite_lookup: {
         Args: { p_token: string }
         Returns: {
