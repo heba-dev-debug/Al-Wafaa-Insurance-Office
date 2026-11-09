@@ -1849,6 +1849,7 @@ export type Database = {
           currency: string
           customer_id: string
           id: string
+          import_row_id: string | null
           is_credit: boolean
           method: string
           method_details: Json
@@ -1871,6 +1872,7 @@ export type Database = {
           currency: string
           customer_id: string
           id?: string
+          import_row_id?: string | null
           is_credit?: boolean
           method: string
           method_details?: Json
@@ -1893,6 +1895,7 @@ export type Database = {
           currency?: string
           customer_id?: string
           id?: string
+          import_row_id?: string | null
           is_credit?: boolean
           method?: string
           method_details?: Json
@@ -1921,6 +1924,13 @@ export type Database = {
             columns: ["customer_id"]
             isOneToOne: false
             referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_import_row_id_fkey"
+            columns: ["import_row_id"]
+            isOneToOne: false
+            referencedRelation: "import_rows"
             referencedColumns: ["id"]
           },
           {
@@ -2340,6 +2350,7 @@ export type Database = {
           description: string
           due_on: string
           id: string
+          import_row_id: string | null
           notes: string | null
           number: string
           policy_id: string | null
@@ -2359,6 +2370,7 @@ export type Database = {
           description: string
           due_on: string
           id?: string
+          import_row_id?: string | null
           notes?: string | null
           number?: string
           policy_id?: string | null
@@ -2378,6 +2390,7 @@ export type Database = {
           description?: string
           due_on?: string
           id?: string
+          import_row_id?: string | null
           notes?: string | null
           number?: string
           policy_id?: string | null
@@ -2405,6 +2418,13 @@ export type Database = {
             columns: ["customer_id"]
             isOneToOne: false
             referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "receivables_import_row_id_fkey"
+            columns: ["import_row_id"]
+            isOneToOne: false
+            referencedRelation: "import_rows"
             referencedColumns: ["id"]
           },
           {
@@ -3891,6 +3911,14 @@ export type Database = {
         }
         Returns: Json
       }
+      import_commit_access: { Args: never; Returns: undefined }
+      import_commit_finish: { Args: { p_job: string }; Returns: Json }
+      import_commit_one: { Args: { p_row: string }; Returns: Json }
+      import_commit_rows: {
+        Args: { p_after?: number; p_job: string; p_limit?: number }
+        Returns: Json
+      }
+      import_commit_start: { Args: { p_job: string }; Returns: Json }
       import_fields: { Args: never; Returns: string[] }
       import_fix_row: { Args: { p_fixes: Json; p_row: string }; Returns: Json }
       import_money: {
