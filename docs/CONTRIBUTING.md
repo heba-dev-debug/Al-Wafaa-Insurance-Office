@@ -103,6 +103,8 @@
 ## الفحص التلقائي (CI)
 
 كل PR بيتفحص على GitHub (`.github/workflows/ci.yml`، من مهمة 0.10): **lint، الأنواع، اختبارات قاعدة البيانات، والـ build.** ❌ أحمر ما بيندمج.
+- **لحد الإطلاق يدوي** (D-09): GitHub ← **Actions** ← **CI** ← **Run workflow** على الفرع. وعلى الجهاز نفس الفحص: `npm run lint`، `npx tsc --noEmit`، `npm run test:db`، `npm run build`.
+- **بالإطلاق:** منشغّل سطر `pull_request` بـ `ci.yml`، فكل PR بيتفحص لحاله.
 
 ## متى المهمة تعتبر منتهية ✅
 
@@ -190,6 +192,8 @@ npm run db:types                              # 5. الأنواع لـ lib/datab
 - **GitHub بيبني وبيرفع** (`.github/workflows/deploy.yml`، من مهمة 0.8).
 - **مؤجّل لحد الإطلاق (D-09):** النشر **يدوي** بس، من `main`: GitHub ← **Actions** ← **Deploy** ← **Run workflow**.
 - **التجربة على الموبايل قبل الإطلاق:** `npm run dev`، وافتح رابط **Network** من موبايل على نفس الواي فاي.
+- **نسخة Cloudflare نفسها على الجهاز:** `npm run preview` (بيبني بـ OpenNext وبيشغّل الـ Worker محليًا). الإعدادات: `wrangler.jsonc` و `open-next.config.ts`.
+- الـ workflow بيوقف إذا ناقص مفتاح، أو إذا الموقع صار أكبر من 3 ميجا مضغوط.
 - ⛔ **ما بننشر من اللابتوب** (البناء بيحط `.env.local` جوّا الموقع). لهيك ما في أمر `deploy` بـ `package.json`.
 - حجم الموقع **تحت 3 ميجا مضغوط**.
 

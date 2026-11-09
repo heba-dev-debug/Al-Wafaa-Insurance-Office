@@ -1,0 +1,39 @@
+# The checks (task 0.10, CONTRIBUTING.md): lint, types, the database tests, and the build.
+# Manual until launch (PLAN 0.10, D-09): Actions → CI → Run workflow, on any branch.
+# At launch, turn on the pull_request trigger below so every PR is checked.
+name: CI
+
+on:
+  workflow_dispatch:
+  # pull_request:
+  #   branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Types
+        run: npx next typegen && npx tsc --noEmit
+      - name: Database tests (every migration, every role)
+        run: npm run test:db
+      - name: Build
+        run: npm run build
