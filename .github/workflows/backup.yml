@@ -1,0 +1,191 @@
+# The daily backup (tasks 10.1 and 10.2, D-33, docs/BACKUP.md). Every night at about 3:00 in
+# Palestine, and by hand before anything risky (Actions → Backup → Run workflow):
+#   dump (roles, schema, data) → counts and money totals → encrypt with the public key →
+#   GitHub artifact (30 days) and Cloudflare R2 (daily 30 days, monthly a year) →
+#   restore the dump on a fresh local Supabase → the counts must match, line for line.
+#   Then the uploaded files (receipts, policies, Excel originals) are copied to R2.
+# A backup whose restore wasn't tried doesn't count: if any step fails, the run is red and
+# GitHub emails the people watching the repository.
+#
+# Needs (BACKUP.md 5): the public key in .github/backup-public-key.asc, and the secrets
+#   SUPABASE_DB_URL (Session pooler, with the database password),
+#   R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_ENDPOINT, R2_BUCKET,
+#   and for the files: SUPABASE_S3_ENDPOINT, SUPABASE_S3_ACCESS_KEY_ID, SUPABASE_S3_SECRET_ACCESS_KEY, SUPABASE_S3_REGION
+#   (Supabase → Storage → S3 Connection). Until they're set, the nightly run says so and stops
+#   green; a run by hand stops red.
+name: Backup
+
+on:
+  schedule:
+    # 01:00 UTC = 03:00 in Palestine in winter, 04:00 in summer.
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+jobs:
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+    outputs:
+      ready: ${{ steps.ready.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Is the backup set up?
+        id: ready
+        run: |
+          missing=""
+          for v in SUPABASE_DB_URL AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY R2_ENDPOINT R2_BUCKET; do
+            [ -z "${!v}" ] && missing="$missing $v"
+          done
+          [ -f .github/backup-public-key.asc ] || missing="$missing .github/backup-public-key.asc"
+          if [ -n "$missing" ]; then
+            echo "::warning::The backup isn't set up yet (BACKUP.md 5). Missing:$missing"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then exit 1; fi
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.ready.outputs.ready == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - name: Tools
+        if: steps.ready.outputs.ready == 'true'
+        run: |
+          npm ci
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client > /dev/null
+
+      - name: Dump
+        if: steps.ready.outputs.ready == 'true'
+        run: |
+          mkdir -p backup
+          npx supabase db dump --db-url "$SUPABASE_DB_URL" -f backup/roles.sql --role-only
+          npx supabase db dump --db-url "$SUPABASE_DB_URL" -f backup/schema.sql
+          npx supabase db dump --db-url "$SUPABASE_DB_URL" -f backup/data.sql --use-copy --data-only
+          psql "$SUPABASE_DB_URL" -X -A -t -v ON_ERROR_STOP=1 -f scripts/backup-counts.sql > backup/counts.txt
+          git rev-parse HEAD > backup/commit.txt
+          date -u +%Y-%m-%dT%H:%M:%SZ > backup/taken-at.txt
+          wc -l backup/counts.txt
+          grep '^money|' backup/counts.txt || echo "(no money rows yet)"
+
+      - name: Encrypt
+        if: steps.ready.outputs.ready == 'true'
+        run: |
+          stamp=$(TZ=Asia/Hebron date +%Y-%m-%d)
+          echo "STAMP=$stamp" >> "$GITHUB_ENV"
+          tar -czf backup.tar.gz -C backup .
+          gpg --batch --import .github/backup-public-key.asc
+          gpg --batch --yes --trust-model always --recipient "Al-Wafaa Backup" \
+            --output "al-wafaa-db-$stamp.tar.gz.gpg" --encrypt backup.tar.gz
+          rm backup.tar.gz
+          ls -la "al-wafaa-db-$stamp.tar.gz.gpg"
+
+      - name: Keep on GitHub (30 days)
+        if: steps.ready.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: al-wafaa-db-${{ env.STAMP }}
+          path: al-wafaa-db-${{ env.STAMP }}.tar.gz.gpg
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Keep on Cloudflare R2
+        if: steps.ready.outputs.ready == 'true'
+        run: |
+          f="al-wafaa-db-$STAMP.tar.gz.gpg"
+          aws s3 cp "$f" "s3://$R2_BUCKET/daily/$f" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          # The first of the month is also kept a year (the bucket's lifecycle, BACKUP.md 5).
+          if [ "$(TZ=Asia/Hebron date +%d)" = "01" ]; then
+            aws s3 cp "$f" "s3://$R2_BUCKET/monthly/$f" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          fi
+
+      - name: Restore check on a fresh local Supabase
+        if: steps.ready.outputs.ready == 'true'
+        run: |
+          mkdir -p /tmp/restore && cd /tmp/restore
+          npx --prefix "$GITHUB_WORKSPACE" supabase init --force > /dev/null
+          npx --prefix "$GITHUB_WORKSPACE" supabase start \
+            -x realtime,imgproxy,kong,mailpit,postgrest,postgres-meta,studio,edge-runtime,logflare,vector,supavisor
+          local_db="postgresql://postgres:postgres@127.0.0.1:54322/postgres"
+          cd "$GITHUB_WORKSPACE"
+          # The documented restore (BACKUP.md 8, step 3), all or nothing.
+          psql "$local_db" -X --single-transaction -v ON_ERROR_STOP=1 \
+            -f backup/roles.sql -f backup/schema.sql \
+            -c 'SET session_replication_role = replica' \
+            -f backup/data.sql > /dev/null
+          psql "$local_db" -X -A -t -v ON_ERROR_STOP=1 -f scripts/backup-counts.sql > restored-counts.txt
+          if diff -u backup/counts.txt restored-counts.txt; then
+            echo "The restored copy matches: $(wc -l < restored-counts.txt) lines of counts and money totals."
+          else
+            echo "::error::The restored copy doesn't match the live database (counts or money)."
+            exit 1
+          fi
+
+      - name: Clean up the unencrypted copy
+        if: always()
+        run: rm -rf backup restored-counts.txt
+
+  files:
+    # The uploaded files (BACKUP.md 2): copied to R2 every night, straight from Supabase. Only
+    # new files move, and nothing is deleted there, so an archived file stays in the backup.
+    needs: database
+    if: needs.database.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SUPABASE_S3_ENDPOINT: ${{ secrets.SUPABASE_S3_ENDPOINT }}
+      SUPABASE_S3_REGION: ${{ secrets.SUPABASE_S3_REGION }}
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+    steps:
+      - name: Is the file copy set up?
+        id: ready
+        env:
+          A: ${{ secrets.SUPABASE_S3_ACCESS_KEY_ID }}
+          B: ${{ secrets.SUPABASE_S3_SECRET_ACCESS_KEY }}
+        run: |
+          if [ -z "$A" ] || [ -z "$B" ] || [ -z "$SUPABASE_S3_ENDPOINT" ]; then
+            echo "::warning::The file copy isn't set up yet: the SUPABASE_S3_* secrets (BACKUP.md 5)."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Supabase Storage → R2
+        if: steps.ready.outputs.ready == 'true'
+        env:
+          # rclone reads its two ends from these (no config file on the runner).
+          RCLONE_CONFIG_SUPA_TYPE: s3
+          RCLONE_CONFIG_SUPA_PROVIDER: Other
+          RCLONE_CONFIG_SUPA_ENDPOINT: ${{ secrets.SUPABASE_S3_ENDPOINT }}
+          RCLONE_CONFIG_SUPA_REGION: ${{ secrets.SUPABASE_S3_REGION }}
+          RCLONE_CONFIG_SUPA_ACCESS_KEY_ID: ${{ secrets.SUPABASE_S3_ACCESS_KEY_ID }}
+          RCLONE_CONFIG_SUPA_SECRET_ACCESS_KEY: ${{ secrets.SUPABASE_S3_SECRET_ACCESS_KEY }}
+          RCLONE_CONFIG_R2_TYPE: s3
+          RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+          RCLONE_CONFIG_R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          RCLONE_CONFIG_R2_NO_CHECK_BUCKET: "true"
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq rclone > /dev/null
+          for bucket in documents imports; do
+            # copy, not sync: what's gone from Supabase stays in the backup.
+            rclone copy "supa:$bucket" "r2:$R2_BUCKET/files/$bucket" --stats-one-line --stats 0 --checkers 8 --transfers 4
+            echo "$bucket: $(rclone size "r2:$R2_BUCKET/files/$bucket" --json)"
+          done
