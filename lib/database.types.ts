@@ -3702,6 +3702,8 @@ export type Database = {
         Args: { p_id: string; p_status: string; p_type: string }
         Returns: undefined
       }
+      confirm_by_token: { Args: { p_answer: string; p_token: string }; Returns: Json }
+      confirmation_lookup: { Args: { p_token: string }; Returns: Json }
       create_policy: { Args: { p: Json }; Returns: Json }
       create_staff_invite: { Args: { p_staff: string }; Returns: string }
       current_staff_id: { Args: never; Returns: string }

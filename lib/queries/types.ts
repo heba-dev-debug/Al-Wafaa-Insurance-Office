@@ -676,3 +676,21 @@ export type ImportRowItem = {
   parsed: { phones: string[]; expiresOn: string | null; due: string | null; paid: string | null; currency: string; idLast4: string | null };
   createdIds: { customer_id?: string; policy_id?: string } | null;
 };
+
+// --- The confirmation page /r/[token] (6.6) ---
+
+export type ConfirmAnswer = "received" | "renew";
+
+export type Confirmation =
+  | {
+      state: "ok";
+      firstName: string;
+      document: string;
+      detail: string | null;
+      expiresOn: string;
+      daysLeft: number;
+      answered: ConfirmAnswer | null;
+      office: string;
+      officeWhatsapp: string | null;
+    }
+  | { state: "expired" | "not_found"; office: string | null; officeWhatsapp: string | null };
