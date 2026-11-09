@@ -51,8 +51,10 @@
    |---|---|
    | `SUPABASE_DB_URL` | Supabase ← Connect ← Session pooler (مع كلمة سر القاعدة) |
    | `R2_ACCESS_KEY_ID`، `R2_SECRET_ACCESS_KEY`، `R2_ENDPOINT`، `R2_BUCKET` | Cloudflare ← R2 ← Manage API tokens (صلاحية الكتابة على bucket النسخ بس) |
+   | `SUPABASE_S3_ENDPOINT`، `SUPABASE_S3_REGION`، `SUPABASE_S3_ACCESS_KEY_ID`، `SUPABASE_S3_SECRET_ACCESS_KEY` | Supabase ← Storage ← S3 Connection (للملفات المرفوعة، 10.2) |
 3. **R2:** bucket اسمه `al-wafaa-backups`، و lifecycle: `daily/` بينمسح بعد 30 يوم، `monthly/` بعد 365.
-4. **`backup.yml`:** Dump ← Counts ← Encrypt ← رفع لـ Artifacts و R2 ← **Restore check** ← مقارنة `counts.txt`. إذا أي خطوة فشلت: الـ workflow أحمر، وGitHub بيبعت إيميل للمدير و A.
+4. **`backup.yml`** (جاهز، `.github/workflows/backup.yml`): Dump ← Counts (`scripts/backup-counts.sql`) ← Encrypt ← رفع لـ Artifacts و R2 ← **Restore check** على Supabase محلي جديد ← مقارنة `counts.txt` سطر بسطر. وبعدها الملفات المرفوعة (`documents` و `imports`) لـ R2 بـ rclone: الجديد بس، وما في إشي بينمسح من R2. إذا أي خطوة فشلت: الـ workflow أحمر، وGitHub بيبعت إيميل للمدير و A.
+   - **قبل ما المفتاح والأسرار يكونوا جاهزين:** النسخة الليلية بتكتب تنبيه "مش جاهز" وبتوقف خضرا، والتشغيل اليدوي بيوقف أحمر. فبعد ما تخلصي الخطوات 1-3: **شغّليه يدوي مرة**، ولازم يطلع ✅.
 
 ## 6. أخذ نسخة يدوي (قبل أي تغيير خطير أو استيراد)
 
