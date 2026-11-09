@@ -369,8 +369,8 @@ export type RecordPaymentResult = { paymentId: string; number: string; remaining
 | الجدول | أهم الحقول |
 |---|---|
 | `audit_log` | `id bigserial`، `table_name`، `record_id`، `action` (`insert`/`update`/`archive`/`reveal`/`export`/`import`/`login`)، `old_data jsonb`، `new_data jsonb`، `changed_fields text[]`، `reason`، `staff_id`، `at`. **append-only** (D-17) |
-| `import_jobs` | `file_name`، `storage_path` (الأصلي)، `sheet`، `mapping jsonb`، `status` (`uploading`/`validating`/`review`/`committing`/`done`/`failed`)، `totals jsonb` (الصفوف ومجاميع المبالغ من Excel)، `result jsonb` (بعد الاعتماد)، `started_by`، `committed_by`، `committed_at` |
-| `import_rows` | `job_id`، `row_no`، `raw jsonb` (زي ما هو من Excel)، `parsed jsonb`، `status` (`pending`/`valid`/`error`/`duplicate`/`conflict`/`excluded`/`imported`)، `issues jsonb` (الأسباب بالعربي)، `resolution` (`new`/`merge:<id>`/`skip`)، `created_ids jsonb` |
+| `import_jobs` | `file_name`، `file_sha256` (بصمة الملف)، `file_size`، `storage_path` (الأصلي، بالـ bucket الخاص `imports`)، `sheet`، `mapping jsonb`، `status` (`uploading`/`validating`/`review`/`committing`/`done`/`failed`)، `totals jsonb` (الصفوف ومجاميع المبالغ من Excel)، `result jsonb` (بعد الاعتماد)، `created_by` (مين بدأه)، `committed_by`، `committed_at`. الملف والورقة والمطابقة والمجاميع بتنحط وهو `uploading` بس، والـ job المنتهي ما بيتغيّر |
+| `import_rows` | `job_id`، `row_no`، `raw jsonb` (زي ما هو من Excel)، `parsed jsonb`، `status` (`pending`/`valid`/`error`/`duplicate`/`conflict`/`excluded`/`imported`)، `issues jsonb` (الأسباب بالعربي)، `resolution` (`new`/`merge:<id>`/`skip`)، `created_ids jsonb`. `raw` ما بيتغيّر، والصفوف بتنضاف وهو `uploading` بس. سجل التعديلات بيسجّل قرار الموظف (`resolution`) بس، مش كل صف |
 | `column_mappings` | `name`، `fingerprint` (أسماء الأعمدة)، `mapping jsonb` |
 
 ---
