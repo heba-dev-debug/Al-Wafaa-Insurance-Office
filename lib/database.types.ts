@@ -4035,6 +4035,31 @@ export type Database = {
         }
         Returns: boolean
       }
+      message_list: {
+        Args: { p_days?: number; p_filter?: string; p_page?: number; p_page_size?: number; p_q?: string }
+        Returns: {
+          answer: string
+          assigned_name: string
+          customer_id: string
+          customer_name: string
+          detail: string
+          expires_on: string
+          follow_up_id: string
+          id: string
+          kind_label: string
+          scheduled_for: string
+          sent_at: string
+          status: string
+          step_key: string
+          task_replied: boolean
+          task_status: string
+          total: number
+        }[]
+      }
+      message_stats: {
+        Args: { p_days?: number }
+        Returns: { answered: number; escalated: number; ready: number; renew: number; sent: number }[]
+      }
       my_permissions: { Args: never; Returns: string[] }
       my_sign_in_state: {
         Args: never
