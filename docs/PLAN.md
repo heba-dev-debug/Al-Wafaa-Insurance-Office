@@ -78,7 +78,7 @@
 | 0.6 | ربط Supabase: `lib/supabase/` (client، server، admin)، `middleware.ts`، و `.env.example` | A | ✅ (#12) |
 | 0.7 | Supabase CLI: `supabase init` و `supabase link` | A | ✅ (#13) |
 | 0.8 | Cloudflare Workers + OpenNext: الإعداد و `deploy.yml` (يدوي). **النشر نفسه مؤجّل** (D-09، 11.0) | A | ✅ (#81، الإعداد جاهز والنشر بالإطلاق) |
-| 0.9 | Labels (`task`، `request`، `bug`، `needs-backend`، `needs-frontend`، `contract-change`، `money`، `data`) + Issue لكل مهمة + GitHub Project | A+B | ⬜ |
+| 0.9 | Labels (`task`، `request`، `bug`، `needs-backend`، `needs-frontend`، `contract-change`، `money`، `data`) + Issue لكل مهمة + GitHub Project | A+B | 🔄 (الـ Labels جاهزة. لسا: Issues و Project) |
 | 0.10 | الفحص التلقائي (`ci.yml`): lint، types، اختبارات القاعدة، build (يدوي لحد الإطلاق) | A | ✅ (#81، يدوي لحد الإطلاق) |
 | 0.11 | صفحات الخطأ (`app/error.tsx`، `app/global-error.tsx`) + رسالة واضحة إذا المفاتيح ناقصة | B | ✅ (#9) |
 
@@ -92,10 +92,10 @@
 
 | # | المهمة | مين | الحالة |
 |---|---|---|---|
-| 1.13 | RLS على كل جدول حسب الجدول بـ DATABASE.md | A+B | ⬜ |
+| 1.13 | RLS على كل جدول حسب الجدول بـ DATABASE.md | A+B | ✅ (كل جدول بالـ migration تبعه، والفحص التلقائي بـ #83) |
 | 1.14 | `seed.sql`: الإعدادات، مواعيد التنبيه (D-21)، أنواع تأمين ورخص وشركات **تجريبية**. و `dev_sample_data.sql`: **50 ألف عميل وهمي** ووثائقهم وذممهم ودفعاتهم (D-32، D-35) | A+B | 🔄 (#27: العملاء والمركبات والعقارات) |
 | 1.16 | **العقد:** `lib/queries/` و `lib/actions/` مع الأنواع (حتى لو بعضها `not_implemented`) + صفحة فحص `/dev/contract`. **بيراجعها B** | A+B | ⬜ |
-| 1.17 | اختبارات `npm run test:db`: الصلاحيات، الفلوس، منع تعديل الدفعات، القيد العكسي، سجل التعديلات، التجديد، الحالات، التوقيت (القائمة بـ DATABASE.md) | A+B | ⬜ |
+| 1.17 | اختبارات `npm run test:db`: الصلاحيات، الفلوس، منع تعديل الدفعات، القيد العكسي، سجل التعديلات، التجديد، الحالات، التوقيت (القائمة بـ DATABASE.md) | A+B | 🔄 (433 اختبار: الفلوس والسجل والصلاحيات والأمان جاهزين. لسا: البوابة 9.x ودمج العملاء 4.4) |
 
 ---
 
