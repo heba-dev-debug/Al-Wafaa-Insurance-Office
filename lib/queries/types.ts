@@ -603,3 +603,74 @@ export type ContactResultInput = {
   note?: string | null;
   kind?: "whatsapp_call" | "whatsapp_message" | "phone" | "visit";
 };
+
+// --- The Excel import (8.2–8.6, D-31) ---
+
+export type ImportJobStatus = "uploading" | "validating" | "review" | "committing" | "done" | "failed";
+export type ImportRowStatus = "pending" | "valid" | "error" | "duplicate" | "conflict" | "excluded" | "imported";
+export type ImportIssueLevel = "error" | "conflict" | "duplicate" | "warning";
+
+/** One problem on a row, from the database, in Arabic. */
+export type ImportIssue = { field: string | null; level: ImportIssueLevel; message: string; value: string | null };
+
+export type ImportJobRow = {
+  id: string;
+  fileName: string;
+  sheet: string | null;
+  status: ImportJobStatus;
+  rows: number;
+  createdAt: string;
+  createdBy: string | null;
+  archived: boolean;
+};
+
+/** Money as text per currency, like everywhere else (D-15). */
+export type ImportMoneyLine = { excel: string; left_out?: string; corrected?: string; system: string; difference: string };
+
+export type ImportResult = {
+  ok: boolean;
+  at: string;
+  counts: {
+    read: number;
+    imported: number;
+    excluded: number;
+    rejected: number;
+    customers_new: number;
+    customers_merged: number;
+    vehicles: number;
+    policies: number;
+    policies_in_system: number;
+    excel_rows: number;
+  };
+  money: Record<string, { due: ImportMoneyLine; paid: ImportMoneyLine; remaining: ImportMoneyLine }>;
+};
+
+export type ImportJobDetail = ImportJobRow & {
+  fileSize: number;
+  mapping: Record<string, string>;
+  balanceDate: string | null;
+  /** Rows by status, from the database. */
+  counts: Partial<Record<ImportRowStatus, number>>;
+  /** Rows a person still has to decide on before the commit. */
+  waiting: number;
+  sums: { rows: number; unreadable_amounts: number; by_currency: Record<string, { due: string; paid: string; remaining: string }> } | null;
+  result: ImportResult | null;
+  archiveReason: string | null;
+  hasMoney: boolean;
+};
+
+export type ImportRowFilter = "decide" | "error" | "duplicate" | "valid" | "excluded" | "imported" | "all";
+
+export type ImportRowItem = {
+  id: string;
+  rowNo: number;
+  status: ImportRowStatus;
+  resolution: string | null;
+  issues: ImportIssue[];
+  /** What the row says, field by field (the correction if there is one); identity numbers left out. */
+  values: Partial<Record<string, string>>;
+  fixed: string[];
+  match: { customerId: string; number: string; name: string; reason: string } | null;
+  parsed: { phones: string[]; expiresOn: string | null; due: string | null; paid: string | null; currency: string; idLast4: string | null };
+  createdIds: { customer_id?: string; policy_id?: string } | null;
+};
