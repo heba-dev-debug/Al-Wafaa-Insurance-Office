@@ -157,13 +157,13 @@ describe("rows", () => {
     );
     const before = await one(db, "select count(*)::int from public.audit_log where table_name = 'import_rows' and record_id = $1", [row]);
     assert.equal(before, 0);
-    await as(db, owner, (tx) => tx.query("update public.import_rows set resolution = 'new' where id = $1", [row]));
+    // Staff decide through import_resolve_row (8.4), which logs them by name; here the table's own trigger.
+    await asService(db, (tx) => tx.query("update public.import_rows set resolution = 'new' where id = $1", [row]));
     const { rows } = await db.query(
-      "select action, staff_id, new_data from public.audit_log where table_name = 'import_rows' and record_id = $1",
+      "select action, new_data from public.audit_log where table_name = 'import_rows' and record_id = $1",
       [row],
     );
     assert.equal(rows.length, 1);
-    assert.equal(rows[0].staff_id, owner.staffId);
     assert.equal(rows[0].new_data.resolution, "new");
     assert.equal(rows[0].new_data.raw, "[hidden]");
   });
@@ -172,10 +172,10 @@ describe("rows", () => {
     const job = await newJob(owner);
     const row = await addRow(owner, job, 2);
     await assert.rejects(
-      as(db, owner, (tx) => tx.query("update public.import_rows set resolution = 'replace' where id = $1", [row])),
+      asService(db, (tx) => tx.query("update public.import_rows set resolution = 'replace' where id = $1", [row])),
       /check constraint/,
     );
-    await as(db, owner, (tx) =>
+    await asService(db, (tx) =>
       tx.query("update public.import_rows set resolution = $2 where id = $1", [row, `merge:${owner.staffId}`]),
     );
   });
@@ -198,7 +198,7 @@ describe("closed jobs and nothing deleted (D-16)", () => {
       /closed/,
     );
     await assert.rejects(
-      as(db, owner, (tx) => tx.query("update public.import_rows set resolution = 'skip' where id = $1", [row])),
+      asService(db, (tx) => tx.query("update public.import_rows set resolution = 'skip' where id = $1", [row])),
       /closed/,
     );
   });
