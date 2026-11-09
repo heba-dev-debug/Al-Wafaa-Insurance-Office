@@ -653,6 +653,8 @@ export type ImportJobDetail = ImportJobRow & {
   counts: Partial<Record<ImportRowStatus, number>>;
   /** Rows a person still has to decide on before the commit. */
   waiting: number;
+  /** Rows a person chose to leave out, before the commit marks them excluded. */
+  skipped: number;
   sums: { rows: number; unreadable_amounts: number; by_currency: Record<string, { due: string; paid: string; remaining: string }> } | null;
   result: ImportResult | null;
   archiveReason: string | null;

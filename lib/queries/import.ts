@@ -87,10 +87,11 @@ export async function getImportJob(id: string): Promise<ImportJobDetail | null> 
   if (!j) return null;
 
   const rows = () => supabase.from("import_rows").select("id", { count: "exact", head: true }).eq("job_id", id);
-  const [byStatus, waitingA, waitingB, names] = await Promise.all([
+  const [byStatus, waitingA, waitingB, skipped, names] = await Promise.all([
     Promise.all(STATUSES.map((s) => rows().eq("status", s))),
     rows().in("status", ["error", "conflict", "pending"]).is("resolution", null),
     rows().eq("status", "duplicate").is("resolution", null),
+    rows().eq("resolution", "skip").neq("status", "excluded"),
     staffNames([j.created_by]),
   ]);
   const counts: ImportJobDetail["counts"] = {};
@@ -106,6 +107,7 @@ export async function getImportJob(id: string): Promise<ImportJobDetail | null> 
     balanceDate: j.balance_date,
     counts,
     waiting: (waitingA.count ?? 0) + (waitingB.count ?? 0),
+    skipped: skipped.count ?? 0,
     sums: (j.sums as ImportJobDetail["sums"]) ?? null,
     result: (j.result as ImportResult | null) ?? null,
     archiveReason: j.archive_reason,
