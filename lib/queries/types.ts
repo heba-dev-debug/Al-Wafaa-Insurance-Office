@@ -712,3 +712,31 @@ export type MessageRow = {
 };
 
 export type MessageStats = { sent: number; ready: number; answered: number; renew: number; escalated: number };
+
+// --- Reminder settings (6.8) ---
+
+export type ReminderStep = { key: string; offset: number; enabled: boolean };
+
+export type ReminderSettings = {
+  scheduleId: string;
+  steps: ReminderStep[];
+  afterEvery: number;
+  afterMax: number;
+  /** 0 = no messages after expiry (the staff still follow up every day). */
+  afterEnabled: boolean;
+  sendTime: string; // "09:00"
+  escalateAfter: number;
+  officeName: string;
+  officeWhatsapp: string | null;
+  lastRun: { day: string; ranAt: string; reminders: number; tasksOpened: number } | null;
+};
+
+export type ReminderSettingsInput = {
+  steps: { key: string; enabled: boolean }[];
+  afterEnabled: boolean;
+  afterEvery: number;
+  afterMax: number;
+  sendTime: string;
+  escalateAfter: number;
+  officeWhatsapp: string | null;
+};
