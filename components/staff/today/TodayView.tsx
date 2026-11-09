@@ -125,6 +125,9 @@ export function TodayView({
       cell: (r) => (
         <div className="flex items-start gap-2">
           <WhatsAppButtons followUpId={r.id} canMessage={r.customer.whatsappConsent} hasPhone={Boolean(r.customer.phone)} />
+          <Link href={`/today/${r.id}`} className={buttonClass("secondary", "sm")}>
+            النتيجة
+          </Link>
           {r.renewalRequested && (
             <Link href={subjectHref(r)} className={buttonClass("secondary", "sm", "border-ok/30 bg-ok-bg text-ok")}>
               جدّد الآن
@@ -223,7 +226,12 @@ export function TodayView({
                   {phoneText(r.customer.phone)}
                 </span>
               </div>
-              <WhatsAppButtons followUpId={r.id} canMessage={r.customer.whatsappConsent} hasPhone={Boolean(r.customer.phone)} />
+              <div className="flex flex-wrap items-start gap-2">
+                <WhatsAppButtons followUpId={r.id} canMessage={r.customer.whatsappConsent} hasPhone={Boolean(r.customer.phone)} />
+                <Link href={`/today/${r.id}`} className={buttonClass("secondary", "sm")}>
+                  النتيجة
+                </Link>
+              </div>
             </li>
           ))}
         </ul>

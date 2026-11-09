@@ -586,3 +586,20 @@ export type FollowUpStats = {
   expiring7Policies: number;
   expiring7Licenses: number;
 };
+
+// --- The call result (6.4) ---
+
+export type NextStep = "default" | "wait_renewal" | "call_again" | "escalate" | "close";
+
+export type FollowUpDetail = FollowUpRow & {
+  history: { at: string; kind: string; outcome: ContactOutcome; note: string | null; staff: string | null }[];
+};
+
+export type ContactResultInput = {
+  followUpId: string;
+  outcome: ContactOutcome;
+  nextStep: NextStep;
+  nextOn?: string | null;
+  note?: string | null;
+  kind?: "whatsapp_call" | "whatsapp_message" | "phone" | "visit";
+};
