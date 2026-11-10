@@ -4261,6 +4261,16 @@ export type Database = {
         Returns: string
       }
       renew_policy: { Args: { p: Json; p_old: string }; Returns: Json }
+      report_by_company: { Args: { p: Json }; Returns: Json }
+      report_contacts: { Args: { p: Json }; Returns: Json }
+      report_customers: { Args: { p: Json }; Returns: Json }
+      report_licenses: { Args: { p: Json }; Returns: Json }
+      report_no_reply: { Args: { p: Json }; Returns: Json }
+      report_payments: { Args: { p: Json }; Returns: Json }
+      report_payments_by_staff: { Args: { p: Json }; Returns: Json }
+      report_policies: { Args: { p: Json }; Returns: Json }
+      report_receivables: { Args: { p: Json }; Returns: Json }
+      report_renewals: { Args: { p: Json }; Returns: Json }
       reveal_identity: { Args: { p_customer: string }; Returns: Json }
       reveal_license_number: {
         Args: { p_id: string; p_kind: string }
