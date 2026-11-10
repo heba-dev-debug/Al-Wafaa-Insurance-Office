@@ -7,12 +7,13 @@ import {
   House,
   IdCard,
   KeyRound,
+  LayoutDashboard,
   List,
   Receipt,
   Settings,
+  type LucideIcon,
   Upload,
   Users,
-  type LucideIcon,
 } from "lucide-react";
 import type { Permission, StaffRole } from "@/lib/queries/types";
 
@@ -34,6 +35,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { href: "/today", label: "شغل اليوم", icon: House, permission: "followup", badge: "today" },
       { href: "/messages", label: "التنبيهات والرسائل", icon: Bell, permission: "followup" },
+      { href: "/overview", label: "لوحة الأرقام", icon: LayoutDashboard, permission: "reports" },
     ],
   },
   {
