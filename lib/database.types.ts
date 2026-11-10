@@ -4251,6 +4251,10 @@ export type Database = {
         Returns: Json
       }
       save_license: { Args: { p: Json }; Returns: Json }
+      search_all: {
+        Args: { p_q: string }
+        Returns: { id: string; kind: string; page: number; subtitle: string; target: string; title: string }[]
+      }
       set_identity: {
         Args: { p_customer: string; p_number: string; p_type: string }
         Returns: string

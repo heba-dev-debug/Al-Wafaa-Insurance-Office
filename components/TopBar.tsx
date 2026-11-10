@@ -1,25 +1,17 @@
 import Link from "next/link";
-import { Bell, Search } from "lucide-react";
+import { Bell } from "lucide-react";
+import { GlobalSearch } from "@/components/GlobalSearch";
 import type { StaffViewer } from "@/lib/queries/types";
 import { NewMenu } from "@/components/NewMenu";
 import type { ShellCounts } from "@/components/SideNav";
 
-// Sticky bar above every staff screen: search, the "جديد" menu and the bell.
-// The search box becomes GlobalSearch with live results in task 7.1.
+// Sticky bar above every staff screen: the quick search (7.1), the "جديد" menu and the bell.
 export function TopBar({ viewer, counts }: { viewer: StaffViewer; counts: ShellCounts }) {
   const canFollowUp = viewer.permissions.includes("followup");
 
   return (
     <div className="sticky top-0 z-20 -mx-4 flex items-center gap-3 border-b border-line bg-ground px-4 py-3 md:-mx-10 md:px-10 md:py-3.5">
-      <label className="flex min-h-[46px] min-w-0 flex-1 items-center gap-2.5 rounded-[12px] border border-search-border bg-card px-3.5 text-muted focus-within:border-ink-2">
-        <Search className="size-5 shrink-0" strokeWidth={1.7} aria-hidden="true" />
-        <span className="sr-only">بحث بكل النظام</span>
-        <input
-          type="search"
-          placeholder="ابحث بكل النظام: اسم، هاتف، رقم لوحة، بوليصة، سند، أو دفتر وصفحة"
-          className="min-w-0 flex-1 bg-transparent text-base text-text outline-none placeholder:text-muted"
-        />
-      </label>
+      <GlobalSearch />
 
       <NewMenu permissions={viewer.permissions} />
 

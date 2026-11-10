@@ -744,3 +744,8 @@ export type ReminderSettingsInput = {
   managerAfterDays: number;
   officeWhatsapp: string | null;
 };
+
+// --- Quick search (7.1) ---
+
+export type SearchKind = "customer" | "vehicle" | "policy" | "vehicle_license" | "personal_license" | "payment" | "ledger";
+export type SearchResult = { kind: SearchKind; id: string; title: string; subtitle: string | null; href: string };
