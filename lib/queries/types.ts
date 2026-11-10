@@ -759,3 +759,22 @@ export type OverviewStats = {
   followup: { dueToday: number; escalated: number; toManager: number; renewRequested: number };
   messages: { ready: number };
 };
+
+// --- «الوثائق والرخص اللي قرّبت تنتهي» (7.4) ---
+
+export type ExpiringFilter = "soon" | "expired" | "unconfirmed" | "needs_call" | "renewed";
+
+export type ExpiringRow = {
+  subject: { type: SubjectType; id: string; kind: string; detail: string | null };
+  customer: { id: string; name: string };
+  expiresOn: string;
+  daysLeft: number;
+  status: string;
+  answer: ConfirmAnswer | null;
+  messagesSent: number;
+  replied: boolean;
+  task: { id: string; status: string } | null;
+  renewal: { on: string; newExpiresOn: string } | null;
+};
+
+export type ExpiringStats = Record<ExpiringFilter, number>;
