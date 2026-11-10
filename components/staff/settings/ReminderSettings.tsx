@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { MessageCircle, MessageSquareOff, Send } from "lucide-react";
+import { MessageCircle, MessageSquareOff } from "lucide-react";
 import { Button } from "@/components/Button";
 import { CheckboxField, SelectField, TextField } from "@/components/Field";
 import { FormActions, FormGrid } from "@/components/FormSection";
@@ -165,16 +165,6 @@ export function ReminderSettingsForm({ settings }: { settings: ReminderSettings 
               <div className="text-[13.5px] text-muted">رسائل ومكالمات بكبسة، والرسالة مكتوبة جاهزة. ببلاش مهما كان العدد.</div>
             </div>
             <StatusTag tone="ok">شغّال</StatusTag>
-          </li>
-          <li className="flex items-center gap-3.5">
-            <span className="flex size-10 items-center justify-center rounded-control bg-table-head text-muted">
-              <Send className="size-5" aria-hidden="true" />
-            </span>
-            <div className="min-w-0 flex-1">
-              <div className="font-medium text-ink">الإرسال التلقائي (واتساب للأعمال)</div>
-              <div className="text-[13.5px] text-muted">النظام بيبعت لحاله. بدها توثيق حساب المكتب عند Meta، ومدفوعة لكل رسالة.</div>
-            </div>
-            <StatusTag tone="neutral">مش مفعّل</StatusTag>
           </li>
           <li className="flex items-center gap-3.5">
             <span className="flex size-10 items-center justify-center rounded-control bg-table-head text-muted">
