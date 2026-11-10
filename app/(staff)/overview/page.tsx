@@ -23,7 +23,12 @@ async function Overview() {
   const [stats, finance, recent] = await Promise.all([
     getOverviewStats(),
     can("finance") ? getFinanceStats() : Promise.resolve(null),
-    can("audit") ? getAuditLog({ page: 1 }).then((p) => p.rows.slice(0, 8)) : Promise.resolve(null),
+    // An extra section: if the audit log can't answer now, the rest of the dashboard still shows.
+    can("audit")
+      ? getAuditLog({ page: 1 })
+          .then((p) => p.rows.slice(0, 8))
+          .catch(() => "unavailable" as const)
+      : Promise.resolve(null),
   ]);
 
   return (

@@ -112,3 +112,10 @@ describe("counts and rights", () => {
     await assert.rejects(list("anon"), /permission denied/);
   });
 });
+
+describe("live (7.3)", () => {
+  test("active and expiring, never expired, renewed or cancelled", async () => {
+    const rows = await list(office, { state: "live" });
+    assert.deepEqual(rows.map((r) => r.id).sort(), [ids.healthSoon, ids.healthLater].sort());
+  });
+});
