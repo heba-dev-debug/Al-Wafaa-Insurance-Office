@@ -29,7 +29,7 @@ export const POLICY_STATE: Record<PolicyState, { label: string; tone: StatusTone
   cancelled: { label: "ملغاة", tone: "neutral" },
 };
 
-const CHIP_ORDER: PolicyStateFilter[] = ["active", "expiring", "expired", "awaiting_renewal", "draft", "cancelled", "renewed", "all"];
+const CHIP_ORDER: (PolicyState | "all")[] = ["active", "expiring", "expired", "awaiting_renewal", "draft", "cancelled", "renewed", "all"];
 
 export function PoliciesView({
   data,

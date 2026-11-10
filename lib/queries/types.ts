@@ -389,7 +389,7 @@ export type AuditEntry = {
 
 // D-20: saved by a staff action (draft, awaiting_renewal, renewed, cancelled), or from the date.
 export type PolicyState = "active" | "expiring" | "expired" | "awaiting_renewal" | "draft" | "renewed" | "cancelled";
-export type PolicyStateFilter = PolicyState | "all";
+export type PolicyStateFilter = PolicyState | "all" | "live";
 export type PolicySort = "expires" | "customer" | "premium";
 
 export type PolicyRow = {

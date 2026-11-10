@@ -51,7 +51,8 @@ export function OverviewView({
 }: {
   stats: OverviewStats;
   finance: FinanceStats | null;
-  recent: AuditEntry[] | null;
+  /** null: no audit permission; "unavailable": the audit log didn't answer. */
+  recent: AuditEntry[] | "unavailable" | null;
   show: { customers: boolean; policies: boolean; licenses: boolean; followup: boolean };
 }) {
   const s = stats;
@@ -76,9 +77,9 @@ export function OverviewView({
       {show.policies && (
         <Section title="البوالص">
           <Stat label="سارية" value={n(s.policies.active)} href="/policies?state=active" />
-          <Stat label="بتنتهي خلال يومين" value={n(s.policies.within2)} href={`/policies?state=all&before=${plus(2)}`} tone={s.policies.within2 > 0 ? "danger" : undefined} />
+          <Stat label="بتنتهي خلال يومين" value={n(s.policies.within2)} href={`/policies?state=expiring&before=${plus(2)}`} tone={s.policies.within2 > 0 ? "danger" : undefined} />
           <Stat label="بتنتهي خلال أسبوع" value={n(s.policies.within7)} href="/policies?state=expiring" tone={s.policies.within7 > 0 ? "warn" : undefined} />
-          <Stat label="بتنتهي خلال شهر" value={n(s.policies.within30)} href={`/policies?state=all&before=${plus(30)}`} />
+          <Stat label="بتنتهي خلال شهر" value={n(s.policies.within30)} href={`/policies?state=live&before=${plus(30)}`} />
           <Stat label="منتهية وما تجددت" value={n(s.policies.expired)} href="/policies?state=expired" tone={s.policies.expired > 0 ? "danger" : undefined} />
           <Stat label="بتستنى تجديد" value={n(s.policies.awaitingRenewal)} href="/policies?state=awaiting_renewal" />
           <Stat label="تجددت هالشهر" value={n(s.policies.renewedMonth)} href="/policies?state=renewed" tone="ok" />
@@ -111,7 +112,9 @@ export function OverviewView({
               سجل التعديلات كامل
             </Link>
           </div>
-          {recent.length === 0 ? (
+          {recent === "unavailable" ? (
+            <p className="text-muted">ما قدرنا نجيب آخر العمليات هلّق. باقي الأرقام فوق صحيحة.</p>
+          ) : recent.length === 0 ? (
             <p className="text-muted">ما في عمليات لسا.</p>
           ) : (
             <ul className="flex flex-col divide-y divide-line-2">

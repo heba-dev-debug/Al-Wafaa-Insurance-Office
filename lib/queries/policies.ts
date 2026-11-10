@@ -19,7 +19,7 @@ import type {
 // the new-policy form reads its choices here too (4.7).
 
 export const POLICY_STATES: PolicyStateFilter[] = [
-  "active", "expiring", "expired", "awaiting_renewal", "draft", "cancelled", "renewed", "all",
+  "active", "expiring", "expired", "awaiting_renewal", "draft", "cancelled", "renewed", "all", "live",
 ];
 export const POLICY_SORTS: PolicySort[] = ["expires", "customer", "premium"];
 const PAGE_SIZE = 50; // D-35
