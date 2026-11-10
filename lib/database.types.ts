@@ -4089,6 +4089,7 @@ export type Database = {
       normalize_identity: { Args: { p: string }; Returns: string }
       normalize_phone: { Args: { p: string }; Returns: string }
       normalize_plate: { Args: { p: string }; Returns: string }
+      overview_stats: { Args: never; Returns: Json }
       paper_ref_search: {
         Args: {
           p_customer?: string
