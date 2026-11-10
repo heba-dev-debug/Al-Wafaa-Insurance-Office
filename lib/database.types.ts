@@ -3817,6 +3817,32 @@ export type Database = {
         Args: { p_extra: string[]; p_revoked: string[]; p_role: string }
         Returns: string[]
       }
+      expiring_board: {
+        Args: { p_days?: number; p_filter?: string; p_page?: number; p_page_size?: number }
+        Returns: {
+          answer: string
+          customer_id: string
+          customer_name: string
+          days_left: number
+          detail: string
+          expires_on: string
+          kind_label: string
+          messages_sent: number
+          new_expires_on: string
+          renewed_on: string
+          replied: boolean
+          status: string
+          subject_id: string
+          subject_type: string
+          task_id: string
+          task_status: string
+          total: number
+        }[]
+      }
+      expiring_board_stats: {
+        Args: { p_days?: number }
+        Returns: { expired: number; needs_call: number; renewed: number; soon: number; unconfirmed: number }[]
+      }
       finance_stats: {
         Args: never
         Returns: {

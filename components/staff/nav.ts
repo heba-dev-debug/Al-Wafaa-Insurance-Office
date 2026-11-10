@@ -2,6 +2,7 @@ import {
   Banknote,
   Bell,
   BookOpen,
+  CalendarClock,
   ChartColumn,
   FileText,
   House,
@@ -35,6 +36,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { href: "/today", label: "شغل اليوم", icon: House, permission: "followup", badge: "today" },
       { href: "/messages", label: "التنبيهات والرسائل", icon: Bell, permission: "followup" },
+      { href: "/expiring", label: "قرّبت تنتهي", icon: CalendarClock, permission: "policies" },
       { href: "/overview", label: "لوحة الأرقام", icon: LayoutDashboard, permission: "reports" },
     ],
   },
