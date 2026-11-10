@@ -89,7 +89,7 @@ const FIELD: Record<string, string> = {
   date: "اليوم",
 };
 
-function actionTag(e: AuditEntry): { tone: StatusTone; label: string } {
+export function actionTag(e: AuditEntry): { tone: StatusTone; label: string } {
   const what = TABLE[e.table] ?? e.table;
   if (e.action === "login") {
     const failed = e.reason && e.reason !== "ok" && e.reason !== "mfa_ok";

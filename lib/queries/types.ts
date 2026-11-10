@@ -749,3 +749,13 @@ export type ReminderSettingsInput = {
 
 export type SearchKind = "customer" | "vehicle" | "policy" | "vehicle_license" | "personal_license" | "payment" | "ledger";
 export type SearchResult = { kind: SearchKind; id: string; title: string; subtitle: string | null; href: string };
+
+// --- «لوحة الأرقام» (7.3) ---
+
+export type OverviewStats = {
+  customers: number;
+  policies: { active: number; expired: number; awaitingRenewal: number; within2: number; within7: number; within30: number; renewedMonth: number };
+  licenses: { active: number; expired: number; within7: number; within30: number };
+  followup: { dueToday: number; escalated: number; toManager: number; renewRequested: number };
+  messages: { ready: number };
+};
