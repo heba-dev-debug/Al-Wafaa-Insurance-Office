@@ -2,10 +2,11 @@ import { Suspense, type ReactNode } from "react";
 import type { Metadata } from "next";
 import { ShieldCheck } from "lucide-react";
 import { OfficeWhatsapp } from "@/components/portal/ConfirmView";
+import { PortalView } from "@/components/portal/PortalView";
 import { openPortal } from "@/lib/queries/portal";
 
 // /c/[token]: the customer's own link (9.1, D-27). Public, phone first, never indexed, and no
-// referrer, so the token doesn't leak. Every open is counted (portal_open). 9.2 fills the page.
+// referrer, so the token doesn't leak. Every open is counted (portal_open); the page is PortalView (9.2).
 export const metadata: Metadata = {
   title: "صفحتي · مكتب الوفاء للتأمين",
   robots: { index: false, follow: false },
@@ -60,15 +61,5 @@ async function Portal({ params }: Pick<PageProps<"/c/[token]">, "params">) {
     );
   }
 
-  return (
-    <Frame office={p.office}>
-      <div className="flex flex-col gap-5">
-        <div className="rounded-card border border-line bg-card px-4 py-6">
-          <p className="text-lg font-semibold text-ink">أهلًا {p.firstName}</p>
-          <p className="mt-2 text-muted">هاي صفحتك الخاصة عند المكتب. قريبًا بتشوف هون وثائقك ومواعيد انتهائها ودفعاتك.</p>
-        </div>
-        <OfficeWhatsapp phone={p.officeWhatsapp} />
-      </div>
-    </Frame>
-  );
+  return <PortalView portal={p} />;
 }
