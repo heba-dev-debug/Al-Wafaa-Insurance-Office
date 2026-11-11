@@ -2,7 +2,17 @@ import "server-only";
 
 import { createClient } from "@/lib/supabase/server";
 import { requirePermission } from "@/lib/queries/session";
-import type { CustomerFile, CustomerFilter, CustomerForEdit, CustomerRow, CustomerSort, Page, PortalLinkState, ReferralSource } from "@/lib/queries/types";
+import type {
+  CustomerFile,
+  CustomerFilter,
+  CustomerForEdit,
+  CustomerRow,
+  CustomerSort,
+  MergePreview,
+  Page,
+  PortalLinkState,
+  ReferralSource,
+} from "@/lib/queries/types";
 
 // Customers: reading (B, 4.1-4.5). Writing is in lib/actions/customers.ts.
 
@@ -173,4 +183,37 @@ export async function getPortalLink(customerId: string): Promise<PortalLinkState
     .maybeSingle();
   if (!data) return null;
   return { sentAt: data.created_at, openCount: data.open_count, lastOpenedAt: data.last_opened_at };
+}
+
+/** A customer's id from their number ("C-00012" or "12"), for the merge screen (4.4). */
+export async function findCustomerId(number: string): Promise<string | null> {
+  await requirePermission("customers");
+  const digits = number.trim().replace(/^c-?/i, "").replace(/\D/g, "");
+  if (!digits) return null;
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("customers")
+    .select("id")
+    .eq("number", `C-${digits.padStart(5, "0")}`)
+    .maybeSingle();
+  return data?.id ?? null;
+}
+
+type DbMergeSide = { id: string; number: string; full_name: string; archived: boolean };
+type DbMergePreview =
+  | { ok: true; keep: DbMergeSide; merge: DbMergeSide; moves: Record<string, number> }
+  | { ok: false; code: string; message: string };
+
+const side = (s: DbMergeSide) => ({ id: s.id, number: s.number, name: s.full_name, archived: s.archived });
+
+/** Both customers and how many rows move (merge_preview, the manager only). */
+export async function getMergePreview(keepId: string, mergeId: string): Promise<MergePreview | null> {
+  await requirePermission("customers");
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("merge_preview", { p_keep: keepId, p_merge: mergeId });
+  if (error) throw new Error(`merge_preview: ${error.message}`);
+  const res = data as DbMergePreview;
+  if (!res.ok) return null;
+  const moves = Object.fromEntries(Object.entries(res.moves).map(([t, n]) => [t.replace(/^public\./, ""), Number(n)]));
+  return { keep: side(res.keep), merge: side(res.merge), moves };
 }

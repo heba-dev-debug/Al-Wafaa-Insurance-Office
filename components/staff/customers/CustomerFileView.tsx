@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { FileText, Pencil, Plus, Receipt } from "lucide-react";
+import { buttonClass } from "@/components/Button";
 import { Card, KpiCard, KpiGrid } from "@/components/Card";
 import { DateText } from "@/components/DateText";
 import { EmptyState } from "@/components/EmptyState";
@@ -192,6 +193,11 @@ export function CustomerFileView({
 
           {canEdit && (
             <div className="flex flex-col gap-2">
+              {viewer.role === "owner" && (
+                <Link href={`/customers/${customer.id}/merge`} className={buttonClass("secondary")}>
+                  دمج مع عميل مكرر
+                </Link>
+              )}
               <ArchiveCustomer customerId={customer.id} />
             </div>
           )}

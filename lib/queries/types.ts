@@ -806,3 +806,14 @@ export type PortalOpen =
       payments: { paidAt: string; amount: Money; method: PaymentMethod }[];
     }
   | { state: "not_found"; office: string | null; officeWhatsapp: string | null };
+
+/** One side of a merge (4.4). */
+export type MergeSide = { id: string; number: string; name: string; archived: boolean };
+
+/** What the merge screen shows before the second click (4.4): both customers and what moves. */
+export type MergePreview = {
+  keep: MergeSide;
+  merge: MergeSide;
+  /** Rows per table that move to the one we keep, e.g. { policies: 2, payments: 5 }. */
+  moves: Record<string, number>;
+};

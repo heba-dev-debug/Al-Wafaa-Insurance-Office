@@ -4171,6 +4171,11 @@ export type Database = {
         }
         Returns: boolean
       }
+      merge_customers: {
+        Args: { p_keep: string; p_merge: string; p_reason: string }
+        Returns: Json
+      }
+      merge_preview: { Args: { p_keep: string; p_merge: string }; Returns: Json }
       message_list: {
         Args: {
           p_days?: number
