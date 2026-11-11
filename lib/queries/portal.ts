@@ -15,7 +15,7 @@ type Db = {
   first_name?: string;
   office?: string | null;
   office_whatsapp?: string | null;
-  documents?: { kind: PortalDoc["kind"]; id: string; title: string; detail: string | null; expires_on: string; days_left: number }[];
+  documents?: { kind: PortalDoc["kind"]; id: string; title: string; detail: string | null; expires_on: string; days_left: number; renew_requested?: boolean }[];
   remaining?: { currency: Money["currency"]; amount: string }[];
   payments?: { paid_at: string; amount: string; currency: Money["currency"]; method: PaymentMethod }[];
 };
@@ -40,6 +40,7 @@ export async function openPortal(token: string): Promise<PortalOpen> {
       detail: x.detail,
       expiresOn: x.expires_on,
       daysLeft: x.days_left,
+      renewRequested: x.renew_requested ?? false,
     })),
     remaining: (d.remaining ?? []).map((r) => ({ amount: r.amount, currency: r.currency })),
     payments: (d.payments ?? []).map((p) => ({ paidAt: p.paid_at, amount: { amount: p.amount, currency: p.currency }, method: p.method })),

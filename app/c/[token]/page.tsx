@@ -61,5 +61,5 @@ async function Portal({ params }: Pick<PageProps<"/c/[token]">, "params">) {
     );
   }
 
-  return <PortalView portal={p} />;
+  return <PortalView token={token} portal={p} />;
 }
