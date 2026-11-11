@@ -9,7 +9,8 @@ import { StatusTag } from "@/components/StatusTag";
 import { ArchiveCustomer } from "@/components/staff/customers/ArchiveCustomer";
 import { AssetsSection } from "@/components/staff/customers/AssetsSection";
 import { IdentityField } from "@/components/staff/customers/IdentityField";
-import type { CustomerFile, Money, StaffViewer, StatementTotals } from "@/lib/queries/types";
+import { PortalLinkCard } from "@/components/staff/customers/PortalLinkCard";
+import type { CustomerFile, Money, PortalLinkState, StaffViewer, StatementTotals } from "@/lib/queries/types";
 
 // The customer file (4.3), on the approved design: the ink header, the balance, their documents,
 // and their contact details. Policies and licenses (4.6, 4.9), follow-ups (6.x), WhatsApp buttons
@@ -31,10 +32,12 @@ const heroButton =
 export function CustomerFileView({
   customer,
   totals,
+  portalLink,
   viewer,
 }: {
   customer: CustomerFile;
   totals: StatementTotals[] | null; // null: no finance permission, so no balance at all
+  portalLink: PortalLinkState | null;
   viewer: StaffViewer;
 }) {
   const canEdit = viewer.role !== "followup";
@@ -184,6 +187,8 @@ export function CustomerFileView({
               </Item>
             )}
           </Card>
+
+          <PortalLinkCard customerId={customer.id} link={portalLink} canRevoke={viewer.role === "owner"} />
 
           {canEdit && (
             <div className="flex flex-col gap-2">
