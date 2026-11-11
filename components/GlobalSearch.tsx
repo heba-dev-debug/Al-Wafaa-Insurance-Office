@@ -163,6 +163,19 @@ export function GlobalSearch() {
               );
             })
           )}
+          <div className="mt-1 border-t border-line-2 px-4 pt-2">
+            <a
+              href="/search"
+              onMouseDown={(e) => {
+                e.preventDefault();
+                setOpen(false);
+                router.push("/search");
+              }}
+              className="text-sm text-ink-2 underline"
+            >
+              البحث المتقدم: أكثر من معيار مع بعض
+            </a>
+          </div>
         </div>
       )}
     </div>

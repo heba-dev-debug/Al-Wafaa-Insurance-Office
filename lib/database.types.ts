@@ -3637,6 +3637,8 @@ export type Database = {
         }
         Returns: string
       }
+      advanced_payments: { Args: { p: Json }; Returns: Json }
+      advanced_policies: { Args: { p: Json }; Returns: Json }
       all_e164: { Args: { p: string[] }; Returns: boolean }
       all_permissions: { Args: never; Returns: string[] }
       archive_record: {
@@ -4341,6 +4343,7 @@ export type Database = {
         }[]
       }
       staff_name: { Args: { p_staff: string }; Returns: string }
+      staff_options: { Args: never; Returns: { id: string; name: string }[] }
       staff_role: { Args: never; Returns: string }
       start_whatsapp: {
         Args: { p_follow_up: string; p_kind: string }
