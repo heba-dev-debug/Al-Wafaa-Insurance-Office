@@ -779,8 +779,6 @@ export type Database = {
       }
       follow_up_tasks: {
         Row: {
-          escalated_at: string | null
-          manager_escalated_at: string | null
           assigned_to: string | null
           close_note: string | null
           close_reason: string | null
@@ -789,7 +787,9 @@ export type Database = {
           customer_id: string
           customer_replied_at: string | null
           due_on: string
+          escalated_at: string | null
           id: string
+          manager_escalated_at: string | null
           priority: number
           renewal_requested_at: string | null
           status: string
@@ -800,8 +800,6 @@ export type Database = {
           updated_by: string | null
         }
         Insert: {
-          escalated_at?: string | null
-          manager_escalated_at?: string | null
           assigned_to?: string | null
           close_note?: string | null
           close_reason?: string | null
@@ -810,7 +808,9 @@ export type Database = {
           customer_id: string
           customer_replied_at?: string | null
           due_on: string
+          escalated_at?: string | null
           id?: string
+          manager_escalated_at?: string | null
           priority?: number
           renewal_requested_at?: string | null
           status?: string
@@ -821,8 +821,6 @@ export type Database = {
           updated_by?: string | null
         }
         Update: {
-          escalated_at?: string | null
-          manager_escalated_at?: string | null
           assigned_to?: string | null
           close_note?: string | null
           close_reason?: string | null
@@ -831,7 +829,9 @@ export type Database = {
           customer_id?: string
           customer_replied_at?: string | null
           due_on?: string
+          escalated_at?: string | null
           id?: string
+          manager_escalated_at?: string | null
           priority?: number
           renewal_requested_at?: string | null
           status?: string
@@ -1485,13 +1485,13 @@ export type Database = {
       }
       office_settings: {
         Row: {
-          manager_after_days: number
           address: string | null
           created_at: string
           created_by: string | null
           default_currency: string
           escalate_after_unanswered: number
           id: string
+          manager_after_days: number
           monthly_message_cap: number
           name: string
           phones: string[]
@@ -1505,13 +1505,13 @@ export type Database = {
           whatsapp_api_enabled: boolean
         }
         Insert: {
-          manager_after_days?: number
           address?: string | null
           created_at?: string
           created_by?: string | null
           default_currency?: string
           escalate_after_unanswered?: number
           id?: string
+          manager_after_days?: number
           monthly_message_cap?: number
           name?: string
           phones?: string[]
@@ -1525,13 +1525,13 @@ export type Database = {
           whatsapp_api_enabled?: boolean
         }
         Update: {
-          manager_after_days?: number
           address?: string | null
           created_at?: string
           created_by?: string | null
           default_currency?: string
           escalate_after_unanswered?: number
           id?: string
+          manager_after_days?: number
           monthly_message_cap?: number
           name?: string
           phones?: string[]
@@ -2265,6 +2265,80 @@ export type Database = {
             columns: ["vehicle_id"]
             isOneToOne: false
             referencedRelation: "vehicles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      portal_links: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          customer_id: string
+          id: string
+          last_opened_at: string | null
+          open_count: number
+          revoke_reason: string | null
+          revoked_at: string | null
+          revoked_by: string | null
+          token_hash: string
+          updated_at: string | null
+          updated_by: string | null
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          customer_id: string
+          id?: string
+          last_opened_at?: string | null
+          open_count?: number
+          revoke_reason?: string | null
+          revoked_at?: string | null
+          revoked_by?: string | null
+          token_hash: string
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string
+          id?: string
+          last_opened_at?: string | null
+          open_count?: number
+          revoke_reason?: string | null
+          revoked_at?: string | null
+          revoked_by?: string | null
+          token_hash?: string
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portal_links_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "portal_links_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "portal_links_revoked_by_fkey"
+            columns: ["revoked_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "portal_links_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "staff"
             referencedColumns: ["id"]
           },
         ]
@@ -3713,7 +3787,10 @@ export type Database = {
         Args: { p_id: string; p_status: string; p_type: string }
         Returns: undefined
       }
-      confirm_by_token: { Args: { p_answer: string; p_token: string }; Returns: Json }
+      confirm_by_token: {
+        Args: { p_answer: string; p_token: string }
+        Returns: Json
+      }
       confirmation_lookup: { Args: { p_token: string }; Returns: Json }
       create_policy: { Args: { p: Json }; Returns: Json }
       create_staff_invite: { Args: { p_staff: string }; Returns: string }
@@ -3819,8 +3896,14 @@ export type Database = {
         Args: { p_extra: string[]; p_revoked: string[]; p_role: string }
         Returns: string[]
       }
+      escalate_late_followups: { Args: { p_day?: string }; Returns: number }
       expiring_board: {
-        Args: { p_days?: number; p_filter?: string; p_page?: number; p_page_size?: number }
+        Args: {
+          p_days?: number
+          p_filter?: string
+          p_page?: number
+          p_page_size?: number
+        }
         Returns: {
           answer: string
           customer_id: string
@@ -3843,7 +3926,13 @@ export type Database = {
       }
       expiring_board_stats: {
         Args: { p_days?: number }
-        Returns: { expired: number; needs_call: number; renewed: number; soon: number; unconfirmed: number }[]
+        Returns: {
+          expired: number
+          needs_call: number
+          renewed: number
+          soon: number
+          unconfirmed: number
+        }[]
       }
       finance_stats: {
         Args: never
@@ -4054,7 +4143,15 @@ export type Database = {
           vehicle_total: number
         }[]
       }
-      log_export: { Args: { p_filters: Json; p_format: string; p_report: string; p_rows: number }; Returns: boolean }
+      log_export: {
+        Args: {
+          p_filters: Json
+          p_format: string
+          p_report: string
+          p_rows: number
+        }
+        Returns: boolean
+      }
       login_key: { Args: { p_login: string }; Returns: string }
       login_locked_until: {
         Args: { p_login: string; p_staff?: string }
@@ -4075,7 +4172,13 @@ export type Database = {
         Returns: boolean
       }
       message_list: {
-        Args: { p_days?: number; p_filter?: string; p_page?: number; p_page_size?: number; p_q?: string }
+        Args: {
+          p_days?: number
+          p_filter?: string
+          p_page?: number
+          p_page_size?: number
+          p_q?: string
+        }
         Returns: {
           answer: string
           assigned_name: string
@@ -4097,7 +4200,13 @@ export type Database = {
       }
       message_stats: {
         Args: { p_days?: number }
-        Returns: { answered: number; escalated: number; ready: number; renew: number; sent: number }[]
+        Returns: {
+          answered: number
+          escalated: number
+          ready: number
+          renew: number
+          sent: number
+        }[]
       }
       my_permissions: { Args: never; Returns: string[] }
       my_sign_in_state: {
@@ -4118,6 +4227,7 @@ export type Database = {
       normalize_identity: { Args: { p: string }; Returns: string }
       normalize_phone: { Args: { p: string }; Returns: string }
       normalize_plate: { Args: { p: string }; Returns: string }
+      office_manager_id: { Args: never; Returns: string }
       overview_stats: { Args: never; Returns: Json }
       paper_ref_search: {
         Args: {
@@ -4192,6 +4302,7 @@ export type Database = {
           state: string
         }[]
       }
+      portal_open: { Args: { p_token: string }; Returns: Json }
       receivable_left: {
         Args: { p_ignore_payment?: string; p_receivable: string }
         Returns: number
@@ -4264,6 +4375,19 @@ export type Database = {
         Returns: string
       }
       renew_policy: { Args: { p: Json; p_old: string }; Returns: Json }
+      report_args: {
+        Args: { p: Json }
+        Returns: {
+          company_id: string
+          d_from: string
+          d_to: string
+          page_no: number
+          size: number
+          staff: string
+          state: string
+          type_id: string
+        }[]
+      }
       report_by_company: { Args: { p: Json }; Returns: Json }
       report_contacts: { Args: { p: Json }; Returns: Json }
       report_customers: { Args: { p: Json }; Returns: Json }
@@ -4283,6 +4407,7 @@ export type Database = {
         Args: { p_payment: string; p_reason: string }
         Returns: string
       }
+      revoke_portal_link: { Args: { p_customer: string }; Returns: Json }
       role_permissions: { Args: { p_role: string }; Returns: string[] }
       run_reminders_if_due: { Args: never; Returns: Json }
       save_contact_result: { Args: { p: Json }; Returns: Json }
@@ -4293,8 +4418,16 @@ export type Database = {
       save_license: { Args: { p: Json }; Returns: Json }
       search_all: {
         Args: { p_q: string }
-        Returns: { id: string; kind: string; page: number; subtitle: string; target: string; title: string }[]
+        Returns: {
+          id: string
+          kind: string
+          page: number
+          subtitle: string
+          target: string
+          title: string
+        }[]
       }
+      send_portal_link: { Args: { p_customer: string }; Returns: Json }
       set_identity: {
         Args: { p_customer: string; p_number: string; p_type: string }
         Returns: string
@@ -4343,7 +4476,13 @@ export type Database = {
         }[]
       }
       staff_name: { Args: { p_staff: string }; Returns: string }
-      staff_options: { Args: never; Returns: { id: string; name: string }[] }
+      staff_options: {
+        Args: never
+        Returns: {
+          id: string
+          name: string
+        }[]
+      }
       staff_role: { Args: never; Returns: string }
       start_whatsapp: {
         Args: { p_follow_up: string; p_kind: string }

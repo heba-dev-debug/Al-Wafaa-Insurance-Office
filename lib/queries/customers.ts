@@ -2,7 +2,7 @@ import "server-only";
 
 import { createClient } from "@/lib/supabase/server";
 import { requirePermission } from "@/lib/queries/session";
-import type { CustomerFile, CustomerFilter, CustomerForEdit, CustomerRow, CustomerSort, Page, ReferralSource } from "@/lib/queries/types";
+import type { CustomerFile, CustomerFilter, CustomerForEdit, CustomerRow, CustomerSort, Page, PortalLinkState, ReferralSource } from "@/lib/queries/types";
 
 // Customers: reading (B, 4.1-4.5). Writing is in lib/actions/customers.ts.
 
@@ -159,4 +159,18 @@ export async function getCustomerFile(id: string): Promise<CustomerFile | null> 
     vehicles: (vehicles.data ?? []).map((v) => ({ id: v.id, plate: v.plate, make: v.make, model: v.model, year: v.year, chassisNo: v.chassis_no })),
     properties: properties.data ?? [],
   };
+}
+
+/** The customer's portal link (9.1): whether one works, when it went out, how often it was opened. */
+export async function getPortalLink(customerId: string): Promise<PortalLinkState | null> {
+  await requirePermission("customers");
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("portal_links")
+    .select("created_at, open_count, last_opened_at")
+    .eq("customer_id", customerId)
+    .is("revoked_at", null)
+    .maybeSingle();
+  if (!data) return null;
+  return { sentAt: data.created_at, openCount: data.open_count, lastOpenedAt: data.last_opened_at };
 }

@@ -778,3 +778,11 @@ export type ExpiringRow = {
 };
 
 export type ExpiringStats = Record<ExpiringFilter, number>;
+
+/** The customer's active portal link (9.1, D-27). */
+export type PortalLinkState = { sentAt: string; openCount: number; lastOpenedAt: string | null };
+
+/** What /c/[token] gets (9.1; 9.2 adds the documents, the balance and the payments). */
+export type PortalOpen =
+  | { state: "ok"; customerId: string; firstName: string; office: string; officeWhatsapp: string | null }
+  | { state: "not_found"; office: string | null; officeWhatsapp: string | null };

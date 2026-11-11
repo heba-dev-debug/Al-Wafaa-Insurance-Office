@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import type { ActionResult } from "@/lib/actions/types";
 import { requirePermission } from "@/lib/queries/session";
 import type { CustomerInput, SimilarCustomer } from "@/lib/queries/types";
+import { siteUrl } from "@/lib/site-url";
 import { createClient } from "@/lib/supabase/server";
 
 // Customers: writing (B, 4.2). The database decides and checks everything (save_customer, D-36);
@@ -124,5 +125,37 @@ export async function archiveCustomer(customerId: string, reason: string): Promi
     return { ok: false, error: { code: "not_found", message: "ما انأرشف: ممكن يكون مؤرشف من قبل أو انحذف من القائمة." } };
   }
   revalidatePath("/customers");
+  return { ok: true, data: null };
+}
+
+type PortalSent = { ok: true; phone: string; text: string; token: string } | { ok: false; code: string; message?: string };
+
+/**
+ * «ابعت رابط البوابة» (9.1, D-27): a new link (the old one stops), and the wa.me link with the
+ * text ready. The token comes back once, only inside the message; the database keeps its hash.
+ */
+export async function sendPortalLink(customerId: string): Promise<ActionResult<{ url: string }>> {
+  await requirePermission("customers");
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("send_portal_link", { p_customer: customerId });
+  const res = data as PortalSent | null;
+  if (error || !res) return { ok: false, error: { code: "unknown", message: "ما قدرنا نعمل الرابط. جرّبي كمان مرة." } };
+  if (!res.ok) {
+    const code = (["forbidden", "not_found", "invalid_phone"] as const).find((c) => c === res.code) ?? "unknown";
+    return { ok: false, error: { code, message: res.message ?? "ما قدرنا نعمل الرابط." } };
+  }
+  const text = [res.text, `${await siteUrl()}/c/${res.token}`].join("\n");
+  revalidatePath(`/customers/${customerId}`);
+  return { ok: true, data: { url: `https://wa.me/${res.phone.replace(/\D/g, "")}?text=${encodeURIComponent(text)}` } };
+}
+
+/** Stop the customer's link (the manager only, D-27). */
+export async function revokePortalLink(customerId: string): Promise<ActionResult<null>> {
+  await requirePermission("customers");
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("revoke_portal_link", { p_customer: customerId });
+  const res = data as { ok: boolean; code?: string; message?: string } | null;
+  if (error || !res?.ok) return { ok: false, error: { code: "forbidden", message: res?.message ?? "ما انلغى. جرّبي كمان مرة." } };
+  revalidatePath(`/customers/${customerId}`);
   return { ok: true, data: null };
 }

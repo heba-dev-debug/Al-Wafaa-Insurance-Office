@@ -1,11 +1,11 @@
 "use server";
 
-import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 
 import type { ActionErrorCode, ActionResult } from "@/lib/actions/types";
 import { requirePermission } from "@/lib/queries/session";
 import type { ContactResultInput } from "@/lib/queries/types";
+import { siteUrl } from "@/lib/site-url";
 import { createClient } from "@/lib/supabase/server";
 
 // Follow-up: writing (B, 6.3-6.5). The database logs and decides (start_whatsapp,
@@ -13,16 +13,6 @@ import { createClient } from "@/lib/supabase/server";
 
 type Started = { ok: true; attempt_id: string; phone: string; text: string | null; token: string | null } | { ok: false; code: string; message?: string };
 const CODES: ActionErrorCode[] = ["invalid_input", "invalid_phone", "forbidden", "not_found"];
-
-// The site's own address, for the confirmation link /r/[token] (D-23).
-async function siteUrl(): Promise<string> {
-  const fixed = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (fixed) return fixed.replace(/\/$/, "");
-  const h = await headers();
-  const host = h.get("x-forwarded-host") ?? h.get("host");
-  const proto = h.get("x-forwarded-proto") ?? (host?.startsWith("localhost") ? "http" : "https");
-  return `${proto}://${host}`;
-}
 
 /**
  * «رسالة» or «مكالمة» on a follow-up (6.3): logs the attempt and returns the wa.me link. A message
