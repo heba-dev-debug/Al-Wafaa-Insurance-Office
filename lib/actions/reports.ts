@@ -9,7 +9,7 @@ import { createClient } from "@/lib/supabase/server";
 // Exporting a report (B, 7.6, D-37): the rows come page by page from the same database function
 // the screen uses, and every export is logged (log_export). Exporting needs the export permission.
 
-export const EXPORT_PAGE_SIZE = 500;
+const EXPORT_PAGE_SIZE = 500;
 
 /** One page of a report's rows for the Excel file. */
 export async function exportReportPage(
