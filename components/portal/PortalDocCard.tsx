@@ -6,7 +6,7 @@ import { daysLeftLabel } from "@/lib/format";
 import type { PortalDoc } from "@/lib/queries/types";
 
 // One document on the portal (9.2), as on the design: expired red, within a month orange, else
-// green. The days come from the server (D-36). 9.3 adds «بدي أجدد» on the expired and the near.
+// green. The days come from the server (D-36); «بدي أجدد» comes in as children (9.3).
 
 const ICON = { policy: FileText, vehicle_license: Car, personal_license: IdCard };
 

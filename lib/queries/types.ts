@@ -790,6 +790,7 @@ export type PortalDoc = {
   detail: string | null; // the plate, the area, or the license category
   expiresOn: string;
   daysLeft: number;
+  renewRequested: boolean; // «بدي أجدد» already arrived (9.3)
 };
 
 /** What /c/[token] gets (9.1, 9.2): only this customer's, and nothing sensitive (D-27). */
