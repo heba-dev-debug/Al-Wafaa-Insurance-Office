@@ -159,3 +159,25 @@ export async function revokePortalLink(customerId: string): Promise<ActionResult
   revalidatePath(`/customers/${customerId}`);
   return { ok: true, data: null };
 }
+
+/**
+ * Merge a duplicate into the customer we keep (4.4, D-16, the manager only). Everything moves,
+ * money included with its amounts untouched (#47), and the duplicate is archived.
+ */
+export async function mergeCustomers(keepId: string, mergeId: string, reason: string): Promise<ActionResult<{ id: string }>> {
+  const viewer = await requirePermission("customers");
+  if (viewer.role !== "owner") return { ok: false, error: { code: "forbidden", message: "الدمج للمدير بس." } };
+  if (!reason.trim()) return { ok: false, error: { code: "invalid_input", message: "السبب لازم ينكتب.", field: "reason" } };
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("merge_customers", { p_keep: keepId, p_merge: mergeId, p_reason: reason.trim() });
+  const res = data as { ok: boolean; code?: string; message?: string; field?: string } | null;
+  if (error || !res) return { ok: false, error: { code: "unknown", message: "ما انعمل الدمج. جرّبي كمان مرة." } };
+  if (!res.ok) {
+    const code = (["forbidden", "not_found", "invalid_input"] as const).find((c) => c === res.code) ?? "unknown";
+    return { ok: false, error: { code, message: res.message ?? "ما انعمل الدمج.", field: res.field } };
+  }
+  revalidatePath("/customers");
+  revalidatePath(`/customers/${keepId}`);
+  revalidatePath(`/customers/${mergeId}`);
+  return { ok: true, data: { id: keepId } };
+}
