@@ -87,6 +87,22 @@ describe("audit_list", () => {
     assert.equal(Number(page2[0].total), (await list()).length);
   });
 
+  test("many rows: only the page gets its ref and name, so it stays fast (#91)", async () => {
+    await db.query(`
+      insert into public.audit_log (table_name, record_id, action, new_data, staff_id, at)
+      select 'customer_phones', gen_random_uuid(), 'insert',
+        jsonb_build_object('customer_id', $1::text), $2::uuid, now() - make_interval(secs => g)
+      from generate_series(1, 30000) g`, [cust, office.staffId]);
+    const started = Date.now();
+    const rows = await list();
+    const elapsed = Date.now() - started;
+    assert.equal(rows.length, 50);
+    assert.ok(Number(rows[0].total) > 30000);
+    assert.ok(elapsed < 3000, `took ${elapsed}ms`);
+    const number = await one(db, "select number from public.customers where id = $1", [cust]);
+    assert.equal(Number((await list({ p_q: number }))[0].total) >= 30000, true);
+  });
+
   test("only for the audit permission", async () => {
     assert.equal((await list({}, office)).length, 0);
   });
