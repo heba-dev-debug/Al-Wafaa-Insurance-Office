@@ -1,11 +1,11 @@
 import "server-only";
 
 import { createAdminClient } from "@/lib/supabase/admin";
-import type { PortalOpen } from "@/lib/queries/types";
+import type { Money, PaymentMethod, PortalDoc, PortalOpen } from "@/lib/queries/types";
 
-// The customer portal /c/[token] (9.1, D-27). No signed-in user, so it reads with the secret key,
-// but only through portal_open(), which compares the token's hash, counts the open, and returns
-// the customer's first name and the office: nothing sensitive (9.2 adds the documents).
+// The customer portal /c/[token] (9.1-9.2, D-27). No signed-in user, so it reads with the secret
+// key, but only through portal_open(), which compares the token's hash, counts the open, and
+// returns this customer's documents, what they owe and their payments: nothing sensitive.
 
 const TOKEN = /^[A-Za-z0-9_-]{40,60}$/;
 
@@ -15,6 +15,9 @@ type Db = {
   first_name?: string;
   office?: string | null;
   office_whatsapp?: string | null;
+  documents?: { kind: PortalDoc["kind"]; id: string; title: string; detail: string | null; expires_on: string; days_left: number }[];
+  remaining?: { currency: Money["currency"]; amount: string }[];
+  payments?: { paid_at: string; amount: string; currency: Money["currency"]; method: PaymentMethod }[];
 };
 
 export async function openPortal(token: string): Promise<PortalOpen> {
@@ -30,5 +33,15 @@ export async function openPortal(token: string): Promise<PortalOpen> {
     firstName: d.first_name ?? "",
     office: d.office ?? "مكتب الوفاء للتأمين",
     officeWhatsapp: d.office_whatsapp ?? null,
+    documents: (d.documents ?? []).map((x) => ({
+      kind: x.kind,
+      id: x.id,
+      title: x.title,
+      detail: x.detail,
+      expiresOn: x.expires_on,
+      daysLeft: x.days_left,
+    })),
+    remaining: (d.remaining ?? []).map((r) => ({ amount: r.amount, currency: r.currency })),
+    payments: (d.payments ?? []).map((p) => ({ paidAt: p.paid_at, amount: { amount: p.amount, currency: p.currency }, method: p.method })),
   };
 }

@@ -782,7 +782,26 @@ export type ExpiringStats = Record<ExpiringFilter, number>;
 /** The customer's active portal link (9.1, D-27). */
 export type PortalLinkState = { sentAt: string; openCount: number; lastOpenedAt: string | null };
 
-/** What /c/[token] gets (9.1; 9.2 adds the documents, the balance and the payments). */
+/** One document on the portal (9.2): a policy or a license, with its days from the server (D-36). */
+export type PortalDoc = {
+  kind: "policy" | "vehicle_license" | "personal_license";
+  id: string;
+  title: string; // "تأمين سيارة شامل"، "رخصة مركبة"
+  detail: string | null; // the plate, the area, or the license category
+  expiresOn: string;
+  daysLeft: number;
+};
+
+/** What /c/[token] gets (9.1, 9.2): only this customer's, and nothing sensitive (D-27). */
 export type PortalOpen =
-  | { state: "ok"; customerId: string; firstName: string; office: string; officeWhatsapp: string | null }
+  | {
+      state: "ok";
+      customerId: string;
+      firstName: string;
+      office: string;
+      officeWhatsapp: string | null;
+      documents: PortalDoc[];
+      remaining: Money[];
+      payments: { paidAt: string; amount: Money; method: PaymentMethod }[];
+    }
   | { state: "not_found"; office: string | null; officeWhatsapp: string | null };
