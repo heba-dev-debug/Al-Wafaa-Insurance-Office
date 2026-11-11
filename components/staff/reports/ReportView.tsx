@@ -9,6 +9,7 @@ import { EmptyState } from "@/components/EmptyState";
 import { DateField, SelectField } from "@/components/Field";
 import { MoneyText } from "@/components/MoneyText";
 import { PageHeader } from "@/components/PageHeader";
+import { ExportButtons } from "@/components/staff/reports/ExportButtons";
 import { formatCount } from "@/lib/format";
 import type { Money, Option, Page } from "@/lib/queries/types";
 import type { ReportColumn, ReportDef } from "@/lib/reports";
@@ -19,7 +20,7 @@ import type { Query } from "@/lib/url";
 
 type Row = Record<string, unknown>;
 
-function cell(col: ReportColumn, row: Row) {
+export function cell(col: ReportColumn, row: Row) {
   const v = row[col.key];
   if (v === null || v === undefined || v === "") return <span className="text-muted">—</span>;
   switch (col.kind) {
@@ -50,6 +51,7 @@ export function ReportView({
   values,
   lookups,
   query,
+  canExport,
 }: {
   def: ReportDef;
   data: Page<Row>;
@@ -57,6 +59,7 @@ export function ReportView({
   values: { from: string; to: string; type: string; company: string; state: string };
   lookups: { types: Option[]; companies: Option[] };
   query: Query;
+  canExport: boolean;
 }) {
   const columns: Column<Row>[] = def.columns.map((c) => ({
     key: c.key,
@@ -104,6 +107,21 @@ export function ReportView({
             </Link>
           </div>
         </Form>
+        {canExport && (
+          <div className="mt-4 border-t border-line-2 pt-4">
+            <ExportButtons
+              def={def}
+              total={data.total}
+              params={{
+                from: values.from,
+                to: values.to,
+                type: values.type || undefined,
+                company: values.company || undefined,
+                state: values.state || undefined,
+              }}
+            />
+          </div>
+        )}
       </Card>
 
       {totalEntries.length > 0 && (
