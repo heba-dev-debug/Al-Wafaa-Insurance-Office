@@ -4052,6 +4052,7 @@ export type Database = {
           vehicle_total: number
         }[]
       }
+      log_export: { Args: { p_filters: Json; p_format: string; p_report: string; p_rows: number }; Returns: boolean }
       login_key: { Args: { p_login: string }; Returns: string }
       login_locked_until: {
         Args: { p_login: string; p_staff?: string }

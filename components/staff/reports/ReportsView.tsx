@@ -4,12 +4,12 @@ import { PageHeader } from "@/components/PageHeader";
 import { GROUPS, type ReportDef, type ReportLink } from "@/lib/reports";
 
 // «التقارير» (7.5, R-14), on the approved design: the reports in three groups, each a tile. Only
-// the ones the person may open are shown. Excel and PDF come with 7.6.
+// the ones the person may open are shown. Excel and PDF are on each report (7.6).
 
 export function ReportsView({ reports, links }: { reports: ReportDef[]; links: ReportLink[] }) {
   return (
     <>
-      <PageHeader title="التقارير" eyebrow="عرض بالفلاتر، والتصدير قريبًا" />
+      <PageHeader title="التقارير" eyebrow="عرض بالفلاتر، طباعة، وتصدير Excel أو PDF" />
       {GROUPS.map((g) => {
         const items = [
           ...reports.filter((r) => r.group === g.value).map((r) => ({ key: r.key, title: r.title, description: r.description, href: `/reports/${r.key}` })),

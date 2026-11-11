@@ -55,6 +55,7 @@ async function Report({ params, searchParams }: Pick<PageProps<"/reports/[key]">
       values={values}
       lookups={lookups}
       query={query}
+      canExport={viewer.permissions.includes("export")}
     />
   );
 }
