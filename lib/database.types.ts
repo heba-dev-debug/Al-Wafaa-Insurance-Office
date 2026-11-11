@@ -18,6 +18,7 @@ export type Database = {
         Row: {
           action: string
           at: string
+          category: string | null
           changed_fields: string[] | null
           id: number
           new_data: Json | null

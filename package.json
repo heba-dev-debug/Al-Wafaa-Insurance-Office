@@ -12,6 +12,7 @@
     "db:push": "supabase db push --remote",
     "db:types": "supabase gen types --lang=typescript --schema public --remote > lib/database.types.ts",
     "test:db": "node --test --test-concurrency=1 \"tests/db/**/*.test.mjs\"",
+    "test:volume": "node tests/volume/volume.mjs",
     "staff:owner": "node --env-file=.env.local scripts/create-owner.mjs",
     "dev:sample": "node --env-file=.env.local scripts/dev-sample-data.mjs"
   },
