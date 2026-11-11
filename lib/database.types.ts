@@ -4303,6 +4303,10 @@ export type Database = {
         }[]
       }
       portal_open: { Args: { p_token: string }; Returns: Json }
+      portal_renew: {
+        Args: { p_id: string; p_kind: string; p_token: string }
+        Returns: Json
+      }
       receivable_left: {
         Args: { p_ignore_payment?: string; p_receivable: string }
         Returns: number
