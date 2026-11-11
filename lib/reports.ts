@@ -271,6 +271,7 @@ export const REPORT_LINKS: ReportLink[] = [
   { key: "audit", title: "التعديلات المالية والإدارية", description: "سجل التعديلات بالفلاتر", group: "office", permissions: ["audit"], href: "/audit" },
   { key: "archive", title: "السجلات المربوطة بالدفاتر", description: "بالدفتر والصفحة والسند", group: "office", permissions: ["archive"], href: "/archive" },
   { key: "import", title: "الاستيراد والتصدير", description: "ملفات الإكسل وتقاريرها", group: "office", permissions: ["import"], href: "/import" },
+  { key: "all_data", title: "تصدير كل البيانات", description: "نسخة من كل شي بملف Excel وحد، للمدير", group: "office", permissions: ["export"], href: "/export" },
 ];
 
 export const reportByKey = (key: string) => REPORTS.find((r) => r.key === key) ?? null;
