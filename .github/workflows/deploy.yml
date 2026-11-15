@@ -47,4 +47,9 @@ jobs:
           echo "Compressed: ${out} KiB"
           awk -v k="$out" 'BEGIN { exit !(k > 0 && k < 3072) }' || { echo "::error::The Worker is ${out} KiB compressed, over 3 MB"; exit 1; }
       - name: Deploy
-        run: npx opennextjs-cloudflare deploy
+        # The server reads the two public settings while it runs too (lib/env.ts), not only at
+        # build time: they go on the Worker as plain variables. The secret key stays a Worker secret.
+        run: |
+          npx opennextjs-cloudflare deploy -- \
+            --var "NEXT_PUBLIC_SUPABASE_URL:$NEXT_PUBLIC_SUPABASE_URL" \
+            --var "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:$NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"
