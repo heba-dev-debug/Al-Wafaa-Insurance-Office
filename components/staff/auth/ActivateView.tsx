@@ -2,13 +2,15 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Eye, EyeOff } from "lucide-react";
+import { Check, Eye, EyeOff, X } from "lucide-react";
 import { Button } from "@/components/Button";
 import { Field, inputClass } from "@/components/Field";
 import { Note } from "@/components/Note";
 import { activateAccount } from "@/lib/actions/auth";
+import { PASSWORD_MAX, passwordProblem, passwordRules } from "@/lib/password-rules";
 
-// Activating an account from the manager's link (3.5, D-25): choose a password, twice.
+// Activating an account from the manager's link (3.5, D-25): choose a password, twice. The rules
+// (lib/password-rules.ts) show as a live checklist, and the server checks the same ones.
 
 function PasswordField({
   label,
@@ -38,7 +40,7 @@ function PasswordField({
             dir="ltr"
             autoFocus={autoFocus}
             value={value}
-            maxLength={72}
+            maxLength={PASSWORD_MAX}
             onChange={(e) => onChange(e.target.value)}
             className={`${inputClass} ps-12 text-end`}
           />
@@ -66,7 +68,8 @@ export function ActivateView({ token, name, username }: { token: string; name: s
   const [pending, setPending] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
 
-  const tooShort = password.length < 8 ? "كلمة السر لازم تكون 8 أحرف على الأقل." : null;
+  const tooShort = passwordProblem(password, username);
+  const rules = passwordRules(password, username);
   const mismatch = again !== password ? "الكلمتين مش زي بعض." : null;
 
   return (
@@ -121,10 +124,16 @@ export function ActivateView({ token, name, username }: { token: string; name: s
         onToggle={() => setShow((s) => !s)}
         error={tried ? mismatch : null}
       />
-      <ul className="list-disc space-y-1 ps-5 text-sm text-muted">
-        <li>8 أحرف على الأقل. الأطول أأمن، وجملة بتتذكّرها بتزبط.</li>
-        <li>ما حدا بيشوفها، ولا حتى المدير. لا تعطيها لحدا.</li>
+      <ul className="space-y-1 text-sm" aria-label="شروط كلمة السر">
+        {rules.map((r) => (
+          <li key={r.key} className={`flex items-center gap-2 ${r.ok ? "text-ok" : "text-muted"}`}>
+            {r.ok ? <Check className="size-4 shrink-0" aria-hidden="true" /> : <X className="size-4 shrink-0" aria-hidden="true" />}
+            {r.label}
+            <span className="sr-only">{r.ok ? "(تمام)" : "(لسا)"}</span>
+          </li>
+        ))}
       </ul>
+      <p className="text-sm text-muted">ما حدا بيشوفها، ولا حتى المدير. لا تعطيها لحدا.</p>
 
       <Button type="submit" variant="primary" pending={pending}>
         فعّل الحساب
