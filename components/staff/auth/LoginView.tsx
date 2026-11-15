@@ -14,7 +14,7 @@ type ServerError = { code: ActionErrorCode; message: string } | null;
 const NEXT_PAGE = { mfa: "/login/verify", mfa_setup: "/login/setup", done: "/today" } as const;
 
 /** Why the last session ended, when the system ended it (from /login?reason=…). */
-export type LoginNotice = "idle" | "disabled" | "activated" | null;
+export type LoginNotice = "idle" | "disabled" | "activated" | "password_reset" | null;
 
 export function LoginView({ notice = null }: { notice?: LoginNotice }) {
   const router = useRouter();
@@ -62,6 +62,11 @@ export function LoginView({ notice = null }: { notice?: LoginNotice }) {
       {!serverError && notice === "activated" && (
         <Note tone="secure" role="status">
           انفعّل حسابك. ادخل باسم المستخدم وكلمة السر اللي اخترتها.
+        </Note>
+      )}
+      {!serverError && notice === "password_reset" && (
+        <Note tone="secure" role="status">
+          انحفظت كلمة السر الجديدة. ادخل فيها هلّق.
         </Note>
       )}
       {!serverError && notice === "disabled" && (

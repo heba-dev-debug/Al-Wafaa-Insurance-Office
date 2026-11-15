@@ -7,7 +7,8 @@ import { getInvite } from "@/lib/queries/staff";
 
 export const metadata: Metadata = { title: "تفعيل الحساب · مكتب الوفاء", robots: { index: false } };
 
-// The activation link (3.5, D-25): public, no sign-in. The link works once, for 48 hours.
+// The activation link (3.5, D-25), and the manager's new-password link: public, no sign-in.
+// Each works once: 48 hours for activation, 24 for a new password.
 export default function Page({ params }: PageProps<"/activate/[token]">) {
   return (
     <AuthLayout>
@@ -31,5 +32,5 @@ async function Activate({ params }: Pick<PageProps<"/activate/[token]">, "params
       </div>
     );
   }
-  return <ActivateView token={token} name={invite.name} username={invite.username} />;
+  return <ActivateView token={token} name={invite.name} username={invite.username} mode={invite.kind} />;
 }

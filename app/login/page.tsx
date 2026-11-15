@@ -18,6 +18,6 @@ export default function Page({ searchParams }: PageProps<"/login">) {
 
 async function WithNotice({ searchParams }: Pick<PageProps<"/login">, "searchParams">) {
   const { reason } = await searchParams;
-  const notice: LoginNotice = reason === "idle" || reason === "disabled" || reason === "activated" ? reason : null;
+  const notice: LoginNotice = reason === "idle" || reason === "disabled" || reason === "activated" || reason === "password_reset" ? reason : null;
   return <LoginView notice={notice} />;
 }

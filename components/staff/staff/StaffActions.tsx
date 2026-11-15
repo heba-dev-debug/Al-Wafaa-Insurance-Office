@@ -2,16 +2,16 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Send } from "lucide-react";
+import { KeyRound, Send } from "lucide-react";
 import { Button } from "@/components/Button";
 import { ConfirmInline } from "@/components/ConfirmInline";
 import { Note } from "@/components/Note";
 import { InviteCard } from "@/components/staff/staff/StaffForm";
-import { resendInvite, setStaffActive } from "@/lib/actions/staff";
+import { resendInvite, sendPasswordReset, setStaffActive } from "@/lib/actions/staff";
 import type { StaffInvite, StaffMember } from "@/lib/queries/types";
 
-// On a staff member's page (3.5, D-25): a new activation link, and switching the account off or
-// back on, with the reason.
+// On a staff member's page (3.5, D-25): a new activation link, a new-password link for someone who
+// forgot theirs, and switching the account off or back on, with the reason.
 
 export function StaffActions({ member, isMe }: { member: StaffMember; isMe: boolean }) {
   const router = useRouter();
@@ -42,6 +42,27 @@ export function StaffActions({ member, isMe }: { member: StaffMember; isMe: bool
             }}
           >
             رابط تفعيل جديد
+          </Button>
+          {invite && <InviteCard invite={invite} name={member.name} />}
+        </div>
+      )}
+
+      {member.activated && member.isActive && !isMe && (
+        <div className="space-y-3">
+          <p className="text-base">نسي كلمة السر؟ ابعتيله رابط يختار فيه كلمة سر جديدة بنفسه. بيشتغل مرة وحدة لمدة 24 ساعة، وبيطلّعه من كل الأجهزة.</p>
+          <Button
+            pending={pending}
+            icon={<KeyRound className="size-4" aria-hidden="true" />}
+            onClick={async () => {
+              setPending(true);
+              setError(null);
+              const result = await sendPasswordReset(member.id);
+              setPending(false);
+              if (!result.ok) setError(result.error.message);
+              else setInvite(result.data);
+            }}
+          >
+            رابط كلمة سر جديدة
           </Button>
           {invite && <InviteCard invite={invite} name={member.name} />}
         </div>

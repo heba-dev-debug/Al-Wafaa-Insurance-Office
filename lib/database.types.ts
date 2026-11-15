@@ -31,6 +31,7 @@ export type Database = {
         Insert: {
           action: string
           at?: string
+          category?: string | null
           changed_fields?: string[] | null
           id?: never
           new_data?: Json | null
@@ -43,6 +44,7 @@ export type Database = {
         Update: {
           action?: string
           at?: string
+          category?: string | null
           changed_fields?: string[] | null
           id?: never
           new_data?: Json | null
@@ -2885,6 +2887,7 @@ export type Database = {
           created_by: string | null
           expires_at: string
           id: string
+          kind: string
           revoked_at: string | null
           staff_id: string
           token_hash: string
@@ -2897,6 +2900,7 @@ export type Database = {
           created_by?: string | null
           expires_at: string
           id?: string
+          kind?: string
           revoked_at?: string | null
           staff_id: string
           token_hash: string
@@ -2909,6 +2913,7 @@ export type Database = {
           created_by?: string | null
           expires_at?: string
           id?: string
+          kind?: string
           revoked_at?: string | null
           staff_id?: string
           token_hash?: string
@@ -3793,6 +3798,7 @@ export type Database = {
         Returns: Json
       }
       confirmation_lookup: { Args: { p_token: string }; Returns: Json }
+      create_password_reset: { Args: { p_staff: string }; Returns: string }
       create_policy: { Args: { p: Json }; Returns: Json }
       create_staff_invite: { Args: { p_staff: string }; Returns: string }
       current_staff_id: { Args: never; Returns: string }
@@ -3831,6 +3837,13 @@ export type Database = {
           paid: string
           remaining: string
           status: string
+        }[]
+      }
+      customer_references: {
+        Args: never
+        Returns: {
+          col: unknown
+          tbl: unknown
         }[]
       }
       customer_statement: {
@@ -4050,10 +4063,21 @@ export type Database = {
       }
       import_commit_start: { Args: { p_job: string }; Returns: Json }
       import_fields: { Args: never; Returns: string[] }
+      import_find_phones: { Args: { p: string }; Returns: string[] }
       import_fix_row: { Args: { p_fixes: Json; p_row: string }; Returns: Json }
+      import_looks_phone: { Args: { p: string }; Returns: boolean }
       import_money: {
         Args: { p_paid: string; p_premium: string; p_remaining: string }
         Returns: Json
+      }
+      import_name: {
+        Args: { p_fixes: Json; p_mapping: Json; p_raw: Json }
+        Returns: string
+      }
+      import_note_value: { Args: { p: string }; Returns: string }
+      import_notes: {
+        Args: { p_fixes: Json; p_mapping: Json; p_raw: Json }
+        Returns: string
       }
       import_parse_amount: {
         Args: { p: string }
@@ -4071,6 +4095,14 @@ export type Database = {
       import_resolve_row: {
         Args: { p_resolution: string; p_row: string }
         Returns: undefined
+      }
+      import_row_phones: {
+        Args: { p_fixes: Json; p_mapping: Json; p_raw: Json }
+        Returns: Record<string, unknown>
+      }
+      import_split_name: {
+        Args: { p: string }
+        Returns: Record<string, unknown>
       }
       import_store_check: { Args: { p_row: string }; Returns: Json }
       import_validate: {
@@ -4176,7 +4208,10 @@ export type Database = {
         Args: { p_keep: string; p_merge: string; p_reason: string }
         Returns: Json
       }
-      merge_preview: { Args: { p_keep: string; p_merge: string }; Returns: Json }
+      merge_preview: {
+        Args: { p_keep: string; p_merge: string }
+        Returns: Json
+      }
       message_list: {
         Args: {
           p_days?: number
@@ -4408,6 +4443,15 @@ export type Database = {
       report_policies: { Args: { p: Json }; Returns: Json }
       report_receivables: { Args: { p: Json }; Returns: Json }
       report_renewals: { Args: { p: Json }; Returns: Json }
+      reset_lookup: {
+        Args: { p_token: string }
+        Returns: {
+          expires_at: string
+          name: string
+          staff_id: string
+          username: string
+        }[]
+      }
       reveal_identity: { Args: { p_customer: string }; Returns: Json }
       reveal_license_number: {
         Args: { p_id: string; p_kind: string }
@@ -4465,6 +4509,7 @@ export type Database = {
         }[]
       }
       staff_auth_email: { Args: { p_staff: string }; Returns: string }
+      staff_ids_named: { Args: { p_text: string }; Returns: string[] }
       staff_list: {
         Args: never
         Returns: {
@@ -4504,6 +4549,7 @@ export type Database = {
       }
       tidy_receipt_no: { Args: { p: string }; Returns: string }
       today_hebron: { Args: never; Returns: string }
+      use_password_reset: { Args: { p_token: string }; Returns: string }
       use_staff_invite: {
         Args: { p_token: string; p_user: string }
         Returns: boolean
