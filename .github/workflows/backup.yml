@@ -7,8 +7,9 @@
 # A backup whose restore wasn't tried doesn't count: if any step fails, the run is red and
 # GitHub emails the people watching the repository.
 #
-# Needs (BACKUP.md 5): the public key in .github/backup-public-key.asc, and the secrets
-#   SUPABASE_DB_URL (Session pooler, with the database password),
+# Needs (BACKUP.md 5): the public key in .github/backup-public-key.asc and the secret
+#   SUPABASE_DB_URL (Session pooler, with the database password). That alone gives the GitHub
+#   copy and its restore check. The second place is optional until it's set up:
 #   R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_ENDPOINT, R2_BUCKET,
 #   and for the files: SUPABASE_S3_ENDPOINT, SUPABASE_S3_ACCESS_KEY_ID, SUPABASE_S3_SECRET_ACCESS_KEY, SUPABASE_S3_REGION
 #   (Supabase → Storage → S3 Connection). Until they're set, the nightly run says so and stops
@@ -41,6 +42,7 @@ jobs:
       R2_BUCKET: ${{ secrets.R2_BUCKET }}
     outputs:
       ready: ${{ steps.ready.outputs.ready }}
+      r2: ${{ steps.ready.outputs.r2 }}
     steps:
       - uses: actions/checkout@v5
 
@@ -48,9 +50,13 @@ jobs:
         id: ready
         run: |
           missing=""
-          for v in SUPABASE_DB_URL AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY R2_ENDPOINT R2_BUCKET; do
-            [ -z "${!v}" ] && missing="$missing $v"
+          [ -z "$SUPABASE_DB_URL" ] && missing="$missing SUPABASE_DB_URL"
+          r2=true
+          for v in AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY R2_ENDPOINT R2_BUCKET; do
+            [ -z "${!v}" ] && r2=false
           done
+          echo "r2=$r2" >> "$GITHUB_OUTPUT"
+          [ "$r2" = true ] || echo "::warning::No Cloudflare R2 yet (BACKUP.md 5): the copy stays on GitHub only, 30 days."
           [ -f .github/backup-public-key.asc ] || missing="$missing .github/backup-public-key.asc"
           if [ -n "$missing" ]; then
             echo "::warning::The backup isn't set up yet (BACKUP.md 5). Missing:$missing"
@@ -106,7 +112,7 @@ jobs:
           if-no-files-found: error
 
       - name: Keep on Cloudflare R2
-        if: steps.ready.outputs.ready == 'true'
+        if: steps.ready.outputs.ready == 'true' && steps.ready.outputs.r2 == 'true'
         run: |
           f="al-wafaa-db-$STAMP.tar.gz.gpg"
           aws s3 cp "$f" "s3://$R2_BUCKET/daily/$f" --endpoint-url "$R2_ENDPOINT" --only-show-errors
@@ -145,7 +151,7 @@ jobs:
     # The uploaded files (BACKUP.md 2): copied to R2 every night, straight from Supabase. Only
     # new files move, and nothing is deleted there, so an archived file stays in the backup.
     needs: database
-    if: needs.database.outputs.ready == 'true'
+    if: needs.database.outputs.ready == 'true' && needs.database.outputs.r2 == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
