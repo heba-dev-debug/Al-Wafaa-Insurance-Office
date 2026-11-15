@@ -1,10 +1,12 @@
 "use client";
 
+import { Button } from "@/components/Button";
 import { inputClass } from "@/components/Field";
 import { FIELD_GROUPS, FIELD_LABEL, type ImportField, type ImportMapping, type ImportTarget } from "@/lib/import";
 
 // «مطابقة الأعمدة» (8.2): each column of the file → a field in the system, or "تجاهل".
-// A field already taken by another column is shown as taken, so nothing is matched twice.
+// A field already taken by another column is shown as taken, so nothing is matched twice; only
+// the notes take several columns (an old ledger's many columns of dates and remarks).
 
 export function ColumnMapper({
   headers,
@@ -19,9 +21,23 @@ export function ColumnMapper({
   onChange: (mapping: ImportMapping) => void;
 }) {
   const taken = new Map<ImportField, string>();
-  for (const [col, f] of Object.entries(mapping)) if (f !== "ignore") taken.set(f, col);
+  for (const [col, f] of Object.entries(mapping)) if (f !== "ignore" && f !== "notes") taken.set(f, col);
+  const ignored = headers.filter((h) => (mapping[h] ?? "ignore") === "ignore");
 
   return (
+    <>
+    {ignored.length > 1 && (
+      <div className="flex flex-wrap items-center gap-3 px-[22px] py-3 text-sm text-muted">
+        <span>{ignored.length} عمود مش مربوطين بحقل، وبيتجاهلوا.</span>
+        <Button
+          type="button"
+          size="sm"
+          onClick={() => onChange({ ...mapping, ...Object.fromEntries(ignored.map((h) => [h, "notes" as ImportTarget])) })}
+        >
+          حطّيهم كلهم بملاحظات العميل
+        </Button>
+      </div>
+    )}
     <div className="relative max-w-full overflow-x-auto" tabIndex={0} role="region" aria-label="مطابقة الأعمدة">
       <table className="w-full border-collapse">
         <thead>
@@ -70,5 +86,6 @@ export function ColumnMapper({
         </tbody>
       </table>
     </div>
+    </>
   );
 }

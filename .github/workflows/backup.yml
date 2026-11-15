@@ -83,7 +83,9 @@ jobs:
           mkdir -p backup
           npx supabase db dump --db-url "$SUPABASE_DB_URL" -f backup/roles.sql --role-only
           npx supabase db dump --db-url "$SUPABASE_DB_URL" -f backup/schema.sql
-          npx supabase db dump --db-url "$SUPABASE_DB_URL" -f backup/data.sql --use-copy --data-only
+          npx supabase db dump --db-url "$SUPABASE_DB_URL" -f backup/data.sql --use-copy --data-only \
+            -x storage.buckets_vectors,storage.vector_indexes
+          # (Supabase's vector-bucket tables: unused here, and a fresh project won't let us write them.)
           psql "$SUPABASE_DB_URL" -X -A -t -v ON_ERROR_STOP=1 -f scripts/backup-counts.sql > backup/counts.txt
           git rev-parse HEAD > backup/commit.txt
           date -u +%Y-%m-%dT%H:%M:%SZ > backup/taken-at.txt

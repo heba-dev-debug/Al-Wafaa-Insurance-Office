@@ -48,6 +48,19 @@ export async function readSheet(wb: WorkBook, name: string): Promise<SheetData> 
   const start = XLSX.utils.decode_range(ws["!ref"]).s.r;
   const grid = XLSX.utils.sheet_to_json<unknown[]>(ws, { header: 1, raw: true, defval: null, blankrows: true });
 
+  // A merged cell (a ledger page number over its rows) holds its value in its first cell only:
+  // every row it covers gets it.
+  const col0 = XLSX.utils.decode_range(ws["!ref"]).s.c;
+  for (const m of ws["!merges"] ?? []) {
+    const top = grid[m.s.r - start]?.[m.s.c - col0];
+    if (top === null || top === undefined) continue;
+    for (let r = m.s.r; r <= m.e.r; r++) {
+      const row = grid[r - start];
+      if (!row) continue;
+      for (let c = m.s.c - col0; c <= m.e.c - col0; c++) if (row[c] === null || row[c] === undefined) row[c] = top;
+    }
+  }
+
   // The header row: the first one with at least two filled cells (titles above it are skipped).
   const h = grid.findIndex((r) => r.filter((c) => cellText(c) !== null).length >= 2);
   if (h < 0) return { headers: [], rows: [] };
