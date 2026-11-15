@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LogOut, ShieldCheck } from "lucide-react";
+import { KeyRound, LogOut, ShieldCheck } from "lucide-react";
 import { signOut } from "@/lib/actions/auth";
 import type { StaffViewer } from "@/lib/queries/types";
 import { ROLE_LABEL, isActive, visibleGroups } from "@/components/staff/nav";
@@ -75,6 +75,15 @@ export function SideNav({
           <span className="block truncate font-medium">{viewer.name}</span>
           <span className="block text-[12.5px] text-on-ink-faint">{ROLE_LABEL[viewer.role]}</span>
         </span>
+        <Link
+          href="/account"
+          onClick={onNavigate}
+          aria-label="حسابي: تغيير كلمة السر"
+          title="تغيير كلمة السر"
+          className="flex size-11 items-center justify-center rounded-control text-nav-text hover:bg-nav-hover hover:text-on-ink"
+        >
+          <KeyRound className="size-5" strokeWidth={1.7} aria-hidden="true" />
+        </Link>
         <form action={signOut}>
           <button
             type="submit"

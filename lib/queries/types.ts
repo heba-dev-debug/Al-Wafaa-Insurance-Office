@@ -363,7 +363,7 @@ export type StaffInput = {
 };
 
 /** The link the person activates their account with, and the WhatsApp message carrying it. */
-export type StaffInvite = { staffId: string; link: string; expiresAt: string; whatsappText: string; whatsappUrl: string | null };
+export type StaffInvite = { staffId: string; link: string; expiresAt: string; whatsappText: string; whatsappUrl: string | null; kind?: "activate" | "reset" };
 
 // --- The audit log (A, 3.6, D-17) ---
 

@@ -6,7 +6,7 @@ import { Check, Eye, EyeOff, X } from "lucide-react";
 import { Button } from "@/components/Button";
 import { Field, inputClass } from "@/components/Field";
 import { Note } from "@/components/Note";
-import { activateAccount } from "@/lib/actions/auth";
+import { activateAccount, resetPassword } from "@/lib/actions/auth";
 import { PASSWORD_MAX, passwordProblem, passwordRules } from "@/lib/password-rules";
 
 // Activating an account from the manager's link (3.5, D-25): choose a password, twice. The rules
@@ -59,7 +59,17 @@ function PasswordField({
   );
 }
 
-export function ActivateView({ token, name, username }: { token: string; name: string; username: string }) {
+export function ActivateView({
+  token,
+  name,
+  username,
+  mode = "activate",
+}: {
+  token: string;
+  name: string;
+  username: string;
+  mode?: "activate" | "reset";
+}) {
   const router = useRouter();
   const [password, setPassword] = useState("");
   const [again, setAgain] = useState("");
@@ -81,19 +91,19 @@ export function ActivateView({ token, name, username }: { token: string; name: s
         if (tooShort || mismatch) return;
         setPending(true);
         setServerError(null);
-        const result = await activateAccount(token, password);
+        const result = mode === "reset" ? await resetPassword(token, password) : await activateAccount(token, password);
         setPending(false);
         if (!result.ok) {
           setServerError(result.error.message);
           return;
         }
-        router.push("/login?reason=activated");
+        router.push(mode === "reset" ? "/login?reason=password_reset" : "/login?reason=activated");
       }}
     >
       <div>
         <h1 className="text-xl font-semibold text-ink">أهلا {name}</h1>
         <p className="mt-1.5 text-base text-muted">
-          اختار كلمة سر لحسابك. بتفوت بعدها باسم المستخدم{" "}
+          {mode === "reset" ? "اختار كلمة سر جديدة لحسابك. القديمة بتوقف، وبتفوت بعدها" : "اختار كلمة سر لحسابك. بتفوت بعدها"} باسم المستخدم{" "}
           <span dir="ltr" className="font-semibold text-ink">
             {username}
           </span>
@@ -136,7 +146,7 @@ export function ActivateView({ token, name, username }: { token: string; name: s
       <p className="text-sm text-muted">ما حدا بيشوفها، ولا حتى المدير. لا تعطيها لحدا.</p>
 
       <Button type="submit" variant="primary" pending={pending}>
-        فعّل الحساب
+        {mode === "reset" ? "احفظ كلمة السر الجديدة" : "فعّل الحساب"}
       </Button>
     </form>
   );

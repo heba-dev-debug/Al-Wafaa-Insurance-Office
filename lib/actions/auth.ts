@@ -8,6 +8,9 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { SEEN_COOKIE, SESSION_ONLY_COOKIE, seenCookieOptions } from "@/lib/supabase/cookies";
 import { createClient } from "@/lib/supabase/server";
 import { passwordProblem } from "@/lib/password-rules";
+import { requireEnv } from "@/lib/env";
+import { requireStaff } from "@/lib/queries/session";
+import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 
 // Sign-in, the two-step code, and sign-out (3.1, 3.2). D-25, D-26.
 // Every attempt is recorded (login_events + audit_log), and 5 wrong tries (password or code)
@@ -275,4 +278,75 @@ export async function activateAccount(token: string, password: string): Promise<
     return expired;
   }
   return { ok: true, data: { username: who.username } };
+}
+
+/**
+ * A new password from the manager's link (D-25): like activation, the person chooses it and nobody
+ * else sees it. The link works once; their old sessions end; it's logged. They sign in after.
+ */
+export async function resetPassword(token: string, password: string): Promise<ActionResult<{ username: string }>> {
+  const expired = {
+    ok: false as const,
+    error: { code: "not_found" as const, message: "الرابط انتهى أو انستعمل قبل. اطلب من المدير رابط جديد." },
+  };
+  if (!/^[0-9a-f]{48}$/.test(token ?? "")) return expired;
+  if (typeof password !== "string") return { ok: false, error: { code: "invalid_input", message: "كلمة السر لازم تنكتب.", field: "password" } };
+
+  const admin = createAdminClient();
+  const { data: rows } = await admin.rpc("reset_lookup", { p_token: token });
+  const who = rows?.[0];
+  if (!who) return expired;
+  const problem = passwordProblem(password, who.username);
+  if (problem) return { ok: false, error: { code: "invalid_input", message: problem, field: "password" } };
+
+  // The link is used up first (once only, and the old sessions end), then the password is set.
+  const { data: userId } = await admin.rpc("use_password_reset", { p_token: token });
+  if (!userId) return expired;
+  const { error } = await admin.auth.admin.updateUserById(userId, { password });
+  if (error) return fail("unknown", "ما انحفظت كلمة السر. اطلب من المدير رابط جديد.");
+  return { ok: true, data: { username: who.username } };
+}
+
+/**
+ * «تغيير كلمة السر» for whoever is signed in: the current password first (so an open screen left
+ * unattended isn't enough), then the new one by the same rules. Logged in audit_log.
+ */
+export async function changePassword(current: string, next: string): Promise<ActionResult<null>> {
+  const viewer = await requireStaff();
+  if (typeof current !== "string" || !current || typeof next !== "string") {
+    return { ok: false, error: { code: "invalid_input", message: "اكتب كلمة السر الحالية والجديدة.", field: "current" } };
+  }
+  const admin = createAdminClient();
+  const { data: me } = await admin.from("staff").select("username").eq("id", viewer.staffId).single();
+  if (!me) return fail("unknown", TRY_AGAIN);
+  const problem = passwordProblem(next, me.username);
+  if (problem) return { ok: false, error: { code: "invalid_input", message: problem, field: "next" } };
+  if (next === current) return { ok: false, error: { code: "invalid_input", message: "الجديدة لازم تكون غير الحالية.", field: "next" } };
+
+  const { data: email } = await admin.rpc("staff_auth_email", { p_staff: viewer.staffId });
+  if (!email) return fail("unknown", TRY_AGAIN);
+  // Check the current password on a separate client, so this session's cookies stay as they are.
+  const check = createSupabaseClient(requireEnv("NEXT_PUBLIC_SUPABASE_URL"), requireEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"), {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+  });
+  const { error: wrong } = await check.auth.signInWithPassword({ email, password: current });
+  if (wrong) {
+    // Counts toward the 5-tries lock like a wrong sign-in.
+    const until = await record(me.username, viewer.staffId, false, "wrong_password");
+    return until ? locked(until) : { ok: false, error: { code: "wrong_credentials", message: "كلمة السر الحالية غلط.", field: "current" } };
+  }
+  await check.auth.signOut({ scope: "local" });
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.updateUser({ password: next });
+  if (error) return fail("unknown", TRY_AGAIN);
+  await admin.rpc("audit_event", {
+    p_action: "update",
+    p_table: "staff",
+    p_record: viewer.staffId,
+    p_reason: "غيّر كلمة السر بنفسه",
+    p_data: { password: "changed" },
+    p_staff: viewer.staffId,
+  });
+  return { ok: true, data: null };
 }

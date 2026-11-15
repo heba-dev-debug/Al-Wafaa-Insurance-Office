@@ -53,11 +53,15 @@ function fromDb(error: { code?: string; message: string }) {
 }
 
 /** The link and the WhatsApp message that carries it (wa.me opens WhatsApp with the text ready, D-22). */
-async function inviteFor(staffId: string): Promise<ActionResult<StaffInvite>> {
+async function inviteFor(staffId: string, kind: "activate" | "reset" = "activate"): Promise<ActionResult<StaffInvite>> {
   const supabase = await createClient();
-  const { data: token, error } = await supabase.rpc("create_staff_invite", { p_staff: staffId });
+  const { data: token, error } =
+    kind === "reset"
+      ? await supabase.rpc("create_password_reset", { p_staff: staffId })
+      : await supabase.rpc("create_staff_invite", { p_staff: staffId });
   if (error || !token) {
-    if (error?.message === "invalid_input") return bad("هالحساب مفعّل من قبل، فما بيحتاج رابط.");
+    if (error?.message === "invalid_input")
+      return bad(kind === "reset" ? "هالحساب لسا ما انفعّل. ابعتي رابط تفعيل بداله." : "هالحساب مفعّل من قبل، فما بيحتاج رابط.");
     return error ? fromDb(error) : fromDb({ message: "" });
   }
   const { data: person } = await supabase.from("staff").select("name, phone").eq("id", staffId).single();
@@ -66,10 +70,12 @@ async function inviteFor(staffId: string): Promise<ActionResult<StaffInvite>> {
   const host = h.get("x-forwarded-host") ?? h.get("host");
   const proto = h.get("x-forwarded-proto") ?? (host?.startsWith("localhost") ? "http" : "https");
   const link = `${proto}://${host}/activate/${token}`;
-  const expiresAt = new Date(Date.now() + 48 * 3600_000).toISOString();
+  const expiresAt = new Date(Date.now() + (kind === "reset" ? 24 : 48) * 3600_000).toISOString();
   const whatsappText = [
     `مرحبا ${person?.name ?? ""}،`,
-    "هاد رابط تفعيل حسابك على نظام مكتب الوفاء للتأمين. افتح الرابط واختار كلمة السر بنفسك:",
+    kind === "reset"
+      ? "هاد رابط لكلمة سر جديدة لحسابك على نظام مكتب الوفاء للتأمين. افتح الرابط واختار كلمة السر الجديدة بنفسك:"
+      : "هاد رابط تفعيل حسابك على نظام مكتب الوفاء للتأمين. افتح الرابط واختار كلمة السر بنفسك:",
     link,
     `الرابط بيشتغل مرة وحدة، لحد ${formatDate(expiresAt, "datetime")}.`,
   ].join("\n");
@@ -78,6 +84,7 @@ async function inviteFor(staffId: string): Promise<ActionResult<StaffInvite>> {
     ok: true,
     data: {
       staffId,
+      kind,
       link,
       expiresAt,
       whatsappText,
@@ -104,6 +111,18 @@ export async function resendInvite(staffId: string): Promise<ActionResult<StaffI
   if (!UUID.test(staffId)) return forbidden;
   const result = await inviteFor(staffId);
   revalidatePath("/staff");
+  return result;
+}
+
+/**
+ * «رابط كلمة سر جديدة» (D-25): for someone who forgot their password. Same link page as the
+ * activation; works once for 24 hours; their old sessions end when it's used.
+ */
+export async function sendPasswordReset(staffId: string): Promise<ActionResult<StaffInvite>> {
+  await requirePermission("staff");
+  if (!UUID.test(staffId)) return forbidden;
+  const result = await inviteFor(staffId, "reset");
+  revalidatePath(`/staff/${staffId}`);
   return result;
 }
 

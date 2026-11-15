@@ -58,9 +58,15 @@ export async function getRolePermissions(): Promise<Record<StaffRole, Permission
  * Whose activation link is this, if it still works (the public /activate page, no sign-in).
  * The server asks with the secret key; the token is only ever compared as a hash.
  */
-export async function getInvite(token: string): Promise<{ name: string; username: string; expiresAt: string } | null> {
+export async function getInvite(
+  token: string,
+): Promise<{ kind: "activate" | "reset"; name: string; username: string; expiresAt: string } | null> {
   if (!/^[0-9a-f]{48}$/.test(token)) return null;
-  const { data, error } = await createAdminClient().rpc("invite_lookup", { p_token: token });
-  if (error || !data?.[0]) return null;
-  return { name: data[0].name, username: data[0].username, expiresAt: data[0].expires_at };
+  const admin = createAdminClient();
+  // The first link (activation), or the manager's new-password link: the same page serves both.
+  const { data } = await admin.rpc("invite_lookup", { p_token: token });
+  if (data?.[0]) return { kind: "activate", name: data[0].name, username: data[0].username, expiresAt: data[0].expires_at };
+  const { data: reset } = await admin.rpc("reset_lookup", { p_token: token });
+  if (reset?.[0]) return { kind: "reset", name: reset[0].name, username: reset[0].username, expiresAt: reset[0].expires_at };
+  return null;
 }

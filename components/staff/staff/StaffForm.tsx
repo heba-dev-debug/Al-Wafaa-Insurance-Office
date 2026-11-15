@@ -23,13 +23,13 @@ import type { Permission, StaffInput, StaffInvite, StaffMember, StaffRole } from
 export function InviteCard({ invite, name }: { invite: StaffInvite; name: string }) {
   const [copied, setCopied] = useState(false);
   return (
-    <Note tone="secure" title={`رابط تفعيل حساب ${name}`}>
+    <Note tone="secure" title={invite.kind === "reset" ? `رابط كلمة سر جديدة لـ ${name}` : `رابط تفعيل حساب ${name}`}>
       <p className="mb-3">بيشتغل مرة وحدة، لحد {formatDate(invite.expiresAt, "datetime")}. اللي بيفتحه بيختار كلمة السر بنفسه.</p>
       <div className="flex flex-wrap gap-2">
         {invite.whatsappUrl && (
           <a href={invite.whatsappUrl} target="_blank" rel="noopener noreferrer" className={buttonClass("ok")}>
             <MessageCircle className="size-4" aria-hidden="true" />
-            ابعت رابط التفعيل على واتساب
+            {invite.kind === "reset" ? "ابعت الرابط على واتساب" : "ابعت رابط التفعيل على واتساب"}
           </a>
         )}
         <Button
