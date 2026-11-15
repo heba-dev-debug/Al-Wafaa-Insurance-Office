@@ -17,8 +17,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: SECURITY_HEADERS }];
   },
-  cacheComponents: true,
-  partialPrefetching: true,
+  // No Cache Components: on Cloudflare Workers they hang every page (the runtime's setTimeout,
+  // 11.0), and nothing here uses "use cache". Pages render per request.
   experimental: {
     // Attachments go through a server action (5.7): files up to 10 MB (D-30), plus the form's overhead.
     serverActions: { bodySizeLimit: "11mb" },
