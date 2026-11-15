@@ -21,11 +21,14 @@ const MAPPING = {
   المدفوع: "paid",
 };
 
+// Names have no digits: a digit in the name cell starts the notes (20261115120000_import_ledger.sql).
+const arabicLetters = (n) => [...String(n)].map((d) => "ابتثجحخدذر"[d]).join("");
+
 let seq = 0;
 const row = (over = {}) => {
   seq += 1;
   return {
-    الاسم: `زبون تجريبي ${seq}`,
+    الاسم: `زبون تجريبي ${arabicLetters(seq)}`,
     جوال: `0598${String(100000 + seq).slice(-6)}`,
     "رقم السيارة": `8-${String(10000 + seq).slice(-4)}-91`,
     النوع: "سيارة شامل",
@@ -38,13 +41,13 @@ const row = (over = {}) => {
   };
 };
 
-async function reviewedJob(rows, who = owner) {
+async function reviewedJob(rows, who = owner, mapping = MAPPING) {
   const job = await as(db, who, (tx) =>
     one(
       tx,
       `insert into public.import_jobs (file_name, file_sha256, file_size, mapping, totals, balance_date)
        values ('office.xlsx', $1, 100, $2, $3, '2026-10-31') returning id`,
-      ["d".repeat(64), MAPPING, { rows: rows.length }],
+      ["d".repeat(64), mapping, { rows: rows.length }],
     ),
   );
   for (const [i, raw] of rows.entries()) {
@@ -199,5 +202,42 @@ describe("decisions and failures", () => {
   test("only the manager commits", async () => {
     const job = await reviewedJob([row()], importer);
     await assert.rejects(as(db, importer, (tx) => tx.query("select public.import_commit_start($1)", [job])), /forbidden/);
+  });
+});
+
+// The office's receivables ledger (8.1): no policy, one amount owed, the ledger's date.
+describe("an old receivables ledger", () => {
+  const LEDGER = { الاسم: "name", التاريخ: "due_on", المبلغ: "premium", "عمود 5": "notes" };
+
+  test("a customer with the name, the phone from the cell, the notes, and a receivable on the ledger's date", async () => {
+    const job = await reviewedJob(
+      [
+        { الاسم: "مازن رياض الصالح 2210ص9+0598777666 واصل كاش", التاريخ: "15/03/2025", المبلغ: "2,450", "عمود 5": "دفتر 2021" },
+        { الاسم: "مازن رياض الصالح ص40 0598777666", "عمود 5": "حساب قديم" },
+        { الاسم: "سهى عادل النمر ص3" },
+      ],
+      owner,
+      LEDGER,
+    );
+    const result = await commit(job);
+    assert.equal(await one(db, "select status from public.import_jobs where id = $1", [job]), "done", JSON.stringify(result));
+    const rs = await rowsOf(job);
+    assert.ok(rs.every((r) => r.status === "imported"), JSON.stringify(rs.map((r) => r.issues)));
+
+    const cust = rs[0].created_ids.customer_id;
+    assert.equal(rs[1].created_ids.customer_id, cust, "the same phone in the file is the same customer");
+    const c = (await db.query("select full_name, notes from public.customers where id = $1", [cust])).rows[0];
+    assert.equal(c.full_name, "مازن رياض الصالح");
+    assert.equal(c.notes, "2210ص9+0598777666 واصل كاش\nالتاريخ: 15/03/2025\nدفتر 2021\nص40 0598777666\nحساب قديم");
+    assert.deepEqual(
+      (await db.query("select phone from public.customer_phones where customer_id = $1", [cust])).rows.map((r) => r.phone),
+      ["+970598777666"],
+    );
+    const rec = (await db.query("select amount, due_on::text, description from public.receivables where import_row_id = $1", [rs[0].id])).rows[0];
+    assert.deepEqual(rec, { amount: "2450.00", due_on: "2025-03-15", description: "رصيد منقول من Excel" });
+
+    const lone = rs[2].created_ids.customer_id;
+    assert.equal((await db.query("select count(*)::int as n from public.customer_phones where customer_id = $1", [lone])).rows[0].n, 0);
+    assert.equal((await db.query("select count(*)::int as n from public.receivables where customer_id = $1", [lone])).rows[0].n, 0);
   });
 });
