@@ -101,7 +101,28 @@ export type CustomerFile = {
   identity: { type: string; last4: string } | null; // masked; the full number only via revealIdentity (D-28)
   vehicles: Vehicle[];
   properties: Property[];
+  whatsappPhone: string | null; // the first number on WhatsApp, for the header's buttons
+  documents: CustomerDoc[]; // expired first (4.3)
+  timeline: TimelineItem[]; // the last 20, newest first; RLS decides what's in it
 };
+
+/** A policy or license on the customer's file (4.3). */
+export type CustomerDoc = {
+  kind: "policy" | "vehicle_license" | "personal_license";
+  id: string;
+  title: string;
+  detail: string | null;
+  status: "draft" | "active" | "awaiting_renewal";
+  expiresOn: string;
+  daysLeft: number;
+};
+
+/** One line of the customer's timeline (4.3). */
+export type TimelineItem =
+  | { kind: "payment"; at: string; ref: string; amount: Money; reversed: boolean; staff: string | null }
+  | { kind: "contact"; at: string; outcome: ContactOutcome; staff: string | null }
+  | { kind: "whatsapp_message" | "whatsapp_call"; at: string; status: string; staff: string | null }
+  | { kind: "policy_new" | "policy_renewed"; at: string; ref: string; type: string; staff: string | null };
 
 export type Vehicle = { id: string; plate: string; make: string | null; model: string | null; year: number | null; chassisNo: string | null };
 export type Property = { id: string; kind: string; address: string | null; area: string | null; description: string | null };
