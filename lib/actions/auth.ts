@@ -7,6 +7,7 @@ import type { ActionResult } from "@/lib/actions/types";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { SEEN_COOKIE, SESSION_ONLY_COOKIE, seenCookieOptions } from "@/lib/supabase/cookies";
 import { createClient } from "@/lib/supabase/server";
+import { passwordProblem } from "@/lib/password-rules";
 
 // Sign-in, the two-step code, and sign-out (3.1, 3.2). D-25, D-26.
 // Every attempt is recorded (login_events + audit_log), and 5 wrong tries (password or code)
@@ -242,14 +243,15 @@ export async function activateAccount(token: string, password: string): Promise<
     error: { code: "not_found" as const, message: "الرابط انتهى أو انستعمل قبل. اطلب من المدير رابط جديد." },
   };
   if (!/^[0-9a-f]{48}$/.test(token ?? "")) return expired;
-  if (typeof password !== "string" || password.length < 8 || password.length > 72) {
-    return { ok: false, error: { code: "invalid_input", message: "كلمة السر لازم تكون 8 أحرف على الأقل.", field: "password" } };
-  }
+  if (typeof password !== "string") return { ok: false, error: { code: "invalid_input", message: "كلمة السر لازم تنكتب.", field: "password" } };
 
   const admin = createAdminClient();
   const { data: rows } = await admin.rpc("invite_lookup", { p_token: token });
   const who = rows?.[0];
   if (!who) return expired;
+  // The same rules as the screen (lib/password-rules.ts); the secret key skips Supabase's own.
+  const problem = passwordProblem(password, who.username);
+  if (problem) return { ok: false, error: { code: "invalid_input", message: problem, field: "password" } };
 
   const { data: email } = await admin.rpc("staff_auth_email", { p_staff: who.staff_id });
   if (!email) return fail("unknown", TRY_AGAIN);
