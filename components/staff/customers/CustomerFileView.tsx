@@ -161,6 +161,13 @@ export function CustomerFileView({
                 </a>
               </Item>
             ))}
+            {customer.phones.length === 0 && (
+              // Most customers from the old ledger came without a phone (8.1): no WhatsApp reminder reaches them.
+              <Item label="الهاتف">
+                <StatusTag tone="warn">ما في رقم موبايل</StatusTag>
+                {canEdit && <p className="mt-1 text-sm text-muted">ضيفي رقمه من «تعديل» عشان توصله تنبيهات واتساب.</p>}
+              </Item>
+            )}
             {customer.email && (
               <Item label="الإيميل">
                 <span dir="ltr">{customer.email}</span>
@@ -184,7 +191,7 @@ export function CustomerFileView({
             )}
             {customer.notes && (
               <Item label="ملاحظات">
-                <p className="whitespace-pre-line">{customer.notes}</p>
+                <p className="whitespace-pre-line break-words">{customer.notes}</p>
               </Item>
             )}
           </Card>

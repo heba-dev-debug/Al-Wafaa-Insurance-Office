@@ -26,11 +26,14 @@ const MAPPING = {
   ملاحظة: "ignore",
 };
 
+// Names have no digits: a digit in the name cell starts the notes (20261115120000_import_ledger.sql).
+const arabicLetters = (n) => [...String(n)].map((d) => "ابتثجحخدذر"[d]).join("");
+
 let seq = 0;
 const row = (over = {}) => {
   seq += 1;
   return {
-    "اسم الزبون": `زبون تجريبي ${seq}`,
+    "اسم الزبون": `زبون تجريبي ${arabicLetters(seq)}`,
     جوال: `0599${String(100000 + seq).slice(-6)}`,
     "رقم السيارة": `7-${String(10000 + seq).slice(-4)}-95`,
     النوع: "سيارة شامل",
@@ -305,5 +308,99 @@ describe("a person's corrections and decisions", () => {
   test("the secret key can't skip the checks either: no access without a person", async () => {
     const job = await check([row()]);
     await assert.rejects(asService(db, (tx) => tx.query("select public.import_validate($1)", [job])), /permission denied/);
+  });
+});
+
+// The office's receivables ledger (8.1): the name cell carries receipt and page numbers, phones
+// and remarks; the phone column sometimes holds a date or a relative; the extra columns are old
+// dates. Fake names and numbers only (D-32).
+describe("an old receivables ledger", () => {
+  const LEDGER = {
+    "رقم الصفحة": "notes",
+    "الأسم للمؤمن": "name",
+    "التاريخ للتامين": "due_on",
+    " المبلغ ": "premium",
+    الهاتف: "phone",
+    "عمود 7": "notes",
+    "عمود 8": "notes",
+  };
+  const split = (s) => one(db, "select row_to_json(x) from public.import_split_name($1) x", [s]);
+
+  test("the name is what comes before the first number, sign or note word", async () => {
+    assert.deepEqual(await split("سامي فؤاد الخطيب 1596ص4+0599111222 واصل كاش"), {
+      name: "سامي فؤاد الخطيب",
+      rest: "1596ص4+0599111222 واصل كاش",
+    });
+    assert.deepEqual(await split("رامي عادل الحسن ص5"), { name: "رامي عادل الحسن", rest: "ص5" });
+    assert.deepEqual(await split("نادر سليم الأحمد+شادي سليم الأحمد"), { name: "نادر سليم الأحمد", rest: "+شادي سليم الأحمد" });
+    assert.deepEqual(await split("وليد كامل عيسى واصل كاش محترم"), { name: "وليد كامل عيسى", rest: "واصل كاش محترم" });
+    assert.deepEqual(await split("  جميل   منصور  "), { name: "جميل منصور", rest: null });
+    assert.deepEqual(await split("123 بدون اسم"), { name: "123 بدون اسم", rest: null });
+  });
+
+  test("a ledger row: phones from the name cell, the rest and the extra columns in the notes", async () => {
+    const job = await check(
+      [
+        {
+          "رقم الصفحة": "12",
+          "الأسم للمؤمن": "سامي فؤاد الخطيب 1596ص4+0599111222 واصل كاش",
+          "التاريخ للتامين": "46000",
+          " المبلغ ": "1,600.00",
+          الهاتف: "45500",
+          "عمود 7": "45200",
+          "عمود 8": "دفتر 2020",
+        },
+      ],
+      importer,
+      LEDGER,
+    );
+    const [r] = await rowsOf(job);
+    assert.equal(r.status, "valid", JSON.stringify(r.issues));
+    assert.equal(r.parsed.name, "سامي فؤاد الخطيب");
+    assert.deepEqual(r.parsed.phones, ["+970599111222"]);
+    assert.equal(r.parsed.due, "1600.00");
+    assert.equal(r.parsed.paid, "0.00");
+    assert.equal(r.parsed.due_on, "2025-12-09");
+    assert.ok(messages(r).includes("مش رقم موبايل: انحفظ بالملاحظات"));
+    const raw = await one(db, "select raw from public.import_rows where id = $1", [r.id]);
+    const notes = await one(db, "select public.import_notes($1, '{}', $2)", [raw, LEDGER]);
+    assert.equal(
+      notes,
+      ["1596ص4+0599111222 واصل كاش", "27/07/2024", "رقم الصفحة: 12", "التاريخ للتامين: 09/12/2025", "01/10/2023 · دفتر 2020"].join("\n"),
+    );
+  });
+
+  test("no phone is a warning, a strange debt date falls back, the same name says where", async () => {
+    const job = await check(
+      [
+        { "الأسم للمؤمن": "كريم ناصر البدوي ص7", "التاريخ للتامين": "2031-05-01" },
+        { "الأسم للمؤمن": "كريم ناصر البدوي ص90", "التاريخ للتامين": "13/8/218", " المبلغ ": "300" },
+      ],
+      importer,
+      LEDGER,
+    );
+    const [a, b] = await rowsOf(job);
+    assert.equal(a.status, "valid", JSON.stringify(a.issues));
+    assert.deepEqual(a.parsed.phones, []);
+    assert.ok(messages(a).includes("ما في رقم موبايل: العميل بينحفظ بدون رقم"));
+    assert.ok(messages(a).includes("تاريخ الذمة غريب: بنستعمل تاريخ الرصيد"));
+    assert.equal(a.parsed.due_on, undefined);
+    assert.equal(b.status, "valid", JSON.stringify(b.issues));
+    assert.ok(messages(b).includes(`نفس الاسم بالصف ${a.row_no}: إذا نفس الشخص، ادمجيهم بعد الاستيراد`));
+    assert.ok(messages(b).some((m) => m.startsWith("تاريخ الذمة")));
+  });
+
+  test("a phone that is meant as one but is wrong is still an error", async () => {
+    const job = await check([{ "الأسم للمؤمن": "هاني جمال", الهاتف: "05991112" }], importer, LEDGER);
+    const [r] = await rowsOf(job);
+    assert.equal(r.status, "error");
+    assert.deepEqual(messages(r), ["رقم الموبايل ناقص أو غلط"]);
+  });
+
+  test("a person's correction of the name is kept as written", async () => {
+    const job = await check([{ "الأسم للمؤمن": "عماد سعيد 12ص3" }], importer, LEDGER);
+    const [r] = await rowsOf(job);
+    const res = await as(db, importer, (tx) => one(tx, "select public.import_fix_row($1, $2)", [r.id, { name: "عماد سعيد يوسف" }]));
+    assert.equal(res.parsed.name, "عماد سعيد يوسف");
   });
 });

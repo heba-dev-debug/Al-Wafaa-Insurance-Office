@@ -24,6 +24,7 @@ export const IMPORT_FIELDS = [
   "paid",
   "remaining",
   "currency",
+  "due_on",
 ] as const;
 
 export type ImportField = (typeof IMPORT_FIELDS)[number];
@@ -54,13 +55,14 @@ export const FIELD_LABEL: Record<ImportField, string> = {
   paid: "المدفوع",
   remaining: "الباقي",
   currency: "العملة",
+  due_on: "تاريخ الذمة (أو آخر تأمين)",
 };
 
 export const FIELD_GROUPS: { label: string; fields: ImportField[] }[] = [
   { label: "العميل", fields: ["name", "phone", "phone2", "national_id", "area", "address", "notes"] },
   { label: "السيارة", fields: ["plate", "vehicle_make", "vehicle_model", "vehicle_year"] },
   { label: "البوليصة", fields: ["insurance_type", "company", "policy_number", "issued_on", "starts_on", "expires_on"] },
-  { label: "الفلوس", fields: ["premium", "paid", "remaining", "currency"] },
+  { label: "الفلوس", fields: ["premium", "paid", "remaining", "currency", "due_on"] },
 ];
 
 export const MONEY_FIELDS: ImportField[] = ["premium", "paid", "remaining"];
@@ -73,7 +75,7 @@ const SYNONYMS: Record<ImportField, string[]> = {
   national_id: ["هويه", "الهويه", "رقم الهويه", "رقم هويه", "id"],
   area: ["المنطقه", "منطقه", "البلد", "المدينه", "السكن", "مكان السكن"],
   address: ["العنوان", "عنوان"],
-  notes: ["ملاحظات", "ملاحظه", "notes"],
+  notes: ["ملاحظات", "ملاحظه", "notes", "رقم الصفحه", "الصفحه", "صفحه الدفتر", "تاريخ الدفعه", "تاريخ الدفع", "تواريخ الدفع"],
   plate: ["رقم السياره", "رقم المركبه", "لوحه", "رقم اللوحه", "السياره", "plate"],
   vehicle_make: ["نوع السياره", "الماركه", "الشركه المصنعه", "الصنع"],
   vehicle_model: ["موديل", "الموديل", "طراز"],
@@ -88,6 +90,7 @@ const SYNONYMS: Record<ImportField, string[]> = {
   paid: ["المدفوع", "مدفوع", "الواصل", "دفع"],
   remaining: ["الباقي", "المتبقي", "باقي", "الرصيد", "الذمه"],
   currency: ["العمله", "عمله"],
+  due_on: ["التاريخ للتامين", "تاريخ التامين", "تاريخ الذمه", "تاريخ الدين", "تاريخ القيد"],
 };
 
 export function tidyHeader(s: string): string {
@@ -101,7 +104,8 @@ export function tidyHeader(s: string): string {
     .trim();
 }
 
-/** A first guess at each column's field: exact names first, then a name inside the header. */
+/** A first guess at each column's field: exact names first, then a name inside the header.
+ * The notes can take several columns; every other field takes one. */
 export function suggestMapping(headers: string[]): ImportMapping {
   const mapping: ImportMapping = {};
   const taken = new Set<ImportField>();
@@ -110,7 +114,7 @@ export function suggestMapping(headers: string[]): ImportMapping {
     headers.forEach((h, i) => {
       if (mapping[h]) return;
       for (const field of IMPORT_FIELDS) {
-        if (taken.has(field)) continue;
+        if (taken.has(field) && field !== "notes") continue;
         const names = SYNONYMS[field].map(tidyHeader);
         const hit = pass === "exact" ? names.includes(tidy[i]) : names.some((n) => n.length >= 3 && tidy[i].includes(n));
         if (hit) {
