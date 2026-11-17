@@ -106,7 +106,7 @@ jobs:
 
       - name: Keep on GitHub (30 days)
         if: steps.ready.outputs.ready == 'true'
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: al-wafaa-db-${{ env.STAMP }}
           path: al-wafaa-db-${{ env.STAMP }}.tar.gz.gpg

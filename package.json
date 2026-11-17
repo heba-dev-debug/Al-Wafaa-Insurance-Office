@@ -18,26 +18,26 @@
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
-    "@supabase/supabase-js": "^2.118.0",
-    "lucide-react": "^1.63.0",
-    "next": "16.4.5",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
+    "@supabase/supabase-js": "^2.119.0",
+    "lucide-react": "^1.74.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "server-only": "^0.0.1",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },
   "devDependencies": {
-    "@electric-sql/pglite": "^0.5.14",
-    "@opennextjs/cloudflare": "^1.20.16",
-    "@tailwindcss/turbopack": "^4",
+    "@electric-sql/pglite": "^0.5.16",
+    "@opennextjs/cloudflare": "^1.20.17",
+    "@tailwindcss/turbopack": "^4.3.5",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.4.5",
-    "supabase": "^3.0.0",
-    "tailwindcss": "^4",
+    "eslint-config-next": "16.4.6",
+    "supabase": "^3.2.0",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5",
-    "wrangler": "^4.159.0"
+    "wrangler": "^4.164.0"
   }
 }
