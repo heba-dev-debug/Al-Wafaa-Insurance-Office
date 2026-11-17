@@ -132,6 +132,11 @@ jobs:
             -x realtime,imgproxy,kong,mailpit,postgrest,postgres-meta,studio,edge-runtime,logflare,vector,supavisor
           local_db="postgresql://postgres:postgres@127.0.0.1:54322/postgres"
           cd "$GITHUB_WORKSPACE"
+          # Supabase's own tables (auth, storage) can be newer live than on the local copy: add
+          # what's missing there first, as the local superuser (scripts/backup-restore-prep.mjs).
+          node scripts/backup-restore-prep.mjs backup/data.sql > /tmp/restore/prep.sql
+          psql "postgresql://supabase_admin:postgres@127.0.0.1:54322/postgres" -X -q \
+            -v ON_ERROR_STOP=1 -f /tmp/restore/prep.sql
           # The documented restore (BACKUP.md 8, step 3), all or nothing.
           psql "$local_db" -X --single-transaction -v ON_ERROR_STOP=1 \
             -f backup/roles.sql -f backup/schema.sql \
