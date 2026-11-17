@@ -228,7 +228,10 @@ describe("an old receivables ledger", () => {
     assert.equal(rs[1].created_ids.customer_id, cust, "the same phone in the file is the same customer");
     const c = (await db.query("select full_name, notes from public.customers where id = $1", [cust])).rows[0];
     assert.equal(c.full_name, "مازن رياض الصالح");
-    assert.equal(c.notes, "2210ص9+0598777666 واصل كاش\nالتاريخ: 15/03/2025\nدفتر 2021\nص40 0598777666\nحساب قديم");
+    assert.equal(
+      c.notes,
+      ["2210ص9+0598777666 واصل كاش", "آخر دفعة: 15/03/2025", "دفعات أقدم: دفتر 2021", "ص40 0598777666", "دفعات أقدم: حساب قديم"].join("\n"),
+    );
     assert.deepEqual(
       (await db.query("select phone from public.customer_phones where customer_id = $1", [cust])).rows.map((r) => r.phone),
       ["+970598777666"],
