@@ -3802,6 +3802,7 @@ export type Database = {
       create_policy: { Args: { p: Json }; Returns: Json }
       create_staff_invite: { Args: { p_staff: string }; Returns: string }
       current_staff_id: { Args: never; Returns: string }
+      customer_documents: { Args: { p_customer: string }; Returns: Json }
       customer_list: {
         Args: {
           p_dir?: string
@@ -3895,6 +3896,7 @@ export type Database = {
           reversals: number
         }[]
       }
+      customer_timeline: { Args: { p_customer: string }; Returns: Json }
       document_list: {
         Args: { p_id: string; p_kind: string }
         Returns: {
