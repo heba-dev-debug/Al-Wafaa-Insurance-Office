@@ -1,4 +1,4 @@
-# The demo site, alwafaa-demo.pages.dev (18/11/2026): the approved design (design/wafaa-prototype.html)
+# The demo site, alwafaa-demo-70p.pages.dev (18/11/2026; "alwafaa-demo.pages.dev" belongs to someone else): the approved design (design/wafaa-prototype.html)
 # with its made-up names and numbers, for videos, screenshots and training. A plain page: no
 # database, no login, nothing saved, no link to the office's site or data. Manual, from main:
 # Actions → Demo → Run workflow.
@@ -33,15 +33,13 @@ jobs:
       - name: The page
         run: |
           mkdir -p /tmp/demo
-          # A thin band on every screen says it's a demo, and search engines are asked to skip it.
-          sed -e 's#<title>[^<]*</title>#<title>مكتب الوفاء · نسخة عرض</title><meta name="robots" content="noindex, nofollow">#' \
-              -e 's#<body>#<body><div style="position:fixed;inset-inline:0;bottom:0;z-index:9999;background:\#C9A45C;color:\#0E2433;font:600 13px/1.4 system-ui;text-align:center;padding:6px 12px">نسخة عرض: كل الأسماء والأرقام وهمية، وما في إشي بينحفظ</div>#' \
-              design/wafaa-prototype.html > /tmp/demo/index.html
+          # Like the live site: the office's title and icon, no lockout note (removed 18/11), and
+          # search engines are asked to skip it. The names and numbers are the design's own.
+          sed -e 's#<title>[^<]*</title>#<title>مكتب الوفاء</title><meta name="robots" content="noindex, nofollow"><link rel="icon" href="favicon.svg" type="image/svg+xml">#'               -e '/بعد 5 محاولات غلط، الحساب بيتوقف/d'               design/wafaa-prototype.html > /tmp/demo/index.html
           cp app/icon.svg /tmp/demo/favicon.svg
-          sed -i 's#</title>#</title><link rel="icon" href="favicon.svg" type="image/svg+xml">#' /tmp/demo/index.html
-          grep -q 'نسخة عرض' /tmp/demo/index.html || { echo "::error::The demo band wasn't added"; exit 1; }
+          ! grep -q 'بعد 5 محاولات' /tmp/demo/index.html || { echo "::error::The lockout note is still there"; exit 1; }
 
-      - name: Publish alwafaa-demo.pages.dev
+      - name: Publish alwafaa-demo-70p.pages.dev
         working-directory: /tmp/demo
         run: |
           w="$GITHUB_WORKSPACE/node_modules/.bin/wrangler"
@@ -53,10 +51,10 @@ jobs:
           for round in $(seq 1 20); do
             bad=0
             for i in $(seq 1 20); do
-              c=$(curl -s -o /tmp/p.html -w "%{http_code}" --max-time 20 "https://alwafaa-demo.pages.dev/")
-              [ "$c" = 200 ] && grep -q 'نسخة عرض' /tmp/p.html || bad=$((bad+1))
+              c=$(curl -s -o /tmp/p.html -w "%{http_code}" --max-time 20 "https://alwafaa-demo-70p.pages.dev/")
+              [ "$c" = 200 ] && grep -q 'مكتب الوفاء' /tmp/p.html && ! grep -q 'بعد 5 محاولات' /tmp/p.html || bad=$((bad+1))
             done
-            if [ "$bad" = 0 ]; then echo "alwafaa-demo.pages.dev answers cleanly, 20 of 20"; exit 0; fi
+            if [ "$bad" = 0 ]; then echo "alwafaa-demo-70p.pages.dev answers cleanly, 20 of 20"; exit 0; fi
             sleep 30
           done
-          echo "::error::alwafaa-demo.pages.dev still gives errors"; exit 1
+          echo "::error::alwafaa-demo-70p.pages.dev still gives errors"; exit 1
