@@ -4,6 +4,10 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "wafaa",
+  // No address of its own (18/11/2026): the old wafaa.<account>.workers.dev and preview links
+  // are off; the office reaches it only through alwafaa.pages.dev (deploy/pages).
+  "workers_dev": false,
+  "preview_urls": false,
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
