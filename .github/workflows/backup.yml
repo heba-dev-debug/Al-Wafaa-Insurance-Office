@@ -1,9 +1,11 @@
 # The daily backup (tasks 10.1 and 10.2, D-33, docs/BACKUP.md). Every night at about 3:00 in
 # Palestine, and by hand before anything risky (Actions → Backup → Run workflow):
 #   dump (roles, schema, data) → counts and money totals → encrypt with the public key →
-#   GitHub artifact (30 days) and Cloudflare R2 (daily 30 days, monthly a year) →
+#   GitHub artifact (30 days) and the second place, Backblaze B2 (daily 30 days, monthly a year) →
 #   restore the dump on a fresh local Supabase → the counts must match, line for line.
-#   Then the uploaded files (receipts, policies, Excel originals) are copied to R2.
+#   Then the uploaded files (receipts, policies, Excel originals) are copied there too.
+# The second place was planned on Cloudflare R2; it is Backblaze B2 since 18/11/2026 (free, no
+# card). Any S3-compatible store works: the secrets keep their R2_* names.
 # A backup whose restore wasn't tried doesn't count: if any step fails, the run is red and
 # GitHub emails the people watching the repository.
 #
@@ -38,6 +40,9 @@ jobs:
       AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
       AWS_DEFAULT_REGION: auto
+      # Backblaze B2 refuses the checksum headers newer AWS CLIs add by default.
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
       R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
       R2_BUCKET: ${{ secrets.R2_BUCKET }}
     outputs:
@@ -56,7 +61,10 @@ jobs:
             [ -z "${!v}" ] && r2=false
           done
           echo "r2=$r2" >> "$GITHUB_OUTPUT"
-          [ "$r2" = true ] || echo "::warning::No Cloudflare R2 yet (BACKUP.md 5): the copy stays on GitHub only, 30 days."
+          # B2's region is in its address (s3.<region>.backblazeb2.com); R2 takes "auto".
+          region=$(printf '%s' "$R2_ENDPOINT" | sed -nE 's#^https://s3\.([a-z0-9-]+)\.backblazeb2\.com/?$#\1#p')
+          [ -n "$region" ] && echo "AWS_DEFAULT_REGION=$region" >> "$GITHUB_ENV"
+          [ "$r2" = true ] || echo "::warning::No second place yet (BACKUP.md 5): the copy stays on GitHub only, 30 days."
           [ -f .github/backup-public-key.asc ] || missing="$missing .github/backup-public-key.asc"
           if [ -n "$missing" ]; then
             echo "::warning::The backup isn't set up yet (BACKUP.md 5). Missing:$missing"
@@ -113,15 +121,25 @@ jobs:
           retention-days: 30
           if-no-files-found: error
 
-      - name: Keep on Cloudflare R2
+      - name: Keep in the second place (Backblaze B2)
         if: steps.ready.outputs.ready == 'true' && steps.ready.outputs.r2 == 'true'
         run: |
+          # Secrets pasted from a web page often carry a space or a newline: drop them.
+          for v in AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY R2_ENDPOINT R2_BUCKET; do
+            export "$v=$(printf '%s' "${!v}" | tr -d '[:space:]')"
+          done
+          echo "key id ${#AWS_ACCESS_KEY_ID} chars, key ${#AWS_SECRET_ACCESS_KEY} chars, region $AWS_DEFAULT_REGION"
           f="al-wafaa-db-$STAMP.tar.gz.gpg"
-          aws s3 cp "$f" "s3://$R2_BUCKET/daily/$f" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          put() {
+            aws s3 cp "$f" "s3://$R2_BUCKET/$1/$f" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+            # Read it back: the copy counts only if it's there, whole.
+            there=$(aws s3api head-object --bucket "$R2_BUCKET" --key "$1/$f" --endpoint-url "$R2_ENDPOINT" --query ContentLength --output text)
+            [ "$there" = "$(stat -c %s "$f")" ] || { echo "::error::$1/$f is $there bytes there, $(stat -c %s "$f") here"; exit 1; }
+            echo "$1/$f: $there bytes, checked"
+          }
+          put daily
           # The first of the month is also kept a year (the bucket's lifecycle, BACKUP.md 5).
-          if [ "$(TZ=Asia/Hebron date +%d)" = "01" ]; then
-            aws s3 cp "$f" "s3://$R2_BUCKET/monthly/$f" --endpoint-url "$R2_ENDPOINT" --only-show-errors
-          fi
+          if [ "$(TZ=Asia/Hebron date +%d)" = "01" ]; then put monthly; fi
 
       - name: Restore check on a fresh local Supabase
         if: steps.ready.outputs.ready == 'true'
@@ -190,12 +208,18 @@ jobs:
           RCLONE_CONFIG_SUPA_ACCESS_KEY_ID: ${{ secrets.SUPABASE_S3_ACCESS_KEY_ID }}
           RCLONE_CONFIG_SUPA_SECRET_ACCESS_KEY: ${{ secrets.SUPABASE_S3_SECRET_ACCESS_KEY }}
           RCLONE_CONFIG_R2_TYPE: s3
-          RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+          RCLONE_CONFIG_R2_PROVIDER: Other
           RCLONE_CONFIG_R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
           RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           RCLONE_CONFIG_R2_NO_CHECK_BUCKET: "true"
         run: |
+          region=$(printf '%s' "$R2_ENDPOINT" | sed -nE 's#^https://s3\.([a-z0-9-]+)\.backblazeb2\.com/?$#\1#p')
+          export RCLONE_CONFIG_R2_REGION="${region:-auto}"
+          for v in RCLONE_CONFIG_R2_ENDPOINT RCLONE_CONFIG_R2_ACCESS_KEY_ID RCLONE_CONFIG_R2_SECRET_ACCESS_KEY R2_BUCKET \
+                   RCLONE_CONFIG_SUPA_ENDPOINT RCLONE_CONFIG_SUPA_REGION RCLONE_CONFIG_SUPA_ACCESS_KEY_ID RCLONE_CONFIG_SUPA_SECRET_ACCESS_KEY; do
+            export "$v=$(printf '%s' "${!v}" | tr -d '[:space:]')"
+          done
           sudo apt-get update -qq && sudo apt-get install -y -qq rclone > /dev/null
           for bucket in documents imports; do
             # copy, not sync: what's gone from Supabase stays in the backup.
