@@ -57,5 +57,7 @@ jobs:
       - name: The address alwafaa.pages.dev (deploy/pages)
         working-directory: deploy/pages
         run: |
-          npx wrangler pages project list | grep -q ' alwafaa ' || npx wrangler pages project create alwafaa --production-branch main
-          npx wrangler pages deploy --branch main --commit-dirty=true
+          # The binary directly: npx would run from the repo root and read the Worker's wrangler.jsonc.
+          w=../../node_modules/.bin/wrangler
+          $w pages project list | grep -q ' alwafaa ' || $w pages project create alwafaa --production-branch main
+          $w pages deploy ./public --project-name alwafaa --branch main --commit-dirty=true
