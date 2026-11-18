@@ -63,7 +63,7 @@ jobs:
           $w pages deploy ./public --project-name alwafaa --branch main --commit-dirty=true
       - name: The live address answers, every time
         # 18/11/2026: a broken first Pages deploy kept answering 1101 from some Cloudflare edges
-        # for minutes after the fix. Wait until the site answers cleanly 50 times in a row, or fail.
+        # for minutes after the fix. Wait until the site answers cleanly 80 times in a row, or fail.
         run: |
           for round in $(seq 1 20); do
             bad=0
@@ -72,8 +72,13 @@ jobs:
                 c=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "https://alwafaa.pages.dev$p")
                 case "$c" in 200|307|404) ;; *) bad=$((bad+1)); echo "round $round: $p -> $c";; esac
               done
+              # The same pages opened by an in-app link (RSC request, following Next's redirect).
+              for p in / /login /today; do
+                c=$(curl -s -L -o /dev/null -w "%{http_code}" --max-time 20 -H "RSC: 1" "https://alwafaa.pages.dev$p")
+                case "$c" in 200|404) ;; *) bad=$((bad+1)); echo "round $round: RSC $p -> $c";; esac
+              done
             done
-            if [ "$bad" = 0 ]; then echo "50 of 50 answered cleanly"; exit 0; fi
+            if [ "$bad" = 0 ]; then echo "80 of 80 answered cleanly"; exit 0; fi
             sleep 30
           done
           echo "::error::alwafaa.pages.dev still gives errors 10 minutes after the deploy"; exit 1
