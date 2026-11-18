@@ -1,0 +1,113 @@
+# The demo site, alwafaa-demo.pages.dev (18/11/2026): the same app on a separate Supabase project
+# filled with made-up data, for videos, screenshots and training. Nothing here touches the office's
+# project: the run stops if the demo settings point at it. Manual, from main:
+# Actions → Demo → Run workflow. Running it again updates the site; the data is added only once.
+#
+# Needs:
+#   Variables: DEMO_SUPABASE_URL, DEMO_SUPABASE_PUBLISHABLE_KEY (the demo project's public settings)
+#   Secrets:   DEMO_SUPABASE_SECRET_KEY, DEMO_SUPABASE_DB_URL (Session pooler, with the demo DB
+#              password), DEMO_LOGIN_PASSWORD (the "demo" account's password),
+#              and the deploy's CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
+name: Demo
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: demo
+  cancel-in-progress: false
+
+jobs:
+  demo:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LIVE_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_URL: ${{ vars.DEMO_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.DEMO_SUPABASE_PUBLISHABLE_KEY }}
+      SUPABASE_SECRET_KEY: ${{ secrets.DEMO_SUPABASE_SECRET_KEY }}
+      DEMO_DB_URL: ${{ secrets.DEMO_SUPABASE_DB_URL }}
+      DEMO_PASSWORD: ${{ secrets.DEMO_LOGIN_PASSWORD }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - name: Tools
+        run: |
+          npm ci
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client > /dev/null
+
+      - name: Never the office's live project
+        run: |
+          for v in NEXT_PUBLIC_SUPABASE_URL NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY SUPABASE_SECRET_KEY DEMO_DB_URL DEMO_PASSWORD LIVE_SUPABASE_URL CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID; do
+            [ -n "${!v}" ] || { echo "::error::$v is not set (see the top of demo.yml)"; exit 1; }
+          done
+          live=$(printf '%s' "$LIVE_SUPABASE_URL" | sed -nE 's#^https://([a-z0-9]+)\.supabase\.co/?$#\1#p')
+          demo=$(printf '%s' "$NEXT_PUBLIC_SUPABASE_URL" | sed -nE 's#^https://([a-z0-9]+)\.supabase\.co/?$#\1#p')
+          [ -n "$live" ] && [ -n "$demo" ] || { echo "::error::Couldn't read the project ids from the addresses"; exit 1; }
+          if [ "$live" = "$demo" ]; then echo "::error::DEMO_SUPABASE_URL is the office's live project. Stopped."; exit 1; fi
+          case "$DEMO_DB_URL" in *"$live"*) echo "::error::DEMO_SUPABASE_DB_URL is the office's live database. Stopped."; exit 1;; esac
+          case "$DEMO_DB_URL" in *"$demo"*) ;; *) echo "::error::DEMO_SUPABASE_DB_URL isn't the demo project ($demo)."; exit 1;; esac
+          echo "Demo project: $demo (the office's is $live, untouched)"
+
+      - name: Schema (every migration)
+        run: npx supabase db push --db-url "$DEMO_DB_URL" --yes
+
+      - name: The demo manager account
+        run: node scripts/demo-owner.mjs
+
+      - name: Made-up customers (once)
+        run: |
+          n=$(psql "$DEMO_DB_URL" -X -A -t -c "select count(*) from public.customers")
+          if [ "$n" = "0" ]; then node scripts/dev-sample-data.mjs --count=600; else echo "$n customers already there"; fi
+
+      - name: Made-up policies, receivables and payments (once)
+        run: psql "$DEMO_DB_URL" -X -v ON_ERROR_STOP=1 -f scripts/demo-extras.sql
+
+      - name: Build as wafaa-demo
+        run: |
+          # On this runner only: the Worker's name becomes wafaa-demo, so the office's "wafaa" is never replaced.
+          sed -i 's/"name": "wafaa"/"name": "wafaa-demo"/' wrangler.jsonc
+          grep -q '"name": "wafaa-demo"' wrangler.jsonc || { echo "::error::wrangler.jsonc wasn't renamed. Stopped."; exit 1; }
+          npx opennextjs-cloudflare build
+
+      - name: Deploy the demo Worker
+        run: |
+          grep -q '"name": "wafaa-demo"' wrangler.jsonc || exit 1
+          npx opennextjs-cloudflare deploy -- \
+            --var "NEXT_PUBLIC_SUPABASE_URL:$NEXT_PUBLIC_SUPABASE_URL" \
+            --var "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:$NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"
+          printf '%s' "$SUPABASE_SECRET_KEY" | npx wrangler secret put SUPABASE_SECRET_KEY --name wafaa-demo
+
+      - name: The address alwafaa-demo.pages.dev
+        run: |
+          rm -rf /tmp/demo-pages && cp -r deploy/pages /tmp/demo-pages
+          sed -i 's/"name": "alwafaa"/"name": "alwafaa-demo"/; s/"service": "wafaa"/"service": "wafaa-demo"/' /tmp/demo-pages/wrangler.jsonc
+          grep -q '"service": "wafaa-demo"' /tmp/demo-pages/wrangler.jsonc || { echo "::error::Pages config wasn't renamed. Stopped."; exit 1; }
+          cd /tmp/demo-pages
+          w="$GITHUB_WORKSPACE/node_modules/.bin/wrangler"
+          $w pages project list | grep -q ' alwafaa-demo ' || $w pages project create alwafaa-demo --production-branch main
+          $w pages deploy ./public --project-name alwafaa-demo --branch main --commit-dirty=true
+
+      - name: The demo site answers
+        run: |
+          for round in $(seq 1 20); do
+            bad=0
+            for i in $(seq 1 10); do
+              for p in / /login; do
+                c=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "https://alwafaa-demo.pages.dev$p")
+                [ "$c" = 200 ] || bad=$((bad+1))
+              done
+            done
+            if [ "$bad" = 0 ]; then echo "alwafaa-demo.pages.dev answers cleanly"; exit 0; fi
+            sleep 30
+          done
+          echo "::error::alwafaa-demo.pages.dev still gives errors"; exit 1
