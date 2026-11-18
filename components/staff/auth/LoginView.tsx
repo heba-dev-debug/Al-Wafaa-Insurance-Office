@@ -148,8 +148,6 @@ export function LoginView({ notice = null }: { notice?: LoginNotice }) {
       >
         دخول
       </Button>
-
-      <Note tone="secure">بعد 5 محاولات غلط، الحساب بيتوقف 15 دقيقة، وبيوصل تنبيه للمدير.</Note>
     </form>
   );
 }
