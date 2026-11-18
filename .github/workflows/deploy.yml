@@ -1,4 +1,5 @@
-# Deploy to Cloudflare Workers (task 0.8, D-04, D-09). Manual only, from main only:
+# Deploy to Cloudflare Workers (task 0.8, D-04, D-09), then the address alwafaa.pages.dev in
+# front of it (deploy/pages). Manual only, from main only:
 # Actions → Deploy → Run workflow. Never from a laptop: the build would carry .env.local.
 #
 # Needs (CONTRIBUTING.md, "النشر"):
@@ -53,3 +54,8 @@ jobs:
           npx opennextjs-cloudflare deploy -- \
             --var "NEXT_PUBLIC_SUPABASE_URL:$NEXT_PUBLIC_SUPABASE_URL" \
             --var "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:$NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"
+      - name: The address alwafaa.pages.dev (deploy/pages)
+        working-directory: deploy/pages
+        run: |
+          npx wrangler pages project list | grep -q ' alwafaa ' || npx wrangler pages project create alwafaa --production-branch main
+          npx wrangler pages deploy --branch main --commit-dirty=true
