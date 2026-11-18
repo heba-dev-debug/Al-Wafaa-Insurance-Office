@@ -2,7 +2,7 @@
 // are built for alwafaa.pages.dev). Nothing is cached or stored here.
 // Reading a page (GET/HEAD) is retried twice if the call itself fails, so a passing hiccup never
 // shows an error page; anything that changes data (POST) is sent once and never repeated.
-export default {
+const proxy = {
   async fetch(request, env) {
     const safe = request.method === "GET" || request.method === "HEAD";
     let last;
@@ -20,3 +20,5 @@ export default {
     });
   },
 };
+
+export default proxy;
