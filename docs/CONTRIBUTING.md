@@ -103,8 +103,7 @@
 ## الفحص التلقائي (CI)
 
 كل PR بيتفحص على GitHub (`.github/workflows/ci.yml`، من مهمة 0.10): **lint، الأنواع، اختبارات قاعدة البيانات، والـ build.** ❌ أحمر ما بيندمج.
-- **لحد الإطلاق يدوي** (D-09): GitHub ← **Actions** ← **CI** ← **Run workflow** على الفرع. وعلى الجهاز نفس الفحص: `npm run lint`، `npx tsc --noEmit`، `npm run test:db`، `npm run build`.
-- **بالإطلاق:** منشغّل سطر `pull_request` بـ `ci.yml`، فكل PR بيتفحص لحاله.
+- **من الإطلاق (18/11/2026) كل PR بيتفحص لحاله**، وما بيندمج إلا أخضر. وبالإيد كمان: GitHub ← **Actions** ← **CI** ← **Run workflow** على الفرع. وعلى الجهاز نفس الفحص: `npm run lint`، `npx tsc --noEmit`، `npm run test:db`، `npm run build`.
 
 ## متى المهمة تعتبر منتهية ✅
 
