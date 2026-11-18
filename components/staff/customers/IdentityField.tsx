@@ -57,7 +57,7 @@ export function IdentityField({
               aria-label={`إخفاء ${label}`}
               className="flex size-9 items-center justify-center rounded-small text-ink-2 hover:bg-table-head"
             >
-              <EyeOff className="size-[18px]" aria-hidden="true" />
+              <Eye className="size-[18px]" aria-hidden="true" />
             </button>
           ) : (
             <button
@@ -70,7 +70,7 @@ export function IdentityField({
               {pending ? (
                 <LoaderCircle className="size-[18px] animate-spin motion-reduce:animate-none" aria-hidden="true" />
               ) : (
-                <Eye className="size-[18px]" aria-hidden="true" />
+                <EyeOff className="size-[18px]" aria-hidden="true" />
               )}
             </button>
           ))}

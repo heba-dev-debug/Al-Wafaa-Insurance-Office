@@ -114,7 +114,7 @@ export function LoginView({ notice = null }: { notice?: LoginNotice }) {
               aria-pressed={showPassword}
               className="absolute inset-y-0 end-0 flex w-11 items-center justify-center rounded-control text-muted hover:text-ink"
             >
-              {showPassword ? <EyeOff className="size-5" aria-hidden="true" /> : <Eye className="size-5" aria-hidden="true" />}
+              {showPassword ? <Eye className="size-5" aria-hidden="true" /> : <EyeOff className="size-5" aria-hidden="true" />}
             </button>
           </div>
         )}
