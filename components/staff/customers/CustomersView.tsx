@@ -110,6 +110,7 @@ export function CustomersView({
             <Search className="pointer-events-none absolute inset-y-0 start-3.5 my-auto size-5 text-muted" aria-hidden="true" />
             <input
               type="search"
+              autoComplete="off"
               name="q"
               defaultValue={q}
               placeholder="الاسم، الهاتف، رقم العميل، أو رقم اللوحة"
