@@ -100,6 +100,7 @@ export function GlobalSearch() {
         <span className="sr-only">بحث بكل النظام</span>
         <input
           type="search"
+          autoComplete="off"
           role="combobox"
           aria-expanded={showList}
           aria-controls={listId}

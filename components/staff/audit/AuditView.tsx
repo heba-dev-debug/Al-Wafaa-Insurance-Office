@@ -217,7 +217,7 @@ export function AuditView({
           <label className="relative min-w-0 flex-[1_1_260px]">
             <span className="sr-only">بحث بالسجل</span>
             <Search className="pointer-events-none absolute inset-y-0 start-3.5 my-auto size-5 text-muted" aria-hidden="true" />
-            <input type="search" name="q" defaultValue={q} placeholder="اسم موظف، أو رقم سجل زي P-00012" className={`${inputClass} ps-11`} />
+            <input type="search" autoComplete="off" name="q" defaultValue={q} placeholder="اسم موظف، أو رقم سجل زي P-00012" className={`${inputClass} ps-11`} />
           </label>
           <label className="grid gap-1 text-sm text-muted">
             من
