@@ -17,8 +17,6 @@ import { Logo } from "@/components/Logo";
 // The numbers and names in the preview are made up (D-32).
 
 const STAFF_LOGIN = "/login";
-// The portal opens from a private link or a WhatsApp code (D-27, 9.4); until then it points at /login.
-const CUSTOMER_LOGIN = "/login";
 
 const NAV = [
   { href: "#top", label: "الرئيسية" },
@@ -94,9 +92,6 @@ function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-4">
-          <Link href={CUSTOMER_LOGIN} className="hidden text-sm text-muted hover:text-ink sm:inline">
-            دخول العملاء
-          </Link>
           <Link
             href={STAFF_LOGIN}
             className={`${buttonBase} h-control-sm bg-ink px-3.5 text-sm text-on-ink shadow-soft hover:bg-ink-2`}
@@ -332,9 +327,6 @@ function Footer() {
           ))}
           <Link href={STAFF_LOGIN} className="hover:text-ink">
             دخول الموظفين
-          </Link>
-          <Link href={CUSTOMER_LOGIN} className="hover:text-ink">
-            دخول العملاء
           </Link>
         </nav>
         <p className="text-xs text-muted">

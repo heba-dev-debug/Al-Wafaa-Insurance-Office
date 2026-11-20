@@ -15,7 +15,6 @@ const preview = (who, keep, dup) => as(db, who, (tx) => one(tx, "select public.m
 const balance = (c) =>
   one(db, "select coalesce(sum(remaining - credit), 0)::numeric(14,2)::text from public.customer_balances where customer_id = $1", [c]);
 
-let n = 0;
 const newCustomer = (name, phone) =>
   as(db, office, async (tx) => {
     const c = await one(tx, "insert into public.customers (full_name) values ($1) returning id", [name]);

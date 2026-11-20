@@ -55,7 +55,7 @@ export const FIELD_LABEL: Record<ImportField, string> = {
   paid: "المدفوع",
   remaining: "الباقي",
   currency: "العملة",
-  due_on: "تاريخ الذمة (أو آخر تأمين)",
+  due_on: "تاريخ الذمة (أو آخر دفعة)",
 };
 
 export const FIELD_GROUPS: { label: string; fields: ImportField[] }[] = [
@@ -90,7 +90,7 @@ const SYNONYMS: Record<ImportField, string[]> = {
   paid: ["المدفوع", "مدفوع", "الواصل", "دفع"],
   remaining: ["الباقي", "المتبقي", "باقي", "الرصيد", "الذمه"],
   currency: ["العمله", "عمله"],
-  due_on: ["التاريخ للتامين", "تاريخ التامين", "تاريخ الذمه", "تاريخ الدين", "تاريخ القيد"],
+  due_on: ["التاريخ للتامين", "تاريخ التامين", "تاريخ الذمه", "تاريخ الدين", "تاريخ القيد", "اخر دفعه", "تاريخ اخر دفعه"],
 };
 
 export function tidyHeader(s: string): string {

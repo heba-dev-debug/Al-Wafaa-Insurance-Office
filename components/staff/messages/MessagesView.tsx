@@ -163,7 +163,7 @@ export function MessagesView({
             <label className="relative min-w-0 flex-[1_1_280px]">
               <span className="sr-only">بحث بالرسائل</span>
               <Search className="pointer-events-none absolute inset-y-0 start-3.5 my-auto size-5 text-muted" aria-hidden="true" />
-              <input type="search" name="q" defaultValue={q} placeholder="اسم عميل، رقمه، أو تلفونه" className={`${inputClass} ps-11`} />
+              <input type="search" autoComplete="off" name="q" defaultValue={q} placeholder="اسم عميل، رقمه، أو تلفونه" className={`${inputClass} ps-11`} />
             </label>
             <button type="submit" className={buttonClass("secondary")}>
               بحث

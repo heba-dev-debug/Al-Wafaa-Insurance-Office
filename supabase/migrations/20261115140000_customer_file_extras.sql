@@ -21,7 +21,6 @@ as $$
     and d.status in ('draft', 'active', 'awaiting_renewal')
     and d.expires_on >= public.today_hebron() - 365
 $$;
-
 create function public.customer_timeline(p_customer uuid)
 returns jsonb
 language sql stable security invoker
@@ -50,6 +49,5 @@ as $$
     limit 20
   ) t
 $$;
-
 revoke execute on function public.customer_documents(uuid), public.customer_timeline(uuid) from public, anon;
 grant execute on function public.customer_documents(uuid), public.customer_timeline(uuid) to authenticated, service_role;

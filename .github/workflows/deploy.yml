@@ -1,4 +1,5 @@
-# Deploy to Cloudflare Workers (task 0.8, D-04, D-09). Manual only, from main only:
+# Deploy to Cloudflare Workers (task 0.8, D-04, D-09), then the address alwafaa.pages.dev in
+# front of it (deploy/pages). Manual only, from main only:
 # Actions → Deploy → Run workflow. Never from a laptop: the build would carry .env.local.
 #
 # Needs (CONTRIBUTING.md, "النشر"):
@@ -47,4 +48,37 @@ jobs:
           echo "Compressed: ${out} KiB"
           awk -v k="$out" 'BEGIN { exit !(k > 0 && k < 3072) }' || { echo "::error::The Worker is ${out} KiB compressed, over 3 MB"; exit 1; }
       - name: Deploy
-        run: npx opennextjs-cloudflare deploy
+        # The server reads the two public settings while it runs too (lib/env.ts), not only at
+        # build time: they go on the Worker as plain variables. The secret key stays a Worker secret.
+        run: |
+          npx opennextjs-cloudflare deploy -- \
+            --var "NEXT_PUBLIC_SUPABASE_URL:$NEXT_PUBLIC_SUPABASE_URL" \
+            --var "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:$NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"
+      - name: The address alwafaa.pages.dev (deploy/pages)
+        working-directory: deploy/pages
+        run: |
+          # The binary directly: npx would run from the repo root and read the Worker's wrangler.jsonc.
+          w=../../node_modules/.bin/wrangler
+          $w pages project list | grep -q ' alwafaa ' || $w pages project create alwafaa --production-branch main
+          $w pages deploy ./public --project-name alwafaa --branch main --commit-dirty=true
+      - name: The live address answers, every time
+        # 18/11/2026: a broken first Pages deploy kept answering 1101 from some Cloudflare edges
+        # for minutes after the fix. Wait until the site answers cleanly 80 times in a row, or fail.
+        run: |
+          for round in $(seq 1 20); do
+            bad=0
+            for i in $(seq 1 10); do
+              for p in / /login /today /icon.svg /_next/static/does-not-exist; do
+                c=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "https://alwafaa.pages.dev$p")
+                case "$c" in 200|307|404) ;; *) bad=$((bad+1)); echo "round $round: $p -> $c";; esac
+              done
+              # The same pages opened by an in-app link (RSC request, following Next's redirect).
+              for p in / /login /today; do
+                c=$(curl -s -L -o /dev/null -w "%{http_code}" --max-time 20 -H "RSC: 1" "https://alwafaa.pages.dev$p")
+                case "$c" in 200|404) ;; *) bad=$((bad+1)); echo "round $round: RSC $p -> $c";; esac
+              done
+            done
+            if [ "$bad" = 0 ]; then echo "80 of 80 answered cleanly"; exit 0; fi
+            sleep 30
+          done
+          echo "::error::alwafaa.pages.dev still gives errors 10 minutes after the deploy"; exit 1

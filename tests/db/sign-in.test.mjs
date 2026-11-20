@@ -1,4 +1,4 @@
-// 3.1: sign-in lookup, attempts, and the 5-tries lock (D-26).
+// 3.1: sign-in lookup and attempts (D-26; the 5-tries lock was removed 18/11/2026).
 
 import assert from "node:assert/strict";
 import { before, describe, test } from "node:test";
@@ -54,68 +54,17 @@ describe("finding the person", () => {
   });
 });
 
-describe("5 wrong tries lock it for 15 minutes", () => {
-  test("4 wrong tries: not locked; the 5th locks", async () => {
+describe("no lock after wrong tries (removed 18/11/2026, D-26)", () => {
+  test("many wrong tries never lock, and each one is still recorded", async () => {
     const who = await addStaff(db, { role: "office" });
-    for (let i = 0; i < 4; i++) assert.equal(await record(who.username, who.staffId, false, "wrong_password"), null);
-    const until = await record(who.username, who.staffId, false, "wrong_password");
-    assert.ok(until instanceof Date);
-    const minutes = (until.getTime() - Date.now()) / 60000;
-    assert.ok(minutes > 14 && minutes <= 15, `locked for ${minutes} minutes`);
-    assert.ok((await lookup(who.username)).locked_until);
+    for (let i = 0; i < 8; i++) assert.equal(await record(who.username, who.staffId, false, "wrong_password"), null);
+    assert.equal((await lookup(who.username)).locked_until, null);
+    const n = await one(db, "select count(*)::int from public.login_events where staff_id = $1 and not success", [who.staffId]);
+    assert.equal(n, 8);
   });
 
-  test("the lock leaves a 'locked' line in the audit log for the manager", async () => {
-    const who = await addStaff(db, { role: "office" });
-    for (let i = 0; i < 5; i++) await record(who.username, who.staffId, false, "wrong_password");
-    const n = await one(db, "select count(*)::int from public.audit_log where record_id = $1 and reason = 'locked'", [who.staffId]);
-    assert.equal(n, 1);
-  });
-
-  test("a success clears the count", async () => {
-    const who = await addStaff(db, { role: "office" });
-    for (let i = 0; i < 4; i++) await record(who.username, who.staffId, false, "wrong_password");
-    await record(who.username, who.staffId, true, "ok");
-    assert.equal(await record(who.username, who.staffId, false, "wrong_password"), null);
-  });
-
-  test("wrong two-step codes count too", async () => {
-    const who = await addStaff(db, { role: "owner" });
-    await record(who.username, who.staffId, true, "ok");
-    for (let i = 0; i < 4; i++) await record(who.username, who.staffId, false, "mfa_wrong");
-    assert.ok(await record(who.username, who.staffId, false, "mfa_wrong"));
-  });
-
-  test("tries while locked don't extend the lock", async () => {
-    const who = await addStaff(db, { role: "office" });
-    let until;
-    for (let i = 0; i < 5; i++) until = await record(who.username, who.staffId, false, "wrong_password");
-    const again = await record(who.username, who.staffId, false, "locked");
-    assert.equal(again.getTime(), until.getTime());
-  });
-
-  test("old wrong tries (over 15 minutes) don't count", async () => {
-    const who = await addStaff(db, { role: "office" });
-    for (let i = 0; i < 4; i++) await record(who.username, who.staffId, false, "wrong_password");
-    // Move them back 20 minutes, past the database owner (the table refuses any app change).
-    await db.exec("alter table public.login_events disable trigger login_events_append_only");
-    await db.query("update public.login_events set at = at - interval '20 minutes' where staff_id = $1", [who.staffId]);
-    await db.exec("alter table public.login_events enable trigger login_events_append_only");
-    assert.equal(await record(who.username, who.staffId, false, "wrong_password"), null);
-  });
-
-  test("username and email share one count (no extra tries by switching)", async () => {
-    const who = await addStaff(db, { role: "office" });
-    await db.query("update public.staff set email = $2 where id = $1", [who.staffId, `${who.username}@mail.test`]);
-    for (let i = 0; i < 2; i++) await record(who.username, who.staffId, false, "wrong_password");
-    for (let i = 0; i < 2; i++) await record(`${who.username}@mail.test`, who.staffId, false, "wrong_password");
-    assert.ok(await record(who.username.toUpperCase(), who.staffId, false, "wrong_password"));
-    assert.ok((await lookup(`${who.username}@mail.test`)).locked_until);
-  });
-
-  test("unknown logins are counted too (no guessing usernames freely)", async () => {
-    for (let i = 0; i < 4; i++) await record("ghost", null, false, "unknown_login");
-    assert.ok(await record("ghost", null, false, "unknown_login"));
+  test("unknown logins don't lock either", async () => {
+    for (let i = 0; i < 6; i++) assert.equal(await record("ghost", null, false, "unknown_login"), null);
   });
 });
 

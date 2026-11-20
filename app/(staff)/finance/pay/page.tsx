@@ -70,6 +70,7 @@ async function PickCustomer({ q }: { q: string }) {
           <Search className="pointer-events-none absolute inset-y-0 start-3.5 my-auto size-5 text-muted" aria-hidden="true" />
           <input
             type="search"
+            autoComplete="off"
             name="q"
             defaultValue={q}
             autoFocus

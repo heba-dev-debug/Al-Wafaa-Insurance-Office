@@ -1,0 +1,60 @@
+# The demo site, alwafaa-demo-70p.pages.dev (18/11/2026; "alwafaa-demo.pages.dev" belongs to someone else): the approved design (design/wafaa-prototype.html)
+# with its made-up names and numbers, for videos, screenshots and training. A plain page: no
+# database, no login, nothing saved, no link to the office's site or data. Manual, from main:
+# Actions → Demo → Run workflow.
+name: Demo
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: demo
+  cancel-in-progress: false
+
+jobs:
+  demo:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: The page
+        run: |
+          mkdir -p /tmp/demo
+          # Like the live site: the office's title and icon, no lockout note (removed 18/11), and
+          # search engines are asked to skip it. The names and numbers are the design's own.
+          sed -e 's#<title>[^<]*</title>#<title>مكتب الوفاء</title><meta name="robots" content="noindex, nofollow"><link rel="icon" href="favicon.svg" type="image/svg+xml">#'               -e '/بعد 5 محاولات غلط، الحساب بيتوقف/d'               design/wafaa-prototype.html > /tmp/demo/index.html
+          cp app/icon.svg /tmp/demo/favicon.svg
+          ! grep -q 'بعد 5 محاولات' /tmp/demo/index.html || { echo "::error::The lockout note is still there"; exit 1; }
+
+      - name: Publish alwafaa-demo-70p.pages.dev
+        working-directory: /tmp/demo
+        run: |
+          w="$GITHUB_WORKSPACE/node_modules/.bin/wrangler"
+          $w pages project list | grep -q ' alwafaa-demo ' || $w pages project create alwafaa-demo --production-branch main
+          $w pages deploy . --project-name alwafaa-demo --branch main --commit-dirty=true
+
+      - name: The demo site answers
+        run: |
+          for round in $(seq 1 20); do
+            bad=0
+            for i in $(seq 1 20); do
+              c=$(curl -s -o /tmp/p.html -w "%{http_code}" --max-time 20 "https://alwafaa-demo-70p.pages.dev/")
+              [ "$c" = 200 ] && grep -q 'مكتب الوفاء' /tmp/p.html && ! grep -q 'بعد 5 محاولات' /tmp/p.html || bad=$((bad+1))
+            done
+            if [ "$bad" = 0 ]; then echo "alwafaa-demo-70p.pages.dev answers cleanly, 20 of 20"; exit 0; fi
+            sleep 30
+          done
+          echo "::error::alwafaa-demo-70p.pages.dev still gives errors"; exit 1

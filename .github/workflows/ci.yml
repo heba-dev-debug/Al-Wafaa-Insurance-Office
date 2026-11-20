@@ -1,12 +1,12 @@
 # The checks (task 0.10, CONTRIBUTING.md): lint, types, the database tests, and the build.
-# Manual until launch (PLAN 0.10, D-09): Actions → CI → Run workflow, on any branch.
-# At launch, turn on the pull_request trigger below so every PR is checked.
+# Every PR to main is checked (turned on at launch, 18/11/2026, D-09). By hand too:
+# Actions → CI → Run workflow, on any branch.
 name: CI
 
 on:
   workflow_dispatch:
-  # pull_request:
-  #   branches: [main]
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: read
