@@ -40,8 +40,8 @@ select n from unnest(array['الأمان للتأمين', 'الريادة للت
 where not exists (select 1 from public.insurance_companies c where c.name = n);
 
 insert into public.insurance_types (name, subject)
-select n, s from (values ('سيارة إلزامي', 'vehicle'), ('سيارة شامل', 'vehicle'), ('تأمين صحي', 'none'),
-                         ('تأمين منزل', 'property'), ('تأمين محل تجاري', 'property'), ('تأمين سفر', 'none')) v(n, s)
+select n, s from (values ('سيارة إلزامي', 'vehicle'), ('سيارة شامل', 'vehicle'), ('صحي', 'none'),
+                         ('منزل', 'property'), ('محل تجاري', 'property'), ('سفر', 'none')) v(n, s)
 where not exists (select 1 from public.insurance_types t where t.name = v.n);
 
 insert into public.license_types (name, kind)
@@ -69,10 +69,10 @@ declare
   co3 uuid := (select id from public.insurance_companies where name = 'التكافل');
   ty_must uuid := (select id from public.insurance_types where name = 'سيارة إلزامي');
   ty_full uuid := (select id from public.insurance_types where name = 'سيارة شامل');
-  ty_health uuid := (select id from public.insurance_types where name = 'تأمين صحي');
-  ty_home uuid := (select id from public.insurance_types where name = 'تأمين منزل');
-  ty_shop uuid := (select id from public.insurance_types where name = 'تأمين محل تجاري');
-  ty_travel uuid := (select id from public.insurance_types where name = 'تأمين سفر');
+  ty_health uuid := (select id from public.insurance_types where name = 'صحي');
+  ty_home uuid := (select id from public.insurance_types where name = 'منزل');
+  ty_shop uuid := (select id from public.insurance_types where name = 'محل تجاري');
+  ty_travel uuid := (select id from public.insurance_types where name = 'سفر');
   lt_car uuid := (select id from public.license_types where name = 'ترخيص مركبة');
   lt_drive uuid := (select id from public.license_types where name = 'رخصة سواقة');
   lt_job uuid := (select id from public.license_types where name = 'رخصة مهنة');
