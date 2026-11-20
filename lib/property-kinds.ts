@@ -1,4 +1,4 @@
-import type { PropertyInput } from "@/lib/queries/types";
+import type { PropertyInput } from "@/lib/actions/assets";
 
 // The kinds of property a policy can cover (4.5), shared by server and client components. It lives
 // here, not in a "use client" file: a server component importing a plain value from one gets a

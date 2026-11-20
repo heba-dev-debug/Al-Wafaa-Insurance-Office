@@ -15,15 +15,6 @@ import { PROPERTY_KINDS } from "@/lib/property-kinds";
 // Vehicles and properties on the customer file (4.5): add, edit and archive, each written once
 // and pointed at by policies and licenses later (D-38).
 
-label: string }[] = [
-  { value: "house", label: "منزل" },
-  { value: "apartment", label: "شقة" },
-  { value: "shop", label: "محل" },
-  { value: "building", label: "مبنى" },
-  { value: "land", label: "أرض" },
-  { value: "warehouse", label: "مخزن" },
-  { value: "other", label: "غيره" },
-];
 const kindLabel = (k: string) => PROPERTY_KINDS.find((p) => p.value === k)?.label ?? "عقار";
 
 type Editing = { kind: "vehicle"; vehicle?: Vehicle } | { kind: "property"; property?: Property } | null;
