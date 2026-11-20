@@ -8,7 +8,7 @@ import { MoneyText } from "@/components/MoneyText";
 import { Note } from "@/components/Note";
 import { StatusTag } from "@/components/StatusTag";
 import { Timeline } from "@/components/Timeline";
-import { PROPERTY_KINDS } from "@/components/staff/customers/AssetsSection";
+import { PROPERTY_KINDS } from "@/lib/property-kinds";
 import { CancelPolicy } from "@/components/staff/policies/CancelPolicy";
 import { POLICY_STATE } from "@/components/staff/policies/PoliciesView";
 import { daysLeftLabel } from "@/lib/format";

@@ -9,7 +9,7 @@ import { FormActions, FormGrid, FormSection } from "@/components/FormSection";
 import { MoneyField } from "@/components/MoneyField";
 import { Note } from "@/components/Note";
 import { RadioChips } from "@/components/RadioChips";
-import { PROPERTY_KINDS } from "@/components/staff/customers/AssetsSection";
+import { PROPERTY_KINDS } from "@/lib/property-kinds";
 import { createPolicy, renewPolicy } from "@/lib/actions/policies";
 import type { Money, PolicyDetail, PolicyFormData, PolicyInput } from "@/lib/queries/types";
 
