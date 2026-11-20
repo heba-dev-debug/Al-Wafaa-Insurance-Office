@@ -3,15 +3,19 @@ import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { requirePermission } from "@/lib/queries/session";
 import type {
+  ContactOutcome,
+  CustomerDoc,
   CustomerFile,
   CustomerFilter,
   CustomerForEdit,
   CustomerRow,
   CustomerSort,
   MergePreview,
+  Money,
   Page,
   PortalLinkState,
   ReferralSource,
+  TimelineItem,
 } from "@/lib/queries/types";
 
 // Customers: reading (B, 4.1-4.5). Writing is in lib/actions/customers.ts.
@@ -133,10 +137,10 @@ export async function getCustomerFile(id: string): Promise<CustomerFile | null> 
   if (error) throw new Error(`customer file: ${error.message}`);
   if (!c) return null;
 
-  const [phones, identity, vehicles, properties] = await Promise.all([
+  const [phones, identity, vehicles, properties, documents, timeline] = await Promise.all([
     supabase
       .from("customer_phones")
-      .select("phone, label, is_primary")
+      .select("phone, label, is_primary, on_whatsapp")
       .eq("customer_id", id)
       .is("archived_at", null)
       .order("is_primary", { ascending: false })
@@ -150,6 +154,8 @@ export async function getCustomerFile(id: string): Promise<CustomerFile | null> 
       .eq("customer_id", id)
       .is("archived_at", null)
       .order("created_at"),
+    supabase.rpc("customer_documents", { p_customer: id }),
+    supabase.rpc("customer_timeline", { p_customer: id }),
   ]);
 
   return {
@@ -168,7 +174,52 @@ export async function getCustomerFile(id: string): Promise<CustomerFile | null> 
     identity: identity.data ? { type: identity.data.id_type, last4: identity.data.last4 } : null,
     vehicles: (vehicles.data ?? []).map((v) => ({ id: v.id, plate: v.plate, make: v.make, model: v.model, year: v.year, chassisNo: v.chassis_no })),
     properties: properties.data ?? [],
+    whatsappPhone: (phones.data ?? []).find((p) => p.on_whatsapp !== false)?.phone ?? null,
+    documents: ((documents.data ?? []) as unknown as DbDoc[]).map((d) => ({
+      kind: d.kind,
+      id: d.id,
+      title: d.title,
+      detail: d.detail,
+      status: d.status,
+      expiresOn: d.expires_on,
+      daysLeft: d.days_left,
+    })),
+    timeline: ((timeline.data ?? []) as unknown as DbEvent[]).map(toTimelineItem),
   };
+}
+
+type DbDoc = {
+  kind: CustomerDoc["kind"];
+  id: string;
+  title: string;
+  detail: string | null;
+  status: CustomerDoc["status"];
+  expires_on: string;
+  days_left: number;
+};
+type DbEvent = {
+  kind: TimelineItem["kind"];
+  at: string;
+  ref: string | null;
+  amount: string | null;
+  currency: Money["currency"] | null;
+  reversed: boolean;
+  detail: string | null;
+  staff: string | null;
+};
+
+function toTimelineItem(e: DbEvent): TimelineItem {
+  switch (e.kind) {
+    case "payment":
+      return { kind: e.kind, at: e.at, ref: e.ref ?? "", amount: { amount: e.amount ?? "0", currency: e.currency ?? "ILS" }, reversed: e.reversed, staff: e.staff };
+    case "contact":
+      return { kind: e.kind, at: e.at, outcome: e.detail as ContactOutcome, staff: e.staff };
+    case "whatsapp_message":
+    case "whatsapp_call":
+      return { kind: e.kind, at: e.at, status: e.detail ?? "", staff: e.staff };
+    default:
+      return { kind: e.kind, at: e.at, ref: e.ref ?? "", type: e.detail ?? "", staff: e.staff };
+  }
 }
 
 /** The customer's portal link (9.1): whether one works, when it went out, how often it was opened. */

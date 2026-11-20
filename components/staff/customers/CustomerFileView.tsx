@@ -1,21 +1,22 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { FileText, Pencil, Plus, Receipt } from "lucide-react";
+import { MessageCircle, Pencil, Phone, Plus, Receipt } from "lucide-react";
 import { buttonClass } from "@/components/Button";
 import { Card, KpiCard, KpiGrid } from "@/components/Card";
 import { DateText } from "@/components/DateText";
-import { EmptyState } from "@/components/EmptyState";
 import { MoneyText } from "@/components/MoneyText";
 import { StatusTag } from "@/components/StatusTag";
 import { ArchiveCustomer } from "@/components/staff/customers/ArchiveCustomer";
 import { AssetsSection } from "@/components/staff/customers/AssetsSection";
+import { CustomerDocs } from "@/components/staff/customers/CustomerDocs";
+import { CustomerTimeline } from "@/components/staff/customers/CustomerTimeline";
 import { IdentityField } from "@/components/staff/customers/IdentityField";
 import { PortalLinkCard } from "@/components/staff/customers/PortalLinkCard";
 import type { CustomerFile, Money, PortalLinkState, StaffViewer, StatementTotals } from "@/lib/queries/types";
 
-// The customer file (4.3), on the approved design: the ink header, the balance, their documents,
-// and their contact details. Policies and licenses (4.6, 4.9), follow-ups (6.x), WhatsApp buttons
-// (6.3) and the portal link (9.1) join it with their tasks.
+// The customer file (4.3), on the approved design: the ink header with the WhatsApp call and
+// message buttons, the balance, their documents (a card each, expired first), their contact
+// details, the timeline («سجل المتابعة»), and the portal link (9.1).
 
 const ID_TYPE: Record<string, string> = {
   national_id: "رقم الهوية",
@@ -29,6 +30,8 @@ const isZero = (m: Money) => /^-?0+(\.0+)?$/.test(m.amount);
 
 const heroButton =
   "inline-flex min-h-control items-center gap-2 rounded-control border border-ink-border px-4 font-medium text-on-ink hover:bg-ink-3";
+// The design's round WhatsApp buttons on the ink header.
+const heroIcon = "flex size-11 items-center justify-center rounded-control border border-ink-border text-ok-bg hover:bg-ink-3";
 
 export function CustomerFileView({
   customer,
@@ -45,6 +48,8 @@ export function CustomerFileView({
   const canPay = viewer.permissions.includes("finance");
   const canAddPolicy = canEdit && viewer.permissions.includes("policies");
   const canReveal = viewer.permissions.includes("sensitive");
+  // wa.me opens the WhatsApp chat: a message from there, or the call icon in it (D-22).
+  const wa = customer.whatsappPhone ? `https://wa.me/${customer.whatsappPhone.replace(/\D/g, "")}` : null;
 
   return (
     <>
@@ -68,6 +73,16 @@ export function CustomerFileView({
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">
+            {wa && (
+              <a href={wa} target="_blank" rel="noopener noreferrer" aria-label="مكالمة واتساب" title="مكالمة واتساب" className={heroIcon}>
+                <Phone className="size-5" aria-hidden="true" />
+              </a>
+            )}
+            {wa && customer.whatsappConsent && (
+              <a href={wa} target="_blank" rel="noopener noreferrer" aria-label="رسالة واتساب" title="رسالة واتساب" className={heroIcon}>
+                <MessageCircle className="size-5" aria-hidden="true" />
+              </a>
+            )}
             {canEdit && (
               <Link href={`/customers/${customer.id}/edit`} className={heroButton}>
                 <Pencil className="size-4" aria-hidden="true" />
@@ -134,13 +149,7 @@ export function CustomerFileView({
             <h2 id="docs-title" className="text-lg font-semibold text-ink">
               الوثائق والممتلكات
             </h2>
-            <Card padded={false}>
-              <EmptyState
-                icon={FileText}
-                title="البوالص والرخص بتطلع هون"
-                text="لما يجهز قسم البوالص والرخص، كل وثيقة إلها كرت هون، والمنتهي أول."
-              />
-            </Card>
+            <CustomerDocs customerId={customer.id} documents={customer.documents} canAddPolicy={canAddPolicy} />
             <AssetsSection
               customerId={customer.id}
               vehicles={customer.vehicles}
@@ -194,6 +203,11 @@ export function CustomerFileView({
                 <p className="whitespace-pre-line break-words">{customer.notes}</p>
               </Item>
             )}
+          </Card>
+
+          <Card className="flex flex-col gap-3.5">
+            <h2 className="text-lg font-semibold text-ink">سجل المتابعة</h2>
+            <CustomerTimeline items={customer.timeline} />
           </Card>
 
           <PortalLinkCard customerId={customer.id} link={portalLink} canRevoke={viewer.role === "owner"} />
