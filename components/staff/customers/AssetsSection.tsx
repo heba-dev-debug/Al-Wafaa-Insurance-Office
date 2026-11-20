@@ -10,19 +10,11 @@ import { FormActions, FormGrid } from "@/components/FormSection";
 import { Note } from "@/components/Note";
 import { archiveAsset, saveProperty, saveVehicle, type PropertyInput } from "@/lib/actions/assets";
 import type { Property, Vehicle } from "@/lib/queries/types";
+import { PROPERTY_KINDS } from "@/lib/property-kinds";
 
 // Vehicles and properties on the customer file (4.5): add, edit and archive, each written once
 // and pointed at by policies and licenses later (D-38).
 
-export const PROPERTY_KINDS: { value: PropertyInput["kind"]; label: string }[] = [
-  { value: "house", label: "منزل" },
-  { value: "apartment", label: "شقة" },
-  { value: "shop", label: "محل" },
-  { value: "building", label: "مبنى" },
-  { value: "land", label: "أرض" },
-  { value: "warehouse", label: "مخزن" },
-  { value: "other", label: "غيره" },
-];
 const kindLabel = (k: string) => PROPERTY_KINDS.find((p) => p.value === k)?.label ?? "عقار";
 
 type Editing = { kind: "vehicle"; vehicle?: Vehicle } | { kind: "property"; property?: Property } | null;
