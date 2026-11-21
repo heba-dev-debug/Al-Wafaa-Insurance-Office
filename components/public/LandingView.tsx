@@ -6,6 +6,10 @@ import {
   ChartColumn,
   CircleCheck,
   FileText,
+  MessageCircle,
+  Phone,
+  RefreshCw,
+  ShieldCheck,
   Users,
   Wallet,
   type LucideIcon,
@@ -13,8 +17,8 @@ import {
 import { BrandMark } from "@/components/BrandMark";
 import { Logo } from "@/components/Logo";
 
-// Public home page (D-45). Layout from the office's Lovable mock, colors from design/base.css.
-// The numbers and names in the preview are made up (D-32).
+// Public home page (D-45). Layout from the office's Lovable mock, in the white and gold look.
+// The numbers and names in the hero cards are made up (D-32).
 
 const STAFF_LOGIN = "/login";
 
@@ -139,100 +143,101 @@ function Hero() {
             </a>
           </div>
         </div>
-        <DashboardPreview />
+        <CardCollage />
       </div>
     </section>
   );
 }
 
-const PREVIEW_NAV = ["لوحة التحكم", "العملاء", "البوالص", "الذمم", "التنبيهات", "التقارير"];
+// The hero picture (21/11/2026): what the system does, as cards scattered over each other at
+// angles, and the office's mark large and faint behind them. Every name and number is made up (D-32).
+const card = "absolute rounded-[18px] border border-line bg-card px-4 py-3 shadow-float";
 
-const PREVIEW_KPIS = [
-  { value: "1,248", label: "عدد العملاء" },
-  { value: "864", label: "البوالص السارية" },
-  { value: "12", label: "قاربت على الانتهاء" },
-  { value: "₪18,450", label: "المستحقات" },
-];
-
-const PREVIEW_RENEWALS = [
-  { name: "أحمد سليم (مثال)", kind: "تأمين مركبة", status: "قرب موعد الانتهاء", tone: "bg-warn-bg text-warn" },
-  { name: "رنا خليل (مثال)", kind: "رخصة مركبة", status: "مستحق للتجديد", tone: "bg-info-bg text-info" },
-  { name: "محمود عودة (مثال)", kind: "تأمين عقار", status: "متأخر", tone: "bg-danger-bg text-danger" },
-];
-
-function DashboardPreview() {
+function CardCollage() {
   return (
-    <div className="relative" aria-label="معاينة لوحة التحكم ببيانات تجريبية">
-      <div className="overflow-hidden rounded-card border border-line bg-card shadow-float">
-        <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
-          <div className="flex gap-1.5">
-            <span className="size-2.5 rounded-pill bg-line" />
-            <span className="size-2.5 rounded-pill bg-line" />
-            <span className="size-2.5 rounded-pill bg-line" />
-          </div>
-          <span className="text-[11px] text-muted">لوحة التحكم — بيانات تجريبية</span>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-[120px_1fr]">
-          <aside className="hidden bg-ink p-3 sm:block">
-            {PREVIEW_NAV.map((item, i) => (
-              <div
-                key={item}
-                className={`mb-1 rounded-small px-2.5 py-1.5 text-[11px] ${
-                  i === 0 ? "bg-ink-3 font-semibold text-on-ink" : "text-nav-text"
-                }`}
-              >
-                {item}
-              </div>
-            ))}
-          </aside>
-          <div className="space-y-3 p-4">
-            <div className="grid grid-cols-2 gap-2.5">
-              {PREVIEW_KPIS.map((kpi) => (
-                <div key={kpi.label} className="rounded-control border border-line p-3">
-                  <div className="num text-end text-base font-bold text-heading">{kpi.value}</div>
-                  <div className="text-[11px] text-muted">{kpi.label}</div>
-                </div>
-              ))}
-            </div>
-            <div className="rounded-control border border-line">
-              <div className="border-b border-line px-3 py-2 text-xs font-semibold text-heading">
-                التجديدات القادمة
-              </div>
-              {PREVIEW_RENEWALS.map((row) => (
-                <div
-                  key={row.name}
-                  className="flex items-center justify-between border-b border-line-2 px-3 py-2 last:border-0"
-                >
-                  <div>
-                    <div className="text-xs font-medium">{row.name}</div>
-                    <div className="text-[11px] text-muted">{row.kind}</div>
-                  </div>
-                  <span
-                    className={`inline-flex items-center gap-1.5 rounded-pill px-2 py-0.5 text-[10px] font-medium ${row.tone}`}
-                  >
-                    <span className="size-1.5 rounded-pill bg-current" />
-                    {row.status}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+    <div className="relative mx-auto h-[440px] w-full max-w-[560px] sm:h-[500px]" aria-label="أمثلة من النظام ببيانات وهمية">
+      {/* The mark, large and faint, behind everything */}
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.09]">
+        <BrandMark size={340} className="max-w-[80%]" />
       </div>
 
-      <div className="absolute -bottom-16 -start-4 hidden w-60 rounded-card border border-line bg-card p-4 shadow-float sm:block">
-        <div className="flex items-center gap-2 text-xs font-semibold text-warn">
+      {/* Renewal reminder */}
+      <div className={`${card} top-[4%] start-[2%] w-[230px] -rotate-[5deg]`}>
+        <p className="flex items-center gap-1.5 text-xs font-medium text-warn">
           <BellRing className="size-4" aria-hidden="true" />
           تذكير بانتهاء وثيقة
+        </p>
+        <p className="mt-1.5 text-sm font-semibold text-heading">تأمين مركبة · أحمد سليم</p>
+        <p className="text-xs text-muted">بتنتهي خلال 5 أيام</p>
+      </div>
+
+      {/* This month's receipts */}
+      <div className={`${card} top-[0%] end-[0%] w-[210px] rotate-[4deg] border-gold/40`}>
+        <p className="text-xs text-muted">مقبوضات هذا الشهر</p>
+        <p className="num text-end text-[26px] font-semibold text-brand">₪33,200</p>
+        <div className="mt-1.5 flex h-9 items-end gap-1.5" dir="ltr" aria-hidden="true">
+          {[40, 55, 45, 70, 60, 92].map((h, i) => (
+            <span key={i} className={`flex-1 rounded-[3px] ${i === 5 ? "bg-gold" : i > 2 ? "bg-gold/50" : "bg-gold-soft"}`} style={{ height: `${h}%` }} />
+          ))}
         </div>
-        <p className="mt-2 text-sm font-medium">تأمين مركبة — أحمد سليم</p>
-        <p className="text-xs text-muted">ينتهي خلال 5 أيام</p>
       </div>
-      <div className="absolute -top-6 -end-3 hidden rounded-card bg-ink px-4 py-3 shadow-float sm:block">
-        <p className="text-[11px] text-on-ink-muted">مقبوضات هذا الشهر</p>
-        <p className="num text-end text-lg font-bold text-gold">₪33,200</p>
+
+      {/* WhatsApp message */}
+      <div className={`${card} top-[30%] start-0 w-[200px] rotate-[3deg] sm:start-[14%] sm:w-[240px]`}>
+        <p className="flex items-center gap-1.5 text-xs font-medium text-ok">
+          <MessageCircle className="size-4" aria-hidden="true" />
+          رسالة واتساب
+        </p>
+        <p className="mt-2 rounded-[12px] rounded-ss-[4px] bg-ok-bg px-3 py-2 text-xs leading-6 text-heading">
+          مرحبا رنا، تأمين بيتك بينتهي بعد 20 يوم.
+        </p>
+        <p className="mt-1 text-[11px] text-muted">انبعتت ✓✓</p>
       </div>
-      <div className="absolute end-10 -bottom-4 hidden shadow-soft items-center gap-1.5 rounded-pill bg-ok-bg px-3 py-1 text-xs font-medium text-ok lg:flex">
+
+      {/* Today's calls */}
+      <div className={`${card} top-[27%] end-0 w-[132px] -rotate-[6deg] border-gold/40 bg-gold-soft sm:end-[3%] sm:w-[150px]`}>
+        <p className="flex items-center gap-1.5 text-xs font-medium text-gold-text">
+          <Phone className="size-4" aria-hidden="true" />
+          شغل اليوم
+        </p>
+        <p className="num text-[30px] font-semibold leading-tight text-heading">5</p>
+        <p className="text-xs text-gold-text">عملاء بدهم اتصال</p>
+      </div>
+
+      {/* Payment recorded */}
+      <div className={`${card} top-[56%] end-[12%] hidden w-[200px] rotate-[2deg] sm:block`}>
+        <p className="flex items-center gap-1.5 text-xs font-medium text-ok">
+          <CircleCheck className="size-4" aria-hidden="true" />
+          دفعة انسجلت
+        </p>
+        <p className="num mt-1 text-end text-lg font-semibold text-heading">₪1,500</p>
+        <p className="text-xs text-muted">سند 1230 · دفتر 1، صفحة 5</p>
+      </div>
+
+      {/* Renewed */}
+      <div className={`${card} top-[60%] start-[0%] flex w-[220px] items-center gap-3 -rotate-[3deg]`}>
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-[12px] bg-gold-soft text-brand">
+          <RefreshCw className="size-[18px]" aria-hidden="true" />
+        </span>
+        <span>
+          <span className="block text-sm font-semibold text-heading">انجدّدت بوليصة</span>
+          <span className="block text-xs text-muted">يوسف قاسم · لحد 2027</span>
+        </span>
+      </div>
+
+      {/* Backup */}
+      <div className={`${card} bottom-[2%] start-[30%] flex w-[230px] items-center gap-3 rotate-[5deg]`}>
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-[12px] bg-gold-soft text-brand">
+          <ShieldCheck className="size-[18px]" aria-hidden="true" />
+        </span>
+        <span>
+          <span className="block text-sm font-semibold text-heading">نسخة احتياطية</span>
+          <span className="block text-xs text-muted">كل يوم، مشفّرة، ومجرّبة</span>
+        </span>
+      </div>
+
+      {/* Policy in force */}
+      <div className="absolute top-[84%] end-[4%] hidden -rotate-[4deg] items-center gap-1.5 rounded-pill bg-ok-bg px-3 py-1 text-xs font-medium text-ok shadow-soft sm:flex">
         <CircleCheck className="size-4" aria-hidden="true" />
         بوليصة سارية
       </div>
