@@ -1,8 +1,8 @@
 import { Suspense, type ReactNode } from "react";
 import type { Metadata } from "next";
-import { ShieldCheck } from "lucide-react";
 import { ConfirmView, OfficeWhatsapp } from "@/components/portal/ConfirmView";
 import { getConfirmation } from "@/lib/queries/confirm";
+import { BrandMark } from "@/components/BrandMark";
 
 // /r/[token]: the link at the end of every reminder (6.6, D-23). Public, phone first. Never
 // indexed, and no referrer, so the token doesn't leak to any site the page links to.
@@ -16,10 +16,8 @@ function Frame({ office, children }: { office: string; children: ReactNode }) {
   return (
     <div className="flex min-h-screen justify-center bg-ground">
       <div className="flex w-full max-w-[460px] flex-col">
-        <header className="flex items-center gap-3 bg-ink px-5 py-5 text-on-ink">
-          <span className="flex size-11 items-center justify-center rounded-[12px] bg-ink-2 text-gold">
-            <ShieldCheck className="size-[26px]" strokeWidth={1.7} aria-hidden="true" />
-          </span>
+        <header className="flex items-center gap-3 border-b border-line bg-ink px-5 py-5 text-on-ink">
+          <BrandMark size={44} className="shrink-0" />
           <span className="text-[17px] font-semibold">{office}</span>
         </header>
         <main className="flex-1 px-4 py-6">{children}</main>
@@ -51,7 +49,7 @@ async function Confirm({ params }: Pick<PageProps<"/r/[token]">, "params">) {
       <Frame office={c.office ?? "مكتب الوفاء للتأمين"}>
         <div className="flex flex-col gap-5">
           <div className="rounded-card border border-line bg-card px-4 py-6 text-center">
-            <p className="text-lg font-semibold text-ink">{c.state === "expired" ? "هاد الرابط انتهى" : "الرابط مش صحيح"}</p>
+            <p className="text-lg font-semibold text-heading">{c.state === "expired" ? "هاد الرابط انتهى" : "الرابط مش صحيح"}</p>
             <p className="mt-2 text-muted">
               {c.state === "expired"
                 ? "الروابط بتضل 30 يوم، أو لحد ما تتجدد الوثيقة. إذا بدك اشي، احكينا على واتساب."

@@ -26,7 +26,7 @@ export function PortalDocCard({ doc, children }: { doc: PortalDoc; children?: Re
     <article className={`rounded-card border bg-card px-4 py-3.5 ${s.tone === "danger" ? "border-danger/30" : "border-line"}`}>
       <div className="flex items-center gap-2">
         <Icon className={`size-5 shrink-0 ${iconColor}`} aria-hidden="true" />
-        <h3 className="min-w-0 flex-1 font-semibold text-ink">
+        <h3 className="min-w-0 flex-1 font-semibold text-heading">
           {doc.title}
           {doc.detail && (
             <>

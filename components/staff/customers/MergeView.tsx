@@ -94,7 +94,7 @@ export function MergeView({
           </div>
 
           <Card className="flex flex-col gap-3">
-            <h2 className="text-lg font-semibold text-ink">
+            <h2 className="text-lg font-semibold text-heading">
               شو رح ينتقل من <span className="num">{preview.merge.number}</span> لـ <span className="num">{preview.keep.number}</span>
             </h2>
             {moves.length === 0 ? (
@@ -144,7 +144,7 @@ function SideCard({ title, side, tone }: { title: string; side: MergeSide; tone:
   return (
     <Card className={`flex flex-col gap-1 ${tone === "keep" ? "border-ok" : "border-danger-border"}`}>
       <div className={`text-sm ${tone === "keep" ? "text-ok" : "text-danger"}`}>{title}</div>
-      <div className="text-lg font-semibold text-ink">{side.name}</div>
+      <div className="text-lg font-semibold text-heading">{side.name}</div>
       <Link href={`/customers/${side.id}`} target="_blank" className="num text-muted hover:underline">
         {side.number}
       </Link>

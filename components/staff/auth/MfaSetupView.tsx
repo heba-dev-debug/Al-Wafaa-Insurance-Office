@@ -55,12 +55,12 @@ export function MfaSetupView() {
 
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-[18px]">
-      <Link href="/login" className="inline-flex min-h-11 items-center gap-1.5 self-start text-[13.5px] font-medium text-ink-2 hover:underline">
+      <Link href="/login" className="inline-flex min-h-11 items-center gap-1.5 self-start text-[13.5px] font-medium text-heading-2 hover:underline">
         <ArrowRight className="size-4" aria-hidden="true" />
         رجوع لتسجيل الدخول
       </Link>
       <div>
-        <h1 className="text-xl font-semibold text-ink">فعّل التحقق بخطوتين</h1>
+        <h1 className="text-xl font-semibold text-heading">فعّل التحقق بخطوتين</h1>
         <p className="mt-1.5 text-[13.5px] text-muted">
           حساب المدير بيحتاج رمز من التلفون مع كلمة السر. بتعملها مرة وحدة بس.
         </p>
@@ -73,7 +73,7 @@ export function MfaSetupView() {
       )}
 
       {!loadError && (
-        <ol className="flex list-decimal flex-col gap-2 ps-5 text-[13.5px] text-ink-2">
+        <ol className="flex list-decimal flex-col gap-2 ps-5 text-[13.5px] text-heading-2">
           <li>نزّل تطبيق مصادقة على التلفون (Google Authenticator أو Microsoft Authenticator).</li>
           <li>من التطبيق اختار «إضافة» وبعدين «امسح رمز QR»، وامسح الصورة هون.</li>
           <li>اكتب الرمز اللي طلع بالتطبيق (6 أرقام).</li>
@@ -96,7 +96,7 @@ export function MfaSetupView() {
               type="button"
               onClick={() => setShowSecret((s) => !s)}
               aria-expanded={showSecret}
-              className="min-h-11 text-[13.5px] font-medium text-ink-2 underline-offset-4 hover:underline"
+              className="min-h-11 text-[13.5px] font-medium text-heading-2 underline-offset-4 hover:underline"
             >
               ما بقدر أمسح الصورة
             </button>
@@ -104,7 +104,7 @@ export function MfaSetupView() {
           {setup && showSecret && (
             <p className="text-center text-[13px] text-muted">
               اختار «إدخال مفتاح» بالتطبيق واكتب:
-              <span dir="ltr" className="num mt-1 block font-semibold tracking-wider break-all text-ink select-all">
+              <span dir="ltr" className="num mt-1 block font-semibold tracking-wider break-all text-heading select-all">
                 {setup.secret}
               </span>
             </p>

@@ -65,7 +65,7 @@ export function CustomerDocs({ customerId, documents, canAddPolicy }: { customer
               </span>
               <div className="min-w-0 flex-[1_1_220px]">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <h3 className="text-base font-semibold text-ink">
+                  <h3 className="text-base font-semibold text-heading">
                     {d.title}
                     {d.detail && (
                       <>

@@ -68,7 +68,7 @@ export function ReminderSettingsForm({ settings }: { settings: ReminderSettings 
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-6">
       <section className="rounded-card border border-line bg-card px-[22px] py-5">
-        <h2 className="text-lg font-semibold text-ink">مواعيد التنبيه</h2>
+        <h2 className="text-lg font-semibold text-heading">مواعيد التنبيه</h2>
         <p className="mt-1 mb-4 text-[13.5px] text-muted">للبوالص والرخص. كل خطوة بتعمل رسالة جاهزة للعميل بـ «شغل اليوم».</p>
         <ul className="flex flex-col divide-y divide-line-2">
           {steps.map((s, i) => {
@@ -76,7 +76,7 @@ export function ReminderSettingsForm({ settings }: { settings: ReminderSettings 
             return (
               <li key={s.key} className="flex flex-wrap items-center gap-3.5 py-3">
                 <StatusTag tone={t.danger ? "danger" : "info"}>{t.when}</StatusTag>
-                <span className="min-w-0 flex-1 text-ink-2">{t.what}</span>
+                <span className="min-w-0 flex-1 text-heading-2">{t.what}</span>
                 <CheckboxField
                   label={s.enabled ? "شغّال" : "موقوف"}
                   checked={s.enabled}
@@ -87,7 +87,7 @@ export function ReminderSettingsForm({ settings }: { settings: ReminderSettings 
           })}
           <li className="flex flex-wrap items-center gap-3.5 py-3">
             <StatusTag tone="danger">بعد الانتهاء</StatusTag>
-            <span className="flex min-w-0 flex-1 flex-wrap items-center gap-2 text-ink-2">
+            <span className="flex min-w-0 flex-1 flex-wrap items-center gap-2 text-heading-2">
               كل
               <input
                 aria-label="كل كم يوم"
@@ -154,14 +154,14 @@ export function ReminderSettingsForm({ settings }: { settings: ReminderSettings 
       </section>
 
       <section className="rounded-card border border-line bg-card px-[22px] py-5">
-        <h2 className="mb-4 text-lg font-semibold text-ink">قنوات الإرسال</h2>
+        <h2 className="mb-4 text-lg font-semibold text-heading">قنوات الإرسال</h2>
         <ul className="flex flex-col gap-4">
           <li className="flex items-center gap-3.5">
             <span className="flex size-10 items-center justify-center rounded-control bg-ok-bg text-ok">
               <MessageCircle className="size-5" aria-hidden="true" />
             </span>
             <div className="min-w-0 flex-1">
-              <div className="font-medium text-ink">واتساب من تلفون الموظف</div>
+              <div className="font-medium text-heading">واتساب من تلفون الموظف</div>
               <div className="text-[13.5px] text-muted">رسائل ومكالمات بكبسة، والرسالة مكتوبة جاهزة. ببلاش مهما كان العدد.</div>
             </div>
             <StatusTag tone="ok">شغّال</StatusTag>
@@ -171,7 +171,7 @@ export function ReminderSettingsForm({ settings }: { settings: ReminderSettings 
               <MessageSquareOff className="size-5" aria-hidden="true" />
             </span>
             <div className="min-w-0 flex-1">
-              <div className="font-medium text-ink">رسائل نصية SMS</div>
+              <div className="font-medium text-heading">رسائل نصية SMS</div>
               <div className="text-[13.5px] text-muted">جاهزة بالنظام، وبتتفعّل لاحقًا وقت ما بدكم.</div>
             </div>
             <StatusTag tone="neutral">معطّلة حاليًا</StatusTag>

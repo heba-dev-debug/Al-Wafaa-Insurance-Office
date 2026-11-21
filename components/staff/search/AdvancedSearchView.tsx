@@ -39,7 +39,7 @@ const policyColumns: Column<Row>[] = [
     key: "number",
     header: "البوليصة",
     cell: (r) => (
-      <Link href={`/policies/${s(r.id)}`} className="num font-medium text-ink hover:underline">
+      <Link href={`/policies/${s(r.id)}`} className="num font-medium text-heading hover:underline">
         {s(r.number)}
       </Link>
     ),
@@ -49,7 +49,7 @@ const policyColumns: Column<Row>[] = [
     header: "العميل",
     cell: (r) => (
       <>
-        <Link href={`/customers/${s(r.customer_id)}`} className="text-ink hover:underline">
+        <Link href={`/customers/${s(r.customer_id)}`} className="text-heading hover:underline">
           {s(r.customer)}
         </Link>
         <div className="num text-start text-[12.5px] text-muted">{s(r.customer_number)}</div>
@@ -77,7 +77,7 @@ const paymentColumns: Column<Row>[] = [
     key: "number",
     header: "الدفعة",
     cell: (r) => (
-      <Link href={`/finance/payments/${s(r.id)}`} className="num font-medium text-ink hover:underline">
+      <Link href={`/finance/payments/${s(r.id)}`} className="num font-medium text-heading hover:underline">
         {s(r.number)}
       </Link>
     ),
@@ -87,7 +87,7 @@ const paymentColumns: Column<Row>[] = [
     key: "customer",
     header: "العميل",
     cell: (r) => (
-      <Link href={`/customers/${s(r.customer_id)}`} className="text-ink hover:underline">
+      <Link href={`/customers/${s(r.customer_id)}`} className="text-heading hover:underline">
         {s(r.customer)}
       </Link>
     ),
@@ -220,7 +220,7 @@ export function AdvancedSearchView({
       {searched && (
         <Card padded={false}>
           <div className="flex flex-wrap items-center justify-between gap-3 px-[22px] pt-[18px] pb-3">
-            <h2 className="font-semibold text-ink">
+            <h2 className="font-semibold text-heading">
               <span className="num">{formatCount(data.total)}</span> نتيجة
             </h2>
             {Object.entries(totals).map(([cur, amount]) => (

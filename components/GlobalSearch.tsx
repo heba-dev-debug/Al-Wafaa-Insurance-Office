@@ -91,7 +91,7 @@ export function GlobalSearch() {
 
   return (
     <div ref={box} className="relative min-w-0 flex-1">
-      <label className="flex min-h-[46px] items-center gap-2.5 rounded-[12px] border border-search-border bg-card px-3.5 text-muted focus-within:border-ink-2">
+      <label className="flex min-h-[46px] items-center gap-2.5 rounded-[12px] border border-search-border bg-card px-3.5 text-muted focus-within:border-brand">
         {pending ? (
           <LoaderCircle className="size-5 shrink-0 animate-spin motion-reduce:animate-none" aria-hidden="true" />
         ) : (
@@ -149,7 +149,7 @@ export function GlobalSearch() {
                         }}
                         className={`cursor-pointer px-4 py-2 ${i === active ? "bg-table-head" : ""}`}
                       >
-                        <div className="font-medium text-ink">
+                        <div className="font-medium text-heading">
                           <bdi>{r.title}</bdi>
                         </div>
                         {r.subtitle && (
@@ -172,7 +172,7 @@ export function GlobalSearch() {
                 setOpen(false);
                 router.push("/search");
               }}
-              className="text-sm text-ink-2 underline"
+              className="text-sm text-heading-2 underline"
             >
               البحث المتقدم: أكثر من معيار مع بعض
             </a>

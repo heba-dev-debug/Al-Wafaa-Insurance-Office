@@ -64,7 +64,7 @@ export function FileDrop({
           add(e.dataTransfer.files);
         }}
         className={`flex flex-col items-center gap-3 rounded-[12px] border border-dashed px-4 py-6 text-center transition-colors ${
-          dragging ? "border-ink bg-note-info-bg" : "border-field-border bg-table-head"
+          dragging ? "border-brand bg-note-info-bg" : "border-field-border bg-table-head"
         }`}
       >
         {working ? (
@@ -167,7 +167,7 @@ function FileRow({ file, onRemove }: { file: File; onRemove: () => void }) {
         // eslint-disable-next-line @next/next/no-img-element -- a local preview of a picked file
         <img src={url} alt="" className="size-11 shrink-0 rounded-small object-cover" />
       ) : (
-        <span className="flex size-11 shrink-0 items-center justify-center rounded-small bg-note-info-bg text-ink-2">
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-small bg-note-info-bg text-heading-2">
           <FileText className="size-5" aria-hidden="true" />
         </span>
       )}

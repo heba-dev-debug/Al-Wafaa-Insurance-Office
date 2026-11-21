@@ -43,7 +43,7 @@ export function UndoToast({
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className="fixed inset-x-4 bottom-24 z-50 mx-auto flex max-w-md items-center gap-3 overflow-hidden rounded-[12px] bg-ink py-3 ps-4 pe-2 text-on-ink shadow-float md:bottom-6"
+      className="fixed inset-x-4 bottom-24 z-50 mx-auto flex max-w-md items-center gap-3 overflow-hidden rounded-[12px] bg-heading py-3 ps-4 pe-2 text-white shadow-float md:bottom-6"
     >
       <CircleCheck className="size-5 shrink-0 text-gold" strokeWidth={1.7} aria-hidden="true" />
       <span className="flex-1 text-base">{message}</span>

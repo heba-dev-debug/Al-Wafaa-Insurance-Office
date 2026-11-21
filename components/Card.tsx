@@ -18,7 +18,7 @@ export function Card({
 export function CardHeader({ title, children }: { title: ReactNode; children?: ReactNode }) {
   return (
     <div className="flex flex-wrap items-center gap-3 px-[22px] pt-[18px] pb-3.5">
-      <h2 className="flex-1 text-lg font-semibold text-ink">{title}</h2>
+      <h2 className="flex-1 text-lg font-semibold text-heading">{title}</h2>
       {children}
     </div>
   );
@@ -44,11 +44,11 @@ export function KpiCard({
   return (
     <div
       className={`min-w-0 rounded-card border px-4 py-3.5 sm:px-[22px] sm:py-5 ${
-        dark ? "border-ink bg-ink text-on-ink" : "border-line bg-card"
+        dark ? "border-gold bg-ink text-on-ink" : "border-line bg-card"
       }`}
     >
       <div className={`text-base ${dark ? "text-on-ink-muted" : "text-muted"}`}>{label}</div>
-      <div className={`mt-1.5 text-[22px] font-semibold sm:text-kpi ${dark ? "text-gold" : "text-ink"}`}>
+      <div className={`mt-1.5 text-[22px] font-semibold sm:text-kpi ${dark ? "text-gold" : "text-heading"}`}>
         <span className="num">{value}</span>
       </div>
       {sub && <div className={`mt-1 text-xs sm:text-sm ${subColor}`}>{sub}</div>}

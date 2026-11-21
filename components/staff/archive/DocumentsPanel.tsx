@@ -79,7 +79,7 @@ export function DocumentsPanel({
 
   return (
     <div className="space-y-4">
-      <h2 className="text-lg font-semibold text-ink">{title}</h2>
+      <h2 className="text-lg font-semibold text-heading">{title}</h2>
 
       {documents.length === 0 ? (
         <p className="text-muted">ما في ملفات مرفقة.</p>
@@ -90,11 +90,11 @@ export function DocumentsPanel({
             return (
               <li key={d.id} className="flex flex-col gap-3 rounded-[12px] border border-line bg-card p-3">
                 <div className="flex items-start gap-3">
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-small bg-note-info-bg text-ink-2">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-small bg-note-info-bg text-heading-2">
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span dir="auto" className="block truncate text-start text-sm font-medium text-ink" title={d.fileName}>
+                    <span dir="auto" className="block truncate text-start text-sm font-medium text-heading" title={d.fileName}>
                       {d.fileName}
                     </span>
                     <span className="block text-[12.5px] text-muted">

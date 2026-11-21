@@ -32,7 +32,7 @@ const COLUMNS: Column<CustomerRow>[] = [
     sortKey: "name",
     cell: (c) => (
       <>
-        <Link href={`/customers/${c.id}`} className="font-medium text-ink hover:underline">
+        <Link href={`/customers/${c.id}`} className="font-medium text-heading hover:underline">
           {c.name}
         </Link>
         <div className="num text-start text-[12.5px] text-muted">{c.number}</div>

@@ -6,11 +6,11 @@ import {
   ChartColumn,
   CircleCheck,
   FileText,
-  ShieldCheck,
   Users,
   Wallet,
   type LucideIcon,
 } from "lucide-react";
+import { BrandMark } from "@/components/BrandMark";
 import { Logo } from "@/components/Logo";
 
 // Public home page (D-45). Layout from the office's Lovable mock, colors from design/base.css.
@@ -86,7 +86,7 @@ function Header() {
         <Logo />
         <nav className="hidden items-center gap-7 text-sm text-muted md:flex">
           {NAV.map((item) => (
-            <a key={item.href} href={item.href} className="transition-colors hover:text-ink">
+            <a key={item.href} href={item.href} className="transition-colors hover:text-heading">
               {item.label}
             </a>
           ))}
@@ -94,7 +94,7 @@ function Header() {
         <div className="flex items-center gap-4">
           <Link
             href={STAFF_LOGIN}
-            className={`${buttonBase} h-control-sm bg-ink px-3.5 text-sm text-on-ink shadow-soft hover:bg-ink-2`}
+            className={`${buttonBase} h-control-sm bg-brand px-3.5 text-sm text-on-brand shadow-soft hover:bg-brand-hover`}
           >
             دخول الموظفين
           </Link>
@@ -114,7 +114,7 @@ function Hero() {
             <span className="size-1.5 rounded-pill bg-gold" />
             إدارة التأمين — بطريقة أكثر تنظيمًا
           </span>
-          <h1 className="mt-6 text-4xl font-bold leading-[1.25] tracking-tight text-ink md:text-[3.25rem]">
+          <h1 className="mt-6 text-4xl font-bold leading-[1.25] tracking-tight text-heading md:text-[3.25rem]">
             كل أعمال التأمين
             <br />
             <span className="text-gold-text">في مكان واحد.</span>
@@ -126,14 +126,14 @@ function Hero() {
           <div className="mt-9 flex flex-wrap gap-3">
             <Link
               href={STAFF_LOGIN}
-              className={`${buttonBase} h-control bg-ink px-6 text-md text-on-ink shadow-soft hover:bg-ink-2`}
+              className={`${buttonBase} h-control bg-brand px-6 text-md text-on-brand shadow-soft hover:bg-brand-hover`}
             >
               دخول الموظفين
               <ArrowLeft className="size-4" aria-hidden="true" />
             </Link>
             <a
               href="#features"
-              className={`${buttonBase} h-control border border-field-border bg-card px-6 text-md text-ink hover:bg-table-head`}
+              className={`${buttonBase} h-control border border-field-border bg-card px-6 text-md text-heading hover:bg-table-head`}
             >
               استكشف النظام
             </a>
@@ -189,13 +189,13 @@ function DashboardPreview() {
             <div className="grid grid-cols-2 gap-2.5">
               {PREVIEW_KPIS.map((kpi) => (
                 <div key={kpi.label} className="rounded-control border border-line p-3">
-                  <div className="num text-end text-base font-bold text-ink">{kpi.value}</div>
+                  <div className="num text-end text-base font-bold text-heading">{kpi.value}</div>
                   <div className="text-[11px] text-muted">{kpi.label}</div>
                 </div>
               ))}
             </div>
             <div className="rounded-control border border-line">
-              <div className="border-b border-line px-3 py-2 text-xs font-semibold text-ink">
+              <div className="border-b border-line px-3 py-2 text-xs font-semibold text-heading">
                 التجديدات القادمة
               </div>
               {PREVIEW_RENEWALS.map((row) => (
@@ -244,7 +244,7 @@ function SectionHeading({ eyebrow, title }: { eyebrow: string; title: string }) 
   return (
     <>
       <p className="text-sm font-medium text-gold-text">{eyebrow}</p>
-      <h2 className="mt-2 max-w-lg text-3xl font-bold text-ink">{title}</h2>
+      <h2 className="mt-2 max-w-lg text-3xl font-bold text-heading">{title}</h2>
     </>
   );
 }
@@ -257,10 +257,10 @@ function Features() {
         <div className="mt-12 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map(({ icon: Icon, title, text }) => (
             <div key={title} className="bg-card p-7 transition-colors hover:bg-table-head">
-              <div className="flex size-9 items-center justify-center rounded-small bg-info-bg text-ink-3">
+              <div className="flex size-9 items-center justify-center rounded-small bg-info-bg text-heading-2">
                 <Icon className="size-4" aria-hidden="true" />
               </div>
-              <h3 className="mt-5 font-semibold text-ink">{title}</h3>
+              <h3 className="mt-5 font-semibold text-heading">{title}</h3>
               <p className="mt-2 text-sm leading-7 text-muted">{text}</p>
             </div>
           ))}
@@ -285,7 +285,7 @@ function HowItWorks() {
                 <span className="absolute top-5 hidden h-px w-[calc(100%-3.5rem)] bg-line md:start-14 md:block" />
               )}
               <div>
-                <h3 className="font-semibold text-ink">{step.title}</h3>
+                <h3 className="font-semibold text-heading">{step.title}</h3>
                 <p className="mt-1 text-sm text-muted">{step.text}</p>
               </div>
             </li>
@@ -299,13 +299,13 @@ function HowItWorks() {
 function CallToAction() {
   return (
     <section className="px-4 pb-20 sm:px-5">
-      <div className="mx-auto max-w-6xl rounded-[24px] bg-ink px-6 py-14 text-center text-on-ink sm:px-8">
-        <ShieldCheck className="mx-auto mb-4 size-8 text-gold" aria-hidden="true" />
+      <div className="mx-auto max-w-6xl rounded-[24px] border border-gold/30 bg-gold-soft px-6 py-14 text-center text-on-ink sm:px-8">
+        <BrandMark size={48} className="mx-auto mb-4" />
         <h2 className="text-3xl font-bold">ابدأ بتنظيم أعمال مكتبك اليوم.</h2>
         <p className="mt-3 text-on-ink-muted">كل التفاصيل المهمة، واضحة أمامك وفي مكان واحد.</p>
         <Link
           href={STAFF_LOGIN}
-          className={`${buttonBase} mt-8 h-control bg-gold px-6 text-md text-ink hover:bg-gold/90`}
+          className={`${buttonBase} mt-8 h-control bg-brand px-6 text-md text-on-brand hover:bg-brand-hover`}
         >
           دخول الموظفين
         </Link>
@@ -321,11 +321,11 @@ function Footer() {
         <Logo />
         <nav className="flex flex-wrap gap-6 text-sm text-muted">
           {NAV.map((item) => (
-            <a key={item.href} href={item.href} className="hover:text-ink">
+            <a key={item.href} href={item.href} className="hover:text-heading">
               {item.label}
             </a>
           ))}
-          <Link href={STAFF_LOGIN} className="hover:text-ink">
+          <Link href={STAFF_LOGIN} className="hover:text-heading">
             دخول الموظفين
           </Link>
         </nav>

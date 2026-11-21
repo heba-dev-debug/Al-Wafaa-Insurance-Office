@@ -53,7 +53,7 @@ export function LoginView({ notice = null }: { notice?: LoginNotice }) {
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-[18px]">
       <div>
-        <h1 className="text-xl font-semibold text-ink">تسجيل الدخول</h1>
+        <h1 className="text-xl font-semibold text-heading">تسجيل الدخول</h1>
         <p className="mt-1.5 text-[13.5px] text-muted">أهلًا وسهلًا، الدخول بحساب الموظف.</p>
       </div>
 
@@ -112,7 +112,7 @@ export function LoginView({ notice = null }: { notice?: LoginNotice }) {
               onClick={() => setShowPassword((s) => !s)}
               aria-label={showPassword ? "إخفاء كلمة السر" : "إظهار كلمة السر"}
               aria-pressed={showPassword}
-              className="absolute inset-y-0 end-0 flex w-11 items-center justify-center rounded-control text-muted hover:text-ink"
+              className="absolute inset-y-0 end-0 flex w-11 items-center justify-center rounded-control text-muted hover:text-heading"
             >
               {showPassword ? <Eye className="size-5" aria-hidden="true" /> : <EyeOff className="size-5" aria-hidden="true" />}
             </button>
@@ -127,7 +127,7 @@ export function LoginView({ notice = null }: { notice?: LoginNotice }) {
           onClick={() => setForgotOpen((o) => !o)}
           aria-expanded={forgotOpen}
           aria-controls="forgot-help"
-          className="min-h-11 font-medium text-ink-2 underline-offset-4 hover:underline"
+          className="min-h-11 font-medium text-heading-2 underline-offset-4 hover:underline"
         >
           نسيت كلمة السر؟
         </button>

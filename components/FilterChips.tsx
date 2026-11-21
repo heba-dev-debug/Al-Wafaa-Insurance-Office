@@ -36,7 +36,7 @@ export function FilterChips({
             scroll={false}
             aria-current={on ? "true" : undefined}
             className={`inline-flex min-h-control-sm items-center gap-1.5 rounded-small border px-3 text-sm font-medium transition-colors ${
-              on ? "border-ink bg-ink text-on-ink" : "border-field-border bg-card text-text hover:bg-table-head"
+              on ? "border-brand bg-brand text-on-brand" : "border-field-border bg-card text-text hover:bg-table-head"
             }`}
           >
             {option.label}

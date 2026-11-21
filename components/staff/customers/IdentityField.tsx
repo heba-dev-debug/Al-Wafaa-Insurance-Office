@@ -55,7 +55,7 @@ export function IdentityField({
               type="button"
               onClick={() => setNumber(null)}
               aria-label={`إخفاء ${label}`}
-              className="flex size-9 items-center justify-center rounded-small text-ink-2 hover:bg-table-head"
+              className="flex size-9 items-center justify-center rounded-small text-heading-2 hover:bg-table-head"
             >
               <Eye className="size-[18px]" aria-hidden="true" />
             </button>
@@ -65,7 +65,7 @@ export function IdentityField({
               onClick={reveal}
               disabled={pending}
               aria-label={`إظهار ${label}`}
-              className="flex size-9 items-center justify-center rounded-small text-ink-2 hover:bg-table-head"
+              className="flex size-9 items-center justify-center rounded-small text-heading-2 hover:bg-table-head"
             >
               {pending ? (
                 <LoaderCircle className="size-[18px] animate-spin motion-reduce:animate-none" aria-hidden="true" />

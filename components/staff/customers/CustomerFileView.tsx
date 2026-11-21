@@ -31,7 +31,7 @@ const isZero = (m: Money) => /^-?0+(\.0+)?$/.test(m.amount);
 const heroButton =
   "inline-flex min-h-control items-center gap-2 rounded-control border border-ink-border px-4 font-medium text-on-ink hover:bg-ink-3";
 // The design's round WhatsApp buttons on the ink header.
-const heroIcon = "flex size-11 items-center justify-center rounded-control border border-ink-border text-ok-bg hover:bg-ink-3";
+const heroIcon = "flex size-11 items-center justify-center rounded-control border border-ink-border text-ok hover:bg-ink-3";
 
 export function CustomerFileView({
   customer,
@@ -54,7 +54,7 @@ export function CustomerFileView({
   return (
     <>
       {/* Header */}
-      <section className="rounded-[20px] bg-ink px-5 pt-6 pb-6 text-on-ink sm:px-7">
+      <section className="rounded-[20px] border border-line bg-ink px-5 pt-6 pb-6 text-on-ink sm:px-7">
         <nav aria-label="مسار الصفحة" className="text-[13.5px] text-on-ink-faint">
           <Link href="/customers" className="text-nav-text hover:underline">
             العملاء
@@ -98,7 +98,7 @@ export function CustomerFileView({
             {canAddPolicy && (
               <Link
                 href={`/policies/new?customer=${customer.id}`}
-                className="inline-flex min-h-control items-center gap-2 rounded-control bg-gold px-4 font-medium text-ink hover:bg-gold/90"
+                className="inline-flex min-h-control items-center gap-2 rounded-control bg-gold px-4 font-medium text-heading hover:bg-gold/90"
               >
                 <Plus className="size-4" aria-hidden="true" />
                 بوليصة جديدة
@@ -138,7 +138,7 @@ export function CustomerFileView({
                   </KpiGrid>
                 ))
               )}
-              <Link href={`/finance/statement/${customer.id}`} className="self-start font-medium text-ink-2 hover:underline">
+              <Link href={`/finance/statement/${customer.id}`} className="self-start font-medium text-heading-2 hover:underline">
                 كشف الحساب الكامل: كل الحركات من البداية ←
               </Link>
             </section>
@@ -146,7 +146,7 @@ export function CustomerFileView({
 
           {/* Their documents */}
           <section aria-labelledby="docs-title" className="flex flex-col gap-4">
-            <h2 id="docs-title" className="text-lg font-semibold text-ink">
+            <h2 id="docs-title" className="text-lg font-semibold text-heading">
               الوثائق والممتلكات
             </h2>
             <CustomerDocs customerId={customer.id} documents={customer.documents} canAddPolicy={canAddPolicy} />
@@ -162,7 +162,7 @@ export function CustomerFileView({
         {/* Contact */}
         <aside className="flex min-w-0 flex-[1_1_300px] flex-col gap-6">
           <Card className="flex flex-col gap-3.5">
-            <h2 className="text-lg font-semibold text-ink">بيانات التواصل</h2>
+            <h2 className="text-lg font-semibold text-heading">بيانات التواصل</h2>
             {customer.phones.map((p, i) => (
               <Item key={p.number} label={i === 0 ? "الهاتف" : p.label ? `هاتف إضافي (${p.label})` : "هاتف إضافي"}>
                 <a href={`tel:${p.number}`} className="num hover:underline">
@@ -206,7 +206,7 @@ export function CustomerFileView({
           </Card>
 
           <Card className="flex flex-col gap-3.5">
-            <h2 className="text-lg font-semibold text-ink">سجل المتابعة</h2>
+            <h2 className="text-lg font-semibold text-heading">سجل المتابعة</h2>
             <CustomerTimeline items={customer.timeline} />
           </Card>
 

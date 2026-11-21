@@ -197,7 +197,7 @@ export function StatementView({
         </CardHeader>
 
         <details className="border-b border-line px-[22px] pb-4 print:hidden" open={filtered}>
-          <summary className="cursor-pointer py-1 text-sm text-ink">فلاتر أكثر: الفترة وطريقة الدفع</summary>
+          <summary className="cursor-pointer py-1 text-sm text-heading">فلاتر أكثر: الفترة وطريقة الدفع</summary>
           <Form action={path} className="mt-3 flex flex-wrap items-end gap-3">
             {kind !== "all" && <input type="hidden" name="kind" value={kind} />}
             <label className="flex flex-col gap-1 text-sm">

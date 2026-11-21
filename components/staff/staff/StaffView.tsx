@@ -40,11 +40,11 @@ function StaffTable({ staff, myId }: { staff: StaffMember[]; myId: string }) {
             <tr key={s.id} className="border-b border-line last:border-0">
               <td className="px-[22px] py-3">
                 <div className="flex items-center gap-2.5">
-                  <span className="flex size-[34px] shrink-0 items-center justify-center rounded-full bg-ink font-semibold text-gold" aria-hidden="true">
+                  <span className="flex size-[34px] shrink-0 items-center justify-center rounded-full bg-gold-soft font-semibold text-gold-text" aria-hidden="true">
                     {s.name.trim().charAt(0)}
                   </span>
                   <span className="min-w-0">
-                    <span className="block font-semibold text-ink">
+                    <span className="block font-semibold text-heading">
                       {s.name}
                       {s.id === myId && <span className="ms-1.5 text-sm font-normal text-muted">(أنا)</span>}
                     </span>

@@ -43,7 +43,7 @@ async function PrintReport({ params, searchParams }: Pick<PageProps<"/print/repo
   const totals = Object.entries(first.totals);
 
   return (
-    <div className="mx-auto w-full max-w-[1100px] bg-white p-6 text-[12px] text-ink print:p-0">
+    <div className="mx-auto w-full max-w-[1100px] bg-white p-6 text-[12px] text-heading print:p-0">
       <style>{"@page { size: A4 landscape; margin: 12mm; } @media print { body { background: white; } }"}</style>
       <header className="mb-4 flex items-start justify-between gap-4 border-b border-line pb-3">
         <div>

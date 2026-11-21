@@ -1,9 +1,9 @@
 import { Suspense, type ReactNode } from "react";
 import type { Metadata } from "next";
-import { ShieldCheck } from "lucide-react";
 import { OfficeWhatsapp } from "@/components/portal/ConfirmView";
 import { PortalView } from "@/components/portal/PortalView";
 import { openPortal } from "@/lib/queries/portal";
+import { BrandMark } from "@/components/BrandMark";
 
 // /c/[token]: the customer's own link (9.1, D-27). Public, phone first, never indexed, and no
 // referrer, so the token doesn't leak. Every open is counted (portal_open); the page is PortalView (9.2).
@@ -17,10 +17,8 @@ function Frame({ office, children }: { office: string; children: ReactNode }) {
   return (
     <div className="flex min-h-screen justify-center bg-ground">
       <div className="flex w-full max-w-[460px] flex-col">
-        <header className="flex items-center gap-3 bg-ink px-5 py-5 text-on-ink">
-          <span className="flex size-11 items-center justify-center rounded-[12px] bg-ink-2 text-gold">
-            <ShieldCheck className="size-[26px]" strokeWidth={1.7} aria-hidden="true" />
-          </span>
+        <header className="flex items-center gap-3 border-b border-line bg-ink px-5 py-5 text-on-ink">
+          <BrandMark size={44} className="shrink-0" />
           <span className="text-[17px] font-semibold">{office}</span>
         </header>
         <main className="flex-1 px-4 py-6">{children}</main>
@@ -52,7 +50,7 @@ async function Portal({ params }: Pick<PageProps<"/c/[token]">, "params">) {
       <Frame office={p.office ?? "مكتب الوفاء للتأمين"}>
         <div className="flex flex-col gap-5">
           <div className="rounded-card border border-line bg-card px-4 py-6 text-center">
-            <p className="text-lg font-semibold text-ink">الرابط مش شغّال</p>
+            <p className="text-lg font-semibold text-heading">الرابط مش شغّال</p>
             <p className="mt-2 text-muted">ممكن يكون في رابط أجدد إلك، أو انلغى. تواصل مع المكتب على واتساب وببعتولك رابط جديد.</p>
           </div>
           <OfficeWhatsapp phone={p.officeWhatsapp} />

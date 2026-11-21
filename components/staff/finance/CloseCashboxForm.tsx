@@ -60,7 +60,7 @@ export function CloseCashboxForm({ date, received }: { date: string; received: (
         setConfirming(true);
       }}
     >
-      <h3 className="font-semibold text-ink">إغلاق اليوم: شو بإيدك؟</h3>
+      <h3 className="font-semibold text-heading">إغلاق اليوم: شو بإيدك؟</h3>
       <div className="grid gap-4 sm:grid-cols-2">
         {rows.map((r) => (
           <MoneyField

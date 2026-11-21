@@ -68,7 +68,7 @@ export function PoliciesView({
       key: "number",
       header: "البوليصة",
       cell: (p) => (
-        <Link href={`/policies/${p.id}`} className="num font-medium text-ink hover:underline">
+        <Link href={`/policies/${p.id}`} className="num font-medium text-heading hover:underline">
           {p.number}
         </Link>
       ),
@@ -79,7 +79,7 @@ export function PoliciesView({
       sortKey: "customer",
       cell: (p) => (
         <>
-          <Link href={`/customers/${p.customer.id}`} className="font-medium text-ink hover:underline">
+          <Link href={`/customers/${p.customer.id}`} className="font-medium text-heading hover:underline">
             {p.customer.name}
           </Link>
           <div className="num text-start text-[12.5px] text-muted">{p.customer.number}</div>
@@ -173,7 +173,7 @@ export function PoliciesView({
         </div>
 
         <details open={moreFilters} className="border-y border-line-2 px-[22px]">
-          <summary className="cursor-pointer list-none py-3 font-medium text-ink-2 [&::-webkit-details-marker]:hidden">
+          <summary className="cursor-pointer list-none py-3 font-medium text-heading-2 [&::-webkit-details-marker]:hidden">
             فلاتر أكثر: النوع، الشركة، تاريخ الانتهاء
           </summary>
           <Form action={PATH} className="flex flex-col gap-3 pb-4">

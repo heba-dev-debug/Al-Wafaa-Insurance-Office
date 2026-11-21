@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { KeyRound, ShieldCheck } from "lucide-react";
+import { KeyRound } from "lucide-react";
+import { BrandMark } from "@/components/BrandMark";
 
 // The sign-in frame from the design: the ink panel with the brand on one side, the form on the other.
 export function AuthLayout({ children }: { children: ReactNode }) {
@@ -7,9 +8,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen flex-wrap">
       <div className="flex flex-[1_1_420px] flex-col justify-between gap-10 bg-ink px-6 py-8 text-on-ink sm:p-14">
         <div className="flex items-center gap-3">
-          <span className="flex size-11 items-center justify-center rounded-[12px] bg-ink-2 text-gold">
-            <ShieldCheck className="size-[26px]" strokeWidth={1.7} aria-hidden="true" />
-          </span>
+          <BrandMark size={44} className="shrink-0" />
           <span>
             <span className="block text-[19px] font-bold">مكتب الوفاء</span>
             <span className="block text-sm text-on-ink-faint">للتأمين</span>

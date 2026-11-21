@@ -20,13 +20,13 @@ function Stat({ label, value, href, sub, tone }: { label: string; value: ReactNo
   return (
     <Link
       href={href}
-      className="group flex min-w-0 flex-col rounded-card border border-line bg-card px-4 py-3.5 hover:border-ink-2 sm:px-[22px] sm:py-5"
+      className="group flex min-w-0 flex-col rounded-card border border-line bg-card px-4 py-3.5 hover:border-brand sm:px-[22px] sm:py-5"
     >
       <span className="flex items-center justify-between gap-2 text-muted">
         {label}
         <ArrowLeft className="size-4 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
       </span>
-      <span className={`num mt-1.5 text-[22px] font-semibold sm:text-kpi ${tone ? TONE[tone] : "text-ink"}`}>{value}</span>
+      <span className={`num mt-1.5 text-[22px] font-semibold sm:text-kpi ${tone ? TONE[tone] : "text-heading"}`}>{value}</span>
       {sub && <span className="mt-1 text-xs text-muted sm:text-sm">{sub}</span>}
     </Link>
   );
@@ -35,7 +35,7 @@ function Stat({ label, value, href, sub, tone }: { label: string; value: ReactNo
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="text-lg font-semibold text-ink">{title}</h2>
+      <h2 className="text-lg font-semibold text-heading">{title}</h2>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fit,minmax(200px,1fr))] sm:gap-4">{children}</div>
     </section>
   );
@@ -107,8 +107,8 @@ export function OverviewView({
       {recent && (
         <Card>
           <div className="mb-3 flex items-center justify-between gap-3">
-            <h2 className="text-lg font-semibold text-ink">آخر العمليات</h2>
-            <Link href="/audit" className="text-sm text-ink-2 underline">
+            <h2 className="text-lg font-semibold text-heading">آخر العمليات</h2>
+            <Link href="/audit" className="text-sm text-heading-2 underline">
               سجل التعديلات كامل
             </Link>
           </div>
@@ -123,7 +123,7 @@ export function OverviewView({
                 return (
                   <li key={e.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2.5">
                     <StatusTag tone={tag.tone}>{tag.label}</StatusTag>
-                    {e.recordRef && <bdi className="num text-ink">{e.recordRef}</bdi>}
+                    {e.recordRef && <bdi className="num text-heading">{e.recordRef}</bdi>}
                     <span className="ms-auto text-[12.5px] text-muted">
                       {e.staff?.name ?? "النظام"} · <DateText value={e.at} />
                     </span>
