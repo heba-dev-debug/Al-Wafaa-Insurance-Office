@@ -2,13 +2,15 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Check, LoaderCircle, MessageCircle, Phone } from "lucide-react";
+import { Check, ExternalLink, LoaderCircle, MessageCircle, Phone } from "lucide-react";
 import { markWhatsappSent, startWhatsapp } from "@/lib/actions/followup";
+import { isTouchDevice } from "@/lib/touch";
 
 // «مكالمة» and «رسالة» on WhatsApp (6.3, D-22). The press logs the attempt, then opens wa.me: a
 // message comes written (name, document, date, and the confirmation link), a call opens the
-// chat for the call icon. The new tab is opened by the press itself, so browsers don't block it.
-// After a message: «انبعتت؟», which counts it for the follow-up.
+// chat for the call icon. On a computer the new tab is opened by the press itself, so browsers
+// don't block it. On a phone that tab stays blank, so the press prepares the link and shows
+// «افتح واتساب» to tap: the tap opens the app and this page stays. After a message: «انبعتت؟».
 
 const iconButton =
   "flex size-10 items-center justify-center rounded-control border border-field-border bg-card text-heading-2 hover:bg-table-head disabled:cursor-not-allowed disabled:opacity-50";
@@ -19,11 +21,14 @@ export function WhatsAppButtons({ followUpId, canMessage, hasPhone }: { followUp
   const [sentAttempt, setSentAttempt] = useState<string | null>(null);
   const [done, setDone] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [readyUrl, setReadyUrl] = useState<string | null>(null);
 
   async function open(kind: "message" | "call") {
     setError(null);
-    // Open the tab now, while the browser still counts it as the press; fill it in after.
-    const tab = window.open("about:blank", "_blank");
+    setReadyUrl(null);
+    const touch = isTouchDevice();
+    // On a computer: open the tab now, while the browser still counts it as the press; fill it in after.
+    const tab = touch ? null : window.open("about:blank", "_blank");
     setPending(kind);
     const res = await startWhatsapp(followUpId, kind);
     setPending(null);
@@ -32,7 +37,9 @@ export function WhatsAppButtons({ followUpId, canMessage, hasPhone }: { followUp
       setError(res.error.message);
       return;
     }
-    if (tab) {
+    if (touch) {
+      setReadyUrl(res.data.url);
+    } else if (tab) {
       tab.opener = null;
       tab.location.href = res.data.url;
     } else {
@@ -76,7 +83,19 @@ export function WhatsAppButtons({ followUpId, canMessage, hasPhone }: { followUp
             <MessageCircle className="size-[18px] text-ok" aria-hidden="true" />
           )}
         </button>
-        {sentAttempt && (
+        {readyUrl && (
+          <a
+            href={readyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setReadyUrl(null)}
+            className="inline-flex min-h-control-sm items-center gap-1.5 rounded-small bg-ok px-3 text-sm font-medium text-white"
+          >
+            <ExternalLink className="size-4" aria-hidden="true" />
+            افتح واتساب
+          </a>
+        )}
+        {sentAttempt && !readyUrl && (
           <button type="button" onClick={confirmSent} className="inline-flex min-h-control-sm items-center gap-1 rounded-small border border-ok/30 bg-ok-bg px-3 text-sm font-medium text-ok">
             <Check className="size-4" aria-hidden="true" />
             انبعتت
