@@ -25,7 +25,7 @@ async function Activate({ params }: Pick<PageProps<"/activate/[token]">, "params
   if (!invite) {
     return (
       <div className="space-y-4">
-        <h1 className="text-xl font-semibold text-ink">تفعيل الحساب</h1>
+        <h1 className="text-xl font-semibold text-heading">تفعيل الحساب</h1>
         <Note tone="warn" title="الرابط ما بيشتغل">
           ممكن يكون انتهى (بيضل 48 ساعة)، أو انستعمل قبل، أو المدير بعت رابط أجدد. اطلب من المدير رابط جديد.
         </Note>

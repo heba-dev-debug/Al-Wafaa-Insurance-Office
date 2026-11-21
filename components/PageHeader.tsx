@@ -28,7 +28,7 @@ export function PageHeader({
             </Suspense>
           )}
         </div>
-        <h1 className="mt-1 text-xl font-semibold text-ink">{title}</h1>
+        <h1 className="mt-1 text-xl font-semibold text-heading">{title}</h1>
       </div>
       {actions}
     </div>

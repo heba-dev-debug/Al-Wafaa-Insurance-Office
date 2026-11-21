@@ -58,7 +58,7 @@ export function ListsEditor({ list, items }: { list: SettingsList; items: Settin
             ) : (
               <li key={item.id} className="flex flex-wrap items-center gap-3 px-4 py-3">
                 <div className="min-w-0 flex-1">
-                  <span className={item.active ? "font-medium text-ink" : "text-muted line-through"}>{item.name}</span>
+                  <span className={item.active ? "font-medium text-heading" : "text-muted line-through"}>{item.name}</span>
                   {info.groups && item.group && (
                     <span className="ms-2 text-sm text-muted">· {info.groups.find((g) => g.value === item.group)?.label ?? item.group}</span>
                   )}

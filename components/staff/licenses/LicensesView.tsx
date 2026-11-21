@@ -61,7 +61,7 @@ export function LicensesView({
       header: vehicle ? "المركبة" : "الرخصة",
       cell: (l) => (
         <>
-          <Link href={href(l)} className={`font-medium text-ink hover:underline ${vehicle ? "num" : ""}`} dir="auto">
+          <Link href={href(l)} className={`font-medium text-heading hover:underline ${vehicle ? "num" : ""}`} dir="auto">
             {l.subject}
           </Link>
           {l.detail && <div className="text-[12.5px] text-muted">{vehicle ? l.detail : `فئة ${l.detail}`}</div>}
@@ -73,7 +73,7 @@ export function LicensesView({
       header: "العميل",
       cell: (l) => (
         <>
-          <Link href={`/customers/${l.customer.id}`} className="text-ink hover:underline">
+          <Link href={`/customers/${l.customer.id}`} className="text-heading hover:underline">
             {l.customer.name}
           </Link>
           <div className="num text-start text-[12.5px] text-muted">{l.customer.number}</div>

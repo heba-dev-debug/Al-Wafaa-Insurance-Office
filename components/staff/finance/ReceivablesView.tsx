@@ -60,7 +60,7 @@ const COLUMNS: Column<ReceivableRow>[] = [
     header: "العميل",
     cell: (r) => (
       <>
-        <Link href={`/customers/${r.customer.id}`} className="font-medium text-ink hover:underline">
+        <Link href={`/customers/${r.customer.id}`} className="font-medium text-heading hover:underline">
           {r.customer.name}
         </Link>
         <div className="max-w-[260px] truncate text-[12.5px] text-muted">{r.description}</div>
@@ -199,7 +199,7 @@ export function ReceivablesView({
                 key={s.value}
                 href={withQuery(PATH, query, { sort: s.value === "due" ? undefined : s.value, page: undefined })}
                 aria-current={s.value === sort ? "true" : undefined}
-                className={`rounded-pill px-2.5 py-1 ${s.value === sort ? "bg-ink text-on-ink" : "text-ink hover:bg-line/50"}`}
+                className={`rounded-pill px-2.5 py-1 ${s.value === sort ? "bg-brand text-on-brand" : "text-heading hover:bg-line/50"}`}
               >
                 {s.label}
               </Link>

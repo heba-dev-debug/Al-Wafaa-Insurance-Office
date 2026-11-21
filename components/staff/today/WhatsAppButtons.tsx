@@ -11,7 +11,7 @@ import { markWhatsappSent, startWhatsapp } from "@/lib/actions/followup";
 // After a message: «انبعتت؟», which counts it for the follow-up.
 
 const iconButton =
-  "flex size-10 items-center justify-center rounded-control border border-field-border bg-card text-ink-2 hover:bg-table-head disabled:cursor-not-allowed disabled:opacity-50";
+  "flex size-10 items-center justify-center rounded-control border border-field-border bg-card text-heading-2 hover:bg-table-head disabled:cursor-not-allowed disabled:opacity-50";
 
 export function WhatsAppButtons({ followUpId, canMessage, hasPhone }: { followUpId: string; canMessage: boolean; hasPhone: boolean }) {
   const router = useRouter();

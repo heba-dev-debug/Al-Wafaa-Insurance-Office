@@ -196,7 +196,7 @@ export function ImportReview({
 
         <aside className="flex flex-col gap-6">
           <Card>
-            <h2 className="mb-3 text-lg font-semibold text-ink">مطابقة الأعمدة</h2>
+            <h2 className="mb-3 text-lg font-semibold text-heading">مطابقة الأعمدة</h2>
             <dl className="flex flex-col gap-2.5">
               {Object.entries(job.mapping)
                 .filter(([, f]) => f !== "ignore")
@@ -220,7 +220,7 @@ export function ImportReview({
           )}
           {job.sums && !closed && (
             <Card>
-              <h2 className="mb-3 text-lg font-semibold text-ink">مبالغ الملف زي ما هي</h2>
+              <h2 className="mb-3 text-lg font-semibold text-heading">مبالغ الملف زي ما هي</h2>
               {Object.entries(job.sums.by_currency).map(([cur, s]) => (
                 <dl key={cur} className="grid grid-cols-2 gap-y-1.5 text-sm">
                   <dt className="text-muted">المطلوب ({cur})</dt>

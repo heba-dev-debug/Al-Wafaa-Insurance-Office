@@ -6,7 +6,7 @@ export function ComingSoon({ title, task }: { title: string; task: string }) {
     <>
       <PageHeader title={title} />
       <section className="rounded-card border border-line bg-card px-[22px] py-10 text-center">
-        <p className="font-medium text-ink">هاي الشاشة لسا قيد البناء.</p>
+        <p className="font-medium text-heading">هاي الشاشة لسا قيد البناء.</p>
         <p className="mt-1 text-sm text-muted">
           المهمة <span className="num">{task}</span> بـ docs/PLAN.md
         </p>

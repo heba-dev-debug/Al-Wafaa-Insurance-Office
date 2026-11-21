@@ -42,12 +42,12 @@ export function PortalLinkCard({ customerId, link, canRevoke }: { customerId: st
   return (
     <Card>
       <div className="flex flex-col gap-3">
-        <h2 className="flex items-center gap-2 font-semibold text-ink">
+        <h2 className="flex items-center gap-2 font-semibold text-heading">
           <Link2 className="size-[18px] text-muted" aria-hidden="true" />
           رابط البوابة
         </h2>
         {link ? (
-          <p className="text-[13.5px] text-ink-2">
+          <p className="text-[13.5px] text-heading-2">
             انبعت <DateText value={link.sentAt} /> ·{" "}
             {link.openCount ? (
               <>

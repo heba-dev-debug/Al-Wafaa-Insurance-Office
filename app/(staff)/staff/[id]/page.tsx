@@ -54,7 +54,7 @@ async function EditStaff({ params }: Pick<PageProps<"/staff/[id]">, "params">) {
         <>
           <StaffForm member={member} roles={roles} canMakeOwner={viewer.role === "owner"} />
           <Card>
-            <h2 className="mb-3 text-lg font-semibold text-ink">الحساب</h2>
+            <h2 className="mb-3 text-lg font-semibold text-heading">الحساب</h2>
             <StaffActions member={member} isMe={isMe} />
             {isMe && <p className="text-sm text-muted">ما بتقدري توقفي حسابك إنتِ.</p>}
           </Card>

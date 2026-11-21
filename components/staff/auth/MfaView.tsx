@@ -51,12 +51,12 @@ export function MfaView() {
 
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-[18px]">
-      <Link href="/login" className="inline-flex min-h-11 items-center gap-1.5 self-start text-[13.5px] font-medium text-ink-2 hover:underline">
+      <Link href="/login" className="inline-flex min-h-11 items-center gap-1.5 self-start text-[13.5px] font-medium text-heading-2 hover:underline">
         <ArrowRight className="size-4" aria-hidden="true" />
         رجوع لتسجيل الدخول
       </Link>
       <div>
-        <h1 className="text-xl font-semibold text-ink">التحقق بخطوتين</h1>
+        <h1 className="text-xl font-semibold text-heading">التحقق بخطوتين</h1>
         <p className="mt-1.5 text-[13.5px] text-muted">الرمز من تطبيق المصادقة على التلفون (مثل Google Authenticator).</p>
       </div>
 

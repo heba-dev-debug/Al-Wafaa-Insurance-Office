@@ -178,7 +178,7 @@ export function PaymentForm({
         <div>
           <div className="text-sm text-muted">العميل</div>
           <div className="mt-1 flex flex-wrap items-baseline gap-x-3">
-            <Link href={`/customers/${customer.id}`} className="text-lg font-semibold text-ink hover:underline">
+            <Link href={`/customers/${customer.id}`} className="text-lg font-semibold text-heading hover:underline">
               {customer.name}
             </Link>
             <span className="num text-muted">{customer.number}</span>
@@ -189,7 +189,7 @@ export function PaymentForm({
         </div>
 
         <fieldset className="m-0 flex min-w-0 flex-col gap-2.5 border-0 p-0">
-          <legend className="mb-2 font-medium text-ink">على أي ذمة؟</legend>
+          <legend className="mb-2 font-medium text-heading">على أي ذمة؟</legend>
           {receivables.length === 0 && (
             <Note tone="info">ما على العميل ذمم مفتوحة. الدفعة بتنحفظ كرصيد إله إذا علّمتي «الزيادة رصيد للعميل».</Note>
           )}
@@ -197,7 +197,7 @@ export function PaymentForm({
             <label
               key={r.id}
               className={`flex cursor-pointer items-center gap-3.5 rounded-card border px-4 py-3.5 ${
-                target === r.id ? "border-ink" : "border-line"
+                target === r.id ? "border-brand" : "border-line"
               }`}
             >
               <input
@@ -232,7 +232,7 @@ export function PaymentForm({
           {receivables.length > 1 && (
             <label
               className={`flex cursor-pointer items-center gap-3.5 rounded-card border px-4 py-3.5 ${
-                target === AUTO ? "border-ink" : "border-line"
+                target === AUTO ? "border-brand" : "border-line"
               }`}
             >
               <input
@@ -410,7 +410,7 @@ export function PaymentForm({
       </form>
 
       <aside className="flex min-w-0 flex-[1_1_300px] flex-col gap-4" aria-live="polite">
-        <section className="rounded-card border border-ink bg-ink px-[22px] py-5 text-on-ink">
+        <section className="rounded-card border border-gold bg-ink px-[22px] py-5 text-on-ink">
           <div className="text-on-ink-muted">ملخص قبل الحفظ</div>
           {preview ? (
             <>

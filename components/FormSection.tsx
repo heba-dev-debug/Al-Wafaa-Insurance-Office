@@ -24,7 +24,7 @@ export function FormSection({
 }) {
   return (
     <fieldset className="m-0 min-w-0 rounded-[12px] border border-line px-[18px] pt-2 pb-4">
-      <legend className="px-2 font-medium text-ink">{title}</legend>
+      <legend className="px-2 font-medium text-heading">{title}</legend>
       {description && <p className="mb-3 text-[12.5px] text-muted">{description}</p>}
       {children}
     </fieldset>

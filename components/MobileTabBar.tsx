@@ -27,7 +27,7 @@ export function MobileTabBar({ viewer, counts }: { viewer: StaffViewer; counts: 
 
   const tabClass = (active: boolean) =>
     `flex min-h-11 flex-1 flex-col items-center justify-center gap-[3px] text-[11.5px] ${
-      active ? "font-semibold text-ink" : "text-muted"
+      active ? "font-semibold text-heading" : "text-muted"
     }`;
 
   return (
@@ -63,7 +63,7 @@ export function MobileTabBar({ viewer, counts }: { viewer: StaffViewer; counts: 
             type="button"
             aria-label="سكّر القائمة"
             onClick={() => setMenuOpen(false)}
-            className="absolute inset-0 bg-ink/50"
+            className="absolute inset-0 bg-heading/50"
           />
           <div className="absolute inset-y-0 start-0 w-[min(300px,85vw)] overflow-y-auto">
             <SideNav viewer={viewer} counts={counts} onNavigate={() => setMenuOpen(false)} />

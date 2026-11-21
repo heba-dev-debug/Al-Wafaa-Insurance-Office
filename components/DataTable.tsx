@@ -62,7 +62,7 @@ export function DataTable<T>({
                   aria-sort={
                     col.sortKey && sort.key === col.sortKey ? (sort.dir === "desc" ? "descending" : "ascending") : undefined
                   }
-                  className={`whitespace-nowrap border-x border-b-2 border-x-grid border-b-table-head-line bg-table-head first:border-r-0 last:border-l-0 px-4 py-3 text-sm font-semibold text-ink ${
+                  className={`whitespace-nowrap border-x border-b-2 border-x-grid border-b-table-head-line bg-table-head first:border-r-0 last:border-l-0 px-4 py-3 text-sm font-semibold text-heading ${
                     col.align === "end" ? "text-end" : "text-start"
                   }`}
                 >
@@ -108,7 +108,7 @@ function SortLink<T>({ col, sort, pathname, query }: { col: Column<T>; sort: Sor
     <Link
       href={withQuery(pathname, query, { sort: col.sortKey, dir: nextDir, page: undefined })}
       scroll={false}
-      className="inline-flex items-center gap-1.5 hover:text-ink-2"
+      className="inline-flex items-center gap-1.5 hover:text-heading-2"
     >
       {col.header}
       <Icon className={`size-3.5 ${active ? "" : "opacity-40"}`} aria-hidden="true" />

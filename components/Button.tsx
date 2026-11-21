@@ -6,9 +6,9 @@ export type ButtonVariant = "primary" | "gold" | "secondary" | "ok" | "danger";
 export type ButtonSize = "md" | "sm";
 
 const VARIANT: Record<ButtonVariant, string> = {
-  primary: "border-ink bg-ink text-on-ink hover:bg-ink-2",
-  gold: "border-gold bg-gold text-ink hover:bg-gold/90",
-  secondary: "border-field-border bg-card text-ink hover:bg-table-head",
+  primary: "border-brand bg-brand text-on-brand hover:bg-brand-hover",
+  gold: "border-gold bg-gold text-heading hover:bg-gold/90",
+  secondary: "border-field-border bg-card text-heading hover:bg-table-head",
   ok: "border-ok-border bg-ok-bg text-ok hover:brightness-[0.97]",
   danger: "border-danger-border bg-card text-danger hover:bg-danger-bg",
 };

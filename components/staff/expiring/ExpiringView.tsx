@@ -56,7 +56,7 @@ export function ExpiringView({
       key: "customer",
       header: "العميل",
       cell: (r) => (
-        <Link href={`/customers/${r.customer.id}`} className="font-medium text-ink hover:underline">
+        <Link href={`/customers/${r.customer.id}`} className="font-medium text-heading hover:underline">
           {r.customer.name}
         </Link>
       ),
@@ -128,11 +128,11 @@ export function ExpiringView({
             href={withQuery(PATH, query, { filter: f.value === "soon" ? undefined : f.value, page: undefined })}
             aria-current={filter === f.value ? "true" : undefined}
             className={`flex min-w-0 flex-col rounded-card border px-4 py-3.5 sm:px-[22px] sm:py-5 ${
-              filter === f.value ? "border-ink bg-card ring-1 ring-ink" : "border-line bg-card hover:border-ink-2"
+              filter === f.value ? "border-brand bg-card ring-1 ring-brand" : "border-line bg-card hover:border-brand"
             }`}
           >
             <span className="text-muted">{f.label}</span>
-            <span className={`num mt-1.5 text-[22px] font-semibold sm:text-kpi ${f.tone && stats[f.value] > 0 ? TONE[f.tone] : "text-ink"}`}>
+            <span className={`num mt-1.5 text-[22px] font-semibold sm:text-kpi ${f.tone && stats[f.value] > 0 ? TONE[f.tone] : "text-heading"}`}>
               {formatCount(stats[f.value])}
             </span>
           </Link>
@@ -141,7 +141,7 @@ export function ExpiringView({
 
       <Card padded={false}>
         <div className="flex flex-wrap items-center justify-between gap-3 px-[22px] pt-[18px] pb-3.5">
-          <h2 className="text-lg font-semibold text-ink">{FILTERS.find((f) => f.value === filter)?.label}</h2>
+          <h2 className="text-lg font-semibold text-heading">{FILTERS.find((f) => f.value === filter)?.label}</h2>
           {(filter === "soon" || filter === "unconfirmed") && (
             <FilterChips
               label="المدة"

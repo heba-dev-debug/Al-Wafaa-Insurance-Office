@@ -28,7 +28,7 @@ async function Account() {
     <Card>
       <p className="mb-5 text-muted">
         اسم المستخدم:{" "}
-        <span dir="ltr" className="font-semibold text-ink">
+        <span dir="ltr" className="font-semibold text-heading">
           {me?.username ?? ""}
         </span>
       </p>

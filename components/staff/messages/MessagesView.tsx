@@ -88,7 +88,7 @@ export function MessagesView({
       key: "customer",
       header: "العميل",
       cell: (m) => (
-        <Link href={`/customers/${m.customer.id}`} className="font-medium text-ink hover:underline">
+        <Link href={`/customers/${m.customer.id}`} className="font-medium text-heading hover:underline">
           {m.customer.name}
         </Link>
       ),
@@ -183,8 +183,8 @@ export function MessagesView({
       </Card>
 
       <Card>
-        <h2 className="mb-3.5 text-lg font-semibold text-ink">شكل الرسالة اللي بتوصل العميل</h2>
-        <div className="max-w-[440px] rounded-[14px] rounded-es-[4px] bg-ok-bg px-4 py-3.5 leading-[1.8] whitespace-pre-line text-ink">{example}</div>
+        <h2 className="mb-3.5 text-lg font-semibold text-heading">شكل الرسالة اللي بتوصل العميل</h2>
+        <div className="max-w-[440px] rounded-[14px] rounded-es-[4px] bg-ok-bg px-4 py-3.5 leading-[1.8] whitespace-pre-line text-heading">{example}</div>
         <p className="mt-3 text-[12.5px] text-muted">
           مثال بأسماء وهمية. الرابط بيفتح صفحة فيها «استلمت» و«بدي أجدد». الرسالة ما فيها رقم هوية ولا مبالغ.
         </p>

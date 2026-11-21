@@ -126,7 +126,7 @@ export function ReportView({
 
       {totalEntries.length > 0 && (
         <Card>
-          <h2 className="mb-3 font-semibold text-ink">المجموع للفترة كلها</h2>
+          <h2 className="mb-3 font-semibold text-heading">المجموع للفترة كلها</h2>
           <div className="flex flex-wrap gap-x-8 gap-y-3">
             {totalEntries.map(([k, v]) => (
               <div key={k}>
@@ -137,7 +137,7 @@ export function ReportView({
                 ) : (
                   <>
                     <div className="text-muted">{(typeof def.totals === "object" && def.totals.labels?.[k]) || k}</div>
-                    <div className="num text-xl font-semibold text-ink">{formatCount(Number(v))}</div>
+                    <div className="num text-xl font-semibold text-heading">{formatCount(Number(v))}</div>
                   </>
                 )}
               </div>

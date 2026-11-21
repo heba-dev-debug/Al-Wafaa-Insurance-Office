@@ -9,7 +9,7 @@ export function AutoPrint() {
     return () => clearTimeout(t);
   }, []);
   return (
-    <button type="button" onClick={() => window.print()} className="print:hidden rounded-control border border-field-border bg-card px-4 py-2 font-medium text-ink">
+    <button type="button" onClick={() => window.print()} className="print:hidden rounded-control border border-field-border bg-card px-4 py-2 font-medium text-heading">
       طباعة / حفظ كـ PDF
     </button>
   );

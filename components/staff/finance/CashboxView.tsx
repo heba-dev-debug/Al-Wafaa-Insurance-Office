@@ -141,7 +141,7 @@ function PersonCard({ person, date }: { person: CashboxStaff; date: string }) {
       <ReceivedTable person={person} />
       {closed ? (
         <>
-          <h3 className="px-[22px] pb-2 font-semibold text-ink">إغلاق اليوم</h3>
+          <h3 className="px-[22px] pb-2 font-semibold text-heading">إغلاق اليوم</h3>
           <ClosingTable closing={person.closing!} />
         </>
       ) : (

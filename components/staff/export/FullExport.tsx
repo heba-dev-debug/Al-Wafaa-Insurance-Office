@@ -63,7 +63,7 @@ export function FullExport() {
 
   return (
     <div className="flex flex-col gap-4">
-      <ul className="grid gap-x-6 gap-y-1 text-[13.5px] text-ink-2 sm:grid-cols-3">
+      <ul className="grid gap-x-6 gap-y-1 text-[13.5px] text-heading-2 sm:grid-cols-3">
         {EXPORT_TABLES.map((t) => (
           <li key={t.table}>{t.sheet}</li>
         ))}
@@ -78,7 +78,7 @@ export function FullExport() {
       </div>
       <div aria-live="polite">
         {status && (
-          <p className="text-ink-2">
+          <p className="text-heading-2">
             {status.table}: <span className="num">{formatCount(status.done)}</span> من <span className="num">{formatCount(status.all)}</span>
           </p>
         )}

@@ -19,7 +19,7 @@ export function TopBar({ viewer, counts }: { viewer: StaffViewer; counts: ShellC
         <Link
           href="/messages"
           aria-label={`التنبيهات: ${counts.assignedToMe} محوّلة إلك`}
-          className="relative flex size-11 shrink-0 items-center justify-center rounded-control border border-field-border bg-card text-ink"
+          className="relative flex size-11 shrink-0 items-center justify-center rounded-control border border-field-border bg-card text-heading"
         >
           <Bell className="size-5" strokeWidth={1.7} aria-hidden="true" />
           {counts.assignedToMe > 0 && (

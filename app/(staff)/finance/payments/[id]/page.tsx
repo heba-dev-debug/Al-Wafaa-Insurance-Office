@@ -115,7 +115,7 @@ async function Receipt({ params, searchParams }: Pick<PageProps<"/finance/paymen
       <Card className="mx-auto w-full max-w-[640px] print:border-0">
         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-4">
           <div>
-            <div className="text-lg font-semibold text-ink">مكتب الوفاء للتأمين</div>
+            <div className="text-lg font-semibold text-heading">مكتب الوفاء للتأمين</div>
             <div className="text-sm text-muted">وصل استلام دفعة</div>
           </div>
           <div className="flex flex-col items-end gap-1">
@@ -135,7 +135,7 @@ async function Receipt({ params, searchParams }: Pick<PageProps<"/finance/paymen
 
         {p.allocations.length > 0 && (
           <table className="w-full border-collapse text-sm">
-            <caption className="mb-2 text-start font-medium text-ink">على الذمم</caption>
+            <caption className="mb-2 text-start font-medium text-heading">على الذمم</caption>
             <thead>
               <tr className="border-b border-line text-muted">
                 <th className="py-2 text-start font-normal">الذمة</th>
