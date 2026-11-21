@@ -38,11 +38,11 @@ export function NewMenu({ permissions }: { permissions: Permission[] }) {
 
   return (
     <details ref={ref} className="relative">
-      <summary className="flex min-h-control cursor-pointer list-none items-center gap-2 rounded-control bg-ink px-3.5 font-medium text-on-ink hover:bg-ink-2 md:px-[18px] [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-control cursor-pointer list-none items-center gap-2 rounded-control bg-brand px-3.5 font-medium text-on-brand hover:bg-brand-hover md:px-[18px] [&::-webkit-details-marker]:hidden">
         <Plus className="size-5" strokeWidth={1.7} aria-hidden="true" />
         <span className="sr-only sm:not-sr-only">جديد</span>
       </summary>
-      <div className="absolute end-0 top-[calc(100%+6px)] z-30 flex min-w-[200px] flex-col rounded-[12px] border border-line bg-card p-1.5 shadow-[0_8px_24px_rgba(14,36,51,0.10)]">
+      <div className="absolute end-0 top-[calc(100%+6px)] z-30 flex min-w-[200px] flex-col rounded-[12px] border border-line bg-card p-1.5 shadow-float">
         {items.map(({ href, label, icon: Icon }) => (
           <Link
             key={href}

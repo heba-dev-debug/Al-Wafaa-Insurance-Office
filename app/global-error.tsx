@@ -24,7 +24,7 @@ export default function GlobalError({ error, retry }: { error: unknown; retry: (
             <button
               type="button"
               onClick={() => retry()}
-              className="mt-2 min-h-control rounded-control bg-ink px-[18px] font-medium text-on-ink hover:bg-ink-2"
+              className="mt-2 min-h-control rounded-control bg-brand px-[18px] font-medium text-on-brand hover:bg-brand-hover"
             >
               محاولة ثانية
             </button>

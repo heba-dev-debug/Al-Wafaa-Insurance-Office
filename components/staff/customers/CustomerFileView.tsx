@@ -98,7 +98,7 @@ export function CustomerFileView({
             {canAddPolicy && (
               <Link
                 href={`/policies/new?customer=${customer.id}`}
-                className="inline-flex min-h-control items-center gap-2 rounded-control bg-gold px-4 font-medium text-heading hover:bg-gold/90"
+                className="inline-flex min-h-control items-center gap-2 rounded-control bg-brand px-4 font-medium text-on-brand hover:bg-brand-hover"
               >
                 <Plus className="size-4" aria-hidden="true" />
                 بوليصة جديدة
