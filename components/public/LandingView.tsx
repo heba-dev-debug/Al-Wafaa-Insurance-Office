@@ -189,7 +189,7 @@ function CardCollage() {
           رسالة واتساب
         </p>
         <p className="mt-2 rounded-[12px] rounded-ss-[4px] bg-ok-bg px-3 py-2 text-xs leading-6 text-heading">
-          مرحبا رنا، تأمين بيتك بينتهي بعد 20 يوم.
+          مرحبا رنا، تأمين سيارتك بينتهي بعد 20 يوم.
         </p>
         <p className="mt-1 text-[11px] text-muted">انبعتت ✓✓</p>
       </div>
