@@ -7,7 +7,10 @@ import { TextField } from "@/components/Field";
 import { Note } from "@/components/Note";
 import { fixImportRow, resolveImportRow } from "@/lib/actions/import";
 import { FIELD_LABEL, IMPORT_FIELDS, type ImportField } from "@/lib/import";
+import { formatAmount } from "@/lib/format";
 import type { ImportRowItem } from "@/lib/queries/types";
+
+const CURRENCY: Record<string, string> = { ILS: "شيكل", JOD: "دينار", USD: "دولار" };
 
 // One row's decision on «المراجعة» (8.5): correct it (the database checks it again at once),
 // leave it out, or for a customer already in the system: merge into them or make a new one.
@@ -22,6 +25,7 @@ export function RowDecision({ row, editable, mapped }: { row: ImportRowItem; edi
   const [error, setError] = useState<string | null>(null);
 
   if (!editable) {
+    if (row.unchanged) return <span className="text-sm text-muted">ما تغيّر</span>;
     return row.resolution === "skip" ? <span className="text-sm text-muted">مستبعد</span> : null;
   }
 
@@ -34,13 +38,22 @@ export function RowDecision({ row, editable, mapped }: { row: ImportRowItem; edi
     else router.refresh();
   }
 
+  // The same row as in an earlier import: out, and it stays out.
+  if (row.unchanged && row.resolution === "skip") {
+    return <span className="text-sm text-muted">ما تغيّر من آخر استيراد</span>;
+  }
+
+  const drop = row.update?.delta && row.update.delta.startsWith("-") ? row.update.delta.slice(1) : null;
+
   if (row.resolution) {
     const label =
       row.resolution === "skip"
         ? "مستبعد"
         : row.resolution === "new"
           ? "عميل جديد"
-          : `دمج مع ${row.match?.number ?? "العميل"}`;
+          : row.resolution === "pay"
+            ? `دفعة بالفرق ${formatAmount(drop ?? "0")} ${CURRENCY[row.parsed.currency] ?? row.parsed.currency}`
+            : `دمج مع ${row.match?.number ?? "العميل"}`;
     return (
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-sm font-medium">{label}</span>
@@ -69,6 +82,11 @@ export function RowDecision({ row, editable, mapped }: { row: ImportRowItem; edi
               جديد
             </Button>
           </>
+        )}
+        {row.status === "conflict" && drop && (
+          <Button size="sm" variant="primary" pending={pending} onClick={() => resolve("pay")}>
+            سجّلي دفعة {formatAmount(drop)} {CURRENCY[row.parsed.currency] ?? row.parsed.currency}
+          </Button>
         )}
         {row.status !== "duplicate" && (
           <Button size="sm" variant="secondary" onClick={() => setFixing((v) => !v)} aria-expanded={fixing}>

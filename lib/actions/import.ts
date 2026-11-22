@@ -238,7 +238,7 @@ export async function fixImportRow(
 export async function resolveImportRow(rowId: string, resolution: string | null): Promise<ActionResult<null>> {
   await requirePermission("import");
   if (!UUID.test(rowId)) return fail("not_found", "ما لقينا الصف.");
-  if (resolution !== null && !/^(new|skip|merge:[0-9a-f-]{36})$/.test(resolution)) return fail("invalid_input", "القرار مش مفهوم.");
+  if (resolution !== null && !/^(new|skip|pay|merge:[0-9a-f-]{36})$/.test(resolution)) return fail("invalid_input", "القرار مش مفهوم.");
   const supabase = await createClient();
   const { error } = await supabase.rpc("import_resolve_row", { p_row: rowId, p_resolution: resolution as string });
   if (error) return fromDb(error);
