@@ -1,6 +1,7 @@
 import { Suspense, type ReactNode } from "react";
 import { StaffShell } from "@/components/StaffShell";
 import { getShellCounts } from "@/lib/queries/followup";
+import { getUnreadCount } from "@/lib/queries/notifications";
 import { requireStaff } from "@/lib/queries/session";
 
 // Every staff screen: the signed-in staff member, or the right sign-in step (3.3).
@@ -16,9 +17,9 @@ export default function StaffLayout({ children }: LayoutProps<"/">) {
 async function SignedIn({ children }: { children: ReactNode }) {
   const viewer = await requireStaff();
   // Today's follow-up list and what's assigned to me (6.2).
-  const counts = await getShellCounts(viewer);
+  const [counts, unread] = await Promise.all([getShellCounts(viewer), getUnreadCount()]);
   return (
-    <StaffShell viewer={viewer} counts={counts}>
+    <StaffShell viewer={viewer} counts={{ ...counts, unread }}>
       {children}
     </StaffShell>
   );

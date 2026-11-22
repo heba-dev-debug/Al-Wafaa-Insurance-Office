@@ -6,7 +6,7 @@ self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
 
 self.addEventListener("push", (event) => {
-  let msg = { title: "مكتب الوفاء", body: "في شغل جديد", url: "/today" };
+  let msg = { title: "مكتب الوفاء", body: "في شغل جديد", url: "/notifications" };
   try {
     if (event.data) msg = { ...msg, ...event.data.json() };
   } catch {
