@@ -77,8 +77,8 @@ export function SideNav({
         <Link
           href="/account"
           onClick={onNavigate}
-          aria-label="حسابي: تغيير كلمة السر"
-          title="تغيير كلمة السر"
+          aria-label="حسابي: كلمة السر والإشعارات"
+          title="حسابي: كلمة السر والإشعارات"
           className="flex size-11 items-center justify-center rounded-control text-nav-text hover:bg-nav-hover hover:text-on-ink"
         >
           <KeyRound className="size-5" strokeWidth={1.7} aria-hidden="true" />
