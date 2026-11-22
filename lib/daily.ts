@@ -40,13 +40,16 @@ export async function runRates() {
 
 export async function runPush(siteUrl: string) {
   const keys = pushKeys(siteUrl);
-  if (!keys) return { skipped: "the VAPID keys are not set" };
   const db = createAdminClient();
+  // Today's summary is saved first (the bell 🔔), then each device gets its owner's.
+  const saved = await db.rpc("daily_notifications");
+  if (saved.error) throw new Error(`daily_notifications: ${saved.error.message}`);
   const { data, error } = await db.rpc("push_digest");
   if (error) throw new Error(`push_digest: ${error.message}`);
   let sent = 0;
   let failed = 0;
   let gone = 0;
+  if (!keys) return { saved: saved.data, skipped: "the VAPID keys are not set" };
   for (const row of data ?? []) {
     if (!row.body) continue;
     const out = await sendPush(row, { title: row.title, body: row.body, url: row.url, tag: "daily" }, keys);
@@ -55,5 +58,5 @@ export async function runPush(siteUrl: string) {
     else if (out.gone) gone++;
     else failed++;
   }
-  return { devices: data?.length ?? 0, sent, failed, gone };
+  return { saved: saved.data, devices: data?.length ?? 0, sent, failed, gone };
 }

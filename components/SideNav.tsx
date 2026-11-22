@@ -8,7 +8,7 @@ import type { StaffViewer } from "@/lib/queries/types";
 import { ROLE_LABEL, isActive, visibleGroups } from "@/components/staff/nav";
 import { BrandMark } from "@/components/BrandMark";
 
-export type ShellCounts = { today: number; assignedToMe: number };
+export type ShellCounts = { today: number; assignedToMe: number; unread?: number };
 
 export function SideNav({
   viewer,

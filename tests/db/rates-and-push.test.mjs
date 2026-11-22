@@ -81,12 +81,34 @@ describe("notifications", () => {
 
   test("the morning summary: counts by permission, nothing about a customer", async () => {
     await assert.rejects(as(db, owner, (tx) => tx.query("select * from public.push_digest()")));
+    await assert.rejects(as(db, owner, (tx) => tx.query("select public.daily_notifications()")));
+    await asService(db, (tx) => tx.query("select public.daily_notifications()"));
     const rows = await asService(db, async (tx) => (await tx.query("select * from public.push_digest()")).rows);
     const byEndpoint = Object.fromEntries(rows.map((r) => [r.endpoint, r]));
     // Followup: no follow-ups yet, so nothing to say. Office has finance, and the USD rate isn't confirmed.
     assert.equal(byEndpoint["https://push.example.test/1"].body, null);
     assert.match(byEndpoint["https://push.example.test/2"].body, /سعر صرف اليوم/);
-    assert.equal(byEndpoint["https://push.example.test/2"].url, "/today");
+    assert.equal(byEndpoint["https://push.example.test/2"].url, "/notifications");
+  });
+
+  test("the bell keeps the summary, each line with its page; reading it clears the count", async () => {
+    const mine = await as(db, office, async (tx) => (await tx.query("select * from public.my_notifications()")).rows);
+    assert.equal(mine.length, 1);
+    assert.deepEqual(mine[0].lines.at(-1), { text: "سعر صرف اليوم لسا ما تأكّد", url: "/finance" });
+    assert.equal(await as(db, office, (tx) => one(tx, "select public.notifications_unread()")), 1);
+    // Someone else's isn't seen.
+    assert.equal(await as(db, followup, (tx) => one(tx, "select count(*)::int from public.staff_notifications")), 0);
+    await as(db, office, (tx) => tx.query("select public.mark_notifications_read()"));
+    assert.equal(await as(db, office, (tx) => one(tx, "select public.notifications_unread()")), 0);
+  });
+
+  test("running the job again the same day: still one, unread again only if it changed", async () => {
+    await asService(db, (tx) => tx.query("select public.daily_notifications()"));
+    assert.equal(await as(db, office, (tx) => one(tx, "select public.notifications_unread()")), 0);
+    await as(db, office, (tx) => tx.query("select public.set_office_rate('USD', 3.3)"));
+    await asService(db, (tx) => tx.query("select public.daily_notifications()"));
+    // Both rates confirmed now: office has nothing left to say, the old summary stays as it was.
+    assert.equal(await as(db, office, (tx) => one(tx, "select count(*)::int from public.my_notifications()")), 1);
   });
 
   test("a device that's gone is archived; turning off is one's own", async () => {

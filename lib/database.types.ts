@@ -3747,6 +3747,13 @@ export type Database = {
       }
     }
     Functions: {
+      daily_notifications: { Args: never; Returns: number }
+      mark_notifications_read: { Args: never; Returns: number }
+      my_notifications: {
+        Args: never
+        Returns: { created_at: string; for_day: string; id: string; lines: Json; read_at: string | null; title: string }[]
+      }
+      notifications_unread: { Args: never; Returns: number }
       convert_amount: { Args: { p_amount: number; p_from: string; p_to: string }; Returns: Json }
       current_exchange_rates: {
         Args: never

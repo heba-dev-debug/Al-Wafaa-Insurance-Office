@@ -847,6 +847,16 @@ export type MergePreview = {
   moves: Record<string, number>;
 };
 
+// --- The bell 🔔 (D-48) ---
+
+export type StaffNotification = {
+  id: string;
+  forDay: string;
+  title: string;
+  lines: { text: string; url: string }[];
+  read: boolean;
+};
+
 // --- Exchange rates (D-49) ---
 
 export type ExchangeRate = {
