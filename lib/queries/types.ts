@@ -838,3 +838,16 @@ export type MergePreview = {
   /** Rows per table that move to the one we keep, e.g. { policies: 2, payments: 5 }. */
   moves: Record<string, number>;
 };
+
+// --- Exchange rates (D-49) ---
+
+export type ExchangeRate = {
+  currency: "USD" | "JOD";
+  /** Shekels for one unit: the office's of today, else the latest bank rate. Null: no rate yet. */
+  rate: string | null;
+  source: "bank" | "office" | null;
+  rateOn: string | null;
+  bankRate: string | null;
+  bankOn: string | null;
+  confirmedToday: boolean;
+};

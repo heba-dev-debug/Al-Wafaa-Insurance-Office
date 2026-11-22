@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Readex_Pro } from "next/font/google";
 import "./globals.css";
 
@@ -11,7 +11,11 @@ const readex = Readex_Pro({
 export const metadata: Metadata = {
   title: "مكتب الوفاء للتأمين",
   description: "نظام إدارة مكتب الوفاء للتأمين",
+  // On the iPhone home screen (D-48): opens like an app, with the office's name.
+  appleWebApp: { capable: true, title: "الوفاء", statusBarStyle: "default" },
 };
+
+export const viewport: Viewport = { themeColor: "#a8823a" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

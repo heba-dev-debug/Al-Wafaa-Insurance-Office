@@ -1,7 +1,9 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { RatesCard } from "@/components/staff/finance/RatesCard";
 import { ReceivablesView } from "@/components/staff/finance/ReceivablesView";
 import { RECEIVABLE_FILTERS, RECEIVABLE_SORTS, getFinanceStats, getReceivables } from "@/lib/queries/finance";
+import { getExchangeRates } from "@/lib/queries/rates";
 import { requirePermission } from "@/lib/queries/session";
 import type { ReceivableFilter, ReceivableSort } from "@/lib/queries/types";
 import { one } from "@/lib/url";
@@ -30,7 +32,17 @@ async function Receivables({ searchParams }: Pick<PageProps<"/finance">, "search
   const sort: ReceivableSort = RECEIVABLE_SORTS.includes(sortParam as ReceivableSort) ? (sortParam as ReceivableSort) : "due";
   const page = Number(one(query.page)) || 1;
 
-  const [data, stats] = await Promise.all([getReceivables({ q, filter, sort, page }), getFinanceStats()]);
+  const [data, stats, rates] = await Promise.all([getReceivables({ q, filter, sort, page }), getFinanceStats(), getExchangeRates()]);
 
-  return <ReceivablesView data={data} stats={stats} query={query} q={q} filter={filter} sort={sort} />;
+  return (
+    <ReceivablesView
+      data={data}
+      stats={stats}
+      query={query}
+      q={q}
+      filter={filter}
+      sort={sort}
+      rates={<RatesCard rates={rates} canSet />}
+    />
+  );
 }

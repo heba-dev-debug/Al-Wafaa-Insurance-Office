@@ -131,7 +131,9 @@ export function ReceivablesView({
   q,
   filter,
   sort,
+  rates,
 }: {
+  rates?: React.ReactNode;
   data: Page<ReceivableRow>;
   stats: FinanceStats[];
   query: Query;
@@ -157,6 +159,8 @@ export function ReceivablesView({
       />
 
       <Kpis stats={stats} />
+
+      {rates}
 
       <Card padded={false}>
         <CardHeader

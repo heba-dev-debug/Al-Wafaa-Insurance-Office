@@ -1,0 +1,49 @@
+# The morning job (D-48, D-49): every day, in Palestine's morning, the site records the Bank of
+# Israel's dollar and dinar rates and sends each staff phone its summary (WhatsApp reminders to
+# send, follow-ups due, documents ending soon, today's rate if not confirmed). At noon again for
+# the rates only, since the bank publishes the day's rate around midday.
+# By hand: Actions → Daily → Run workflow (task: all, rates or push).
+#
+# Needs: the secret CRON_SECRET (the same one is put on the Worker by Deploy).
+name: Daily
+
+on:
+  schedule:
+    # 05:00 UTC = 07:00 in Palestine in winter, 08:00 in summer.
+    - cron: "0 5 * * *"
+    # 11:00 UTC: the bank's rate of the day is out.
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "all, rates or push"
+        default: all
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CRON_SECRET: ${{ secrets.CRON_SECRET }}
+    steps:
+      - name: Call the site
+        run: |
+          if [ -z "$CRON_SECRET" ]; then
+            echo "::warning::CRON_SECRET is not set yet (deploy.yml)"; exit 0
+          fi
+          case "${{ github.event.schedule }}" in
+            "0 11 * * *") task=rates ;;
+            "") task="${{ github.event.inputs.task || 'all' }}" ;;
+            *) task=all ;;
+          esac
+          for try in 1 2 3; do
+            code=$(curl -s -o /tmp/out.json -w "%{http_code}" --max-time 120 -X POST \
+              -H "Authorization: Bearer $CRON_SECRET" "https://alwafaa.pages.dev/api/daily?task=$task")
+            echo "try $try: $code"; cat /tmp/out.json; echo
+            [ "$code" = 200 ] && exit 0
+            sleep 30
+          done
+          echo "::error::the morning job failed ($code)"; exit 1
