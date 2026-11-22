@@ -222,7 +222,7 @@ export function ImportWizard({ yesterday }: { yesterday: string }) {
               onChange={(e) => pickFile(e.target.files?.[0])}
             />
             <label htmlFor="import-file">
-              <span className="inline-flex min-h-control cursor-pointer items-center gap-2 rounded-control border border-ink bg-ink px-[18px] text-on-ink">
+              <span className="inline-flex min-h-control cursor-pointer items-center gap-2 rounded-control border border-brand bg-brand px-[18px] text-on-brand">
                 <Upload className="size-4" aria-hidden="true" />
                 اختاري الملف
               </span>

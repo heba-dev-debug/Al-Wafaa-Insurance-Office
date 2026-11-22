@@ -18,18 +18,18 @@ export function ReportsView({ reports, links }: { reports: ReportDef[]; links: R
         if (items.length === 0) return null;
         return (
           <section key={g.value} className="flex flex-col gap-3">
-            <h2 className="text-lg font-semibold text-ink">{g.title}</h2>
+            <h2 className="text-lg font-semibold text-heading">{g.title}</h2>
             <div className="grid gap-3 sm:grid-cols-[repeat(auto-fill,minmax(240px,1fr))] sm:gap-4">
               {items.map((r) => (
                 <Link
                   key={r.key}
                   href={r.href}
-                  className="group flex flex-col gap-2 rounded-card border border-line bg-card px-[18px] py-4 hover:border-ink-2"
+                  className="group flex flex-col gap-2 rounded-card border border-line bg-card px-[18px] py-4 hover:border-brand"
                 >
-                  <span className="flex size-10 items-center justify-center rounded-control bg-table-head text-ink-2">
+                  <span className="flex size-10 items-center justify-center rounded-control bg-table-head text-heading-2">
                     <FileBarChart className="size-5" aria-hidden="true" />
                   </span>
-                  <span className="flex items-center justify-between gap-2 font-semibold text-ink">
+                  <span className="flex items-center justify-between gap-2 font-semibold text-heading">
                     {r.title}
                     <ArrowLeft className="size-4 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
                   </span>

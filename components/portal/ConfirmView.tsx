@@ -63,12 +63,12 @@ export function ConfirmView({
 
   return (
     <div className="flex flex-col gap-5">
-      <p className="text-xl font-semibold text-ink">أهلًا {firstName}</p>
+      <p className="text-xl font-semibold text-heading">أهلًا {firstName}</p>
 
       <article className={`rounded-card border bg-card px-4 py-4 ${expired ? "border-danger/30" : "border-line"}`}>
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <div className="font-semibold text-ink">{document}</div>
+            <div className="font-semibold text-heading">{document}</div>
             {detail && (
               <bdi dir="ltr" className="num text-muted">
                 {detail}
@@ -92,7 +92,7 @@ export function ConfirmView({
         <div role="status" className="flex flex-col items-center gap-2 rounded-card border border-ok/30 bg-ok-bg px-4 py-6 text-center">
           <CheckCircle2 className="size-9 text-ok" aria-hidden="true" />
           <p className="text-lg font-semibold text-ok">وصلنا ردّك، شكرًا</p>
-          <p className="text-ink-2">
+          <p className="text-heading-2">
             {answered === "renew" ? "رح نتواصل معك قريبًا عشان التجديد." : "رح نذكّرك قبل الموعد، وإذا بدك تجدد تواصل معنا."}
           </p>
         </div>
@@ -111,7 +111,7 @@ export function ConfirmView({
             type="button"
             onClick={() => answer("received")}
             disabled={pending !== null}
-            className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-control border border-field-border bg-card px-4 text-lg font-semibold text-ink disabled:opacity-60"
+            className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-control border border-field-border bg-card px-4 text-lg font-semibold text-heading disabled:opacity-60"
           >
             {pending === "received" ? <LoaderCircle className="size-5 animate-spin motion-reduce:animate-none" aria-hidden="true" /> : <CheckCircle2 className="size-5" aria-hidden="true" />}
             استلمت

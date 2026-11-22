@@ -8,7 +8,7 @@ import { MoneyText } from "@/components/MoneyText";
 import { Note } from "@/components/Note";
 import { StatusTag } from "@/components/StatusTag";
 import { Timeline } from "@/components/Timeline";
-import { PROPERTY_KINDS } from "@/components/staff/customers/AssetsSection";
+import { PROPERTY_KINDS } from "@/lib/property-kinds";
 import { CancelPolicy } from "@/components/staff/policies/CancelPolicy";
 import { POLICY_STATE } from "@/components/staff/policies/PoliciesView";
 import { daysLeftLabel } from "@/lib/format";
@@ -32,7 +32,7 @@ function Field({ label, children, tone }: { label: string; children: ReactNode; 
   return (
     <div className="min-w-0">
       <div className="text-[12.5px] text-muted">{label}</div>
-      <div className={`mt-1 font-medium ${tone === "danger" ? "text-danger" : "text-ink"}`}>{children}</div>
+      <div className={`mt-1 font-medium ${tone === "danger" ? "text-danger" : "text-heading"}`}>{children}</div>
     </div>
   );
 }
@@ -70,7 +70,7 @@ export function PolicyView({
             </Link>{" "}
             / <span className="num">{policy.number}</span>
           </nav>
-          <h1 className="mt-2 flex flex-wrap items-center gap-3 text-xl font-semibold text-ink">
+          <h1 className="mt-2 flex flex-wrap items-center gap-3 text-xl font-semibold text-heading">
             تأمين {policy.type.name}
             <StatusTag tone={state.tone}>
               {policy.state === "active" || policy.state === "expiring" || policy.state === "expired" ? daysLeftLabel(policy.daysLeft) : state.label}
@@ -102,7 +102,7 @@ export function PolicyView({
       <div className="flex flex-wrap items-start gap-6">
         <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-6">
           <Card>
-            <h2 className="mb-[18px] text-lg font-semibold text-ink">بيانات البوليصة</h2>
+            <h2 className="mb-[18px] text-lg font-semibold text-heading">بيانات البوليصة</h2>
             <div className="grid gap-x-6 gap-y-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(180px, 100%), 1fr))" }}>
               <Field label="العميل">
                 <Link href={`/customers/${policy.customer.id}`} className="hover:underline">
@@ -151,12 +151,12 @@ export function PolicyView({
                 </Field>
               )}
             </div>
-            {policy.notes && <p className="mt-5 border-t border-line-2 pt-4 whitespace-pre-line text-ink-2">{policy.notes}</p>}
+            {policy.notes && <p className="mt-5 border-t border-line-2 pt-4 whitespace-pre-line text-heading-2">{policy.notes}</p>}
           </Card>
 
           {policy.money && (
             <Card>
-              <h2 className="mb-4 text-lg font-semibold text-ink">الحساب</h2>
+              <h2 className="mb-4 text-lg font-semibold text-heading">الحساب</h2>
               {policy.money.length === 0 ? (
                 <p className="text-muted">ما في ذمة على هاي البوليصة (القسط صفر).</p>
               ) : (
@@ -219,7 +219,7 @@ export function PolicyView({
           )}
 
           <Card>
-            <h2 className="mb-3.5 text-lg font-semibold text-ink">تاريخ التجديدات</h2>
+            <h2 className="mb-3.5 text-lg font-semibold text-heading">تاريخ التجديدات</h2>
             {policy.chain.length <= 1 ? (
               <p className="text-muted">هاي أول بوليصة بالسلسلة. لما تتجدد، الجديدة بتطلع هون.</p>
             ) : (
@@ -250,7 +250,7 @@ export function PolicyView({
 
         <aside className="flex min-w-0 flex-[1_1_300px] flex-col gap-6">
           <Card>
-            <h2 className="mb-3.5 text-lg font-semibold text-ink">التنبيهات</h2>
+            <h2 className="mb-3.5 text-lg font-semibold text-heading">التنبيهات</h2>
             <p className="text-muted">تنبيهات واتساب قبل الانتهاء بتطلع هون لما يجهز محرّك التنبيهات (6.1). وبتوقف لحالها أول ما تتجدد البوليصة.</p>
           </Card>
           {documents}

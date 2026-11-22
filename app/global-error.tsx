@@ -18,13 +18,13 @@ export default function GlobalError({ error, retry }: { error: unknown; retry: (
         <title>صار خطأ · مكتب الوفاء</title>
         <main className="flex flex-1 items-center justify-center px-4 py-16">
           <div className="flex w-full max-w-md flex-col items-center gap-4 text-center">
-            <h1 className="text-xl font-semibold text-ink">النظام ما فتح</h1>
+            <h1 className="text-xl font-semibold text-heading">النظام ما فتح</h1>
             <p className="text-muted">صار خطأ وإحنا بنفتح النظام. ممكن يزبط من المحاولة الثانية.</p>
             <ErrorDetails error={error} />
             <button
               type="button"
               onClick={() => retry()}
-              className="mt-2 min-h-control rounded-control bg-ink px-[18px] font-medium text-on-ink hover:bg-ink-2"
+              className="mt-2 min-h-control rounded-control bg-brand px-[18px] font-medium text-on-brand hover:bg-brand-hover"
             >
               محاولة ثانية
             </button>

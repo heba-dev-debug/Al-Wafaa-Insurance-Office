@@ -11,12 +11,12 @@ export function Steps({ steps, current }: { steps: string[]; current: number }) 
             key={label}
             aria-current={state === "current" ? "step" : undefined}
             className={`flex items-center gap-2.5 rounded-[12px] border bg-card px-4 py-2.5 font-medium ${
-              state === "current" ? "border-ink text-ink" : state === "done" ? "border-line text-ok" : "border-line text-muted"
+              state === "current" ? "border-brand text-heading" : state === "done" ? "border-line text-ok" : "border-line text-muted"
             }`}
           >
             <span
               className={`num flex size-[26px] items-center justify-center rounded-pill text-sm ${
-                state === "current" ? "bg-ink text-on-ink" : state === "done" ? "bg-ok-bg" : "bg-neutral-bg"
+                state === "current" ? "bg-brand text-on-brand" : state === "done" ? "bg-ok-bg" : "bg-neutral-bg"
               }`}
             >
               {state === "done" ? <Check className="size-3.5" strokeWidth={2.5} aria-hidden="true" /> : i + 1}

@@ -21,7 +21,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="min-w-0">
       <div className="text-[12.5px] text-muted">{label}</div>
-      <div className="mt-1 font-medium text-ink">{children}</div>
+      <div className="mt-1 font-medium text-heading">{children}</div>
     </div>
   );
 }
@@ -70,7 +70,7 @@ export function LicenseView({
               license.customer.name
             )}
           </nav>
-          <h1 className="mt-2 flex flex-wrap items-center gap-3 text-xl font-semibold text-ink">
+          <h1 className="mt-2 flex flex-wrap items-center gap-3 text-xl font-semibold text-heading">
             <span>{title}</span>
             {stateTag(license.state, license.daysLeft)}
           </h1>
@@ -91,7 +91,7 @@ export function LicenseView({
 
       {renewing && canWrite && live && (
         <section aria-label="تجديد الرخصة" className="flex flex-col gap-3">
-          <h2 className="text-lg font-semibold text-ink">تجديد الرخصة</h2>
+          <h2 className="text-lg font-semibold text-heading">تجديد الرخصة</h2>
           <LicenseForm renewFrom={license} />
         </section>
       )}
@@ -99,7 +99,7 @@ export function LicenseView({
       <div className="flex flex-wrap items-start gap-6">
         <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-6">
           <Card>
-            <h2 className="mb-[18px] text-lg font-semibold text-ink">بيانات الرخصة</h2>
+            <h2 className="mb-[18px] text-lg font-semibold text-heading">بيانات الرخصة</h2>
             <div className="grid gap-x-6 gap-y-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(180px, 100%), 1fr))" }}>
               <Field label="العميل">
                 <Link href={`/customers/${license.customer.id}`} className="hover:underline">
@@ -145,11 +145,11 @@ export function LicenseView({
               </Field>
               {license.responsible && <Field label="المسؤول">{license.responsible}</Field>}
             </div>
-            {license.notes && <p className="mt-5 border-t border-line-2 pt-4 whitespace-pre-line text-ink-2">{license.notes}</p>}
+            {license.notes && <p className="mt-5 border-t border-line-2 pt-4 whitespace-pre-line text-heading-2">{license.notes}</p>}
           </Card>
 
           <Card>
-            <h2 className="mb-3.5 text-lg font-semibold text-ink">تاريخ التجديدات</h2>
+            <h2 className="mb-3.5 text-lg font-semibold text-heading">تاريخ التجديدات</h2>
             {license.chain.length <= 1 ? (
               <p className="text-muted">هاي أول رخصة بالسلسلة. لما تتجدد، الجديدة بتطلع هون.</p>
             ) : (
@@ -181,7 +181,7 @@ export function LicenseView({
 
         <aside className="flex min-w-0 flex-[1_1_300px] flex-col gap-6">
           <Card>
-            <h2 className="mb-3.5 text-lg font-semibold text-ink">التنبيهات</h2>
+            <h2 className="mb-3.5 text-lg font-semibold text-heading">التنبيهات</h2>
             <p className="text-muted">
               تنبيهات واتساب قبل الانتهاء بتطلع هون لما يجهز محرّك التنبيهات (6.1). النظام بيذكّر بس، والتجديد الرسمي عند الجهات المختصة.
             </p>

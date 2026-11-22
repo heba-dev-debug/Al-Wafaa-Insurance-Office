@@ -98,14 +98,14 @@ export function CallResultView({ followUp, today }: { followUp: FollowUpDetail; 
       <section className="flex flex-wrap items-center gap-4 rounded-card border border-line bg-card px-[22px] py-5">
         <span
           className={`flex size-[52px] shrink-0 items-center justify-center rounded-pill text-xl font-semibold ${
-            r.daysLeft < 0 ? "bg-danger-bg text-danger" : "bg-table-head text-ink"
+            r.daysLeft < 0 ? "bg-danger-bg text-danger" : "bg-table-head text-heading"
           }`}
           aria-hidden="true"
         >
           {r.customer.name.charAt(0)}
         </span>
         <div className="min-w-0 flex-1">
-          <div className="font-semibold text-ink">
+          <div className="font-semibold text-heading">
             <Link href={`/customers/${r.customer.id}`} className="hover:underline">
               {r.customer.name}
             </Link>
@@ -191,10 +191,10 @@ export function CallResultView({ followUp, today }: { followUp: FollowUpDetail; 
 
       {r.history.length > 0 && (
         <section className="rounded-card border border-line bg-card px-[22px] py-5">
-          <h2 className="mb-3 text-lg font-semibold text-ink">التواصل قبل</h2>
+          <h2 className="mb-3 text-lg font-semibold text-heading">التواصل قبل</h2>
           <ul className="flex flex-col gap-3">
             {r.history.map((h, i) => (
-              <li key={i} className="text-ink-2">
+              <li key={i} className="text-heading-2">
                 <span className="font-medium">{OUTCOMES.find((o) => o.value === h.outcome)?.label}</span>
                 <span className="text-muted">
                   {" "}

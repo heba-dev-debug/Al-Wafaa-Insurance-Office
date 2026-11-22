@@ -10,19 +10,11 @@ import { FormActions, FormGrid } from "@/components/FormSection";
 import { Note } from "@/components/Note";
 import { archiveAsset, saveProperty, saveVehicle, type PropertyInput } from "@/lib/actions/assets";
 import type { Property, Vehicle } from "@/lib/queries/types";
+import { PROPERTY_KINDS } from "@/lib/property-kinds";
 
 // Vehicles and properties on the customer file (4.5): add, edit and archive, each written once
 // and pointed at by policies and licenses later (D-38).
 
-export const PROPERTY_KINDS: { value: PropertyInput["kind"]; label: string }[] = [
-  { value: "house", label: "منزل" },
-  { value: "apartment", label: "شقة" },
-  { value: "shop", label: "محل" },
-  { value: "building", label: "مبنى" },
-  { value: "land", label: "أرض" },
-  { value: "warehouse", label: "مخزن" },
-  { value: "other", label: "غيره" },
-];
 const kindLabel = (k: string) => PROPERTY_KINDS.find((p) => p.value === k)?.label ?? "عقار";
 
 type Editing = { kind: "vehicle"; vehicle?: Vehicle } | { kind: "property"; property?: Property } | null;
@@ -123,7 +115,7 @@ export function AssetsSection({
 function AssetCard({ icon, title, sub, actions }: { icon: ReactNode; title: string; sub: ReactNode; actions?: ReactNode }) {
   return (
     <section className="flex flex-wrap items-start gap-5 rounded-card border border-line bg-card px-[22px] py-5">
-      <span className="flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-note-info-bg text-ink-2">{icon}</span>
+      <span className="flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-note-info-bg text-heading-2">{icon}</span>
       <div className="min-w-0 flex-[1_1_220px]">
         <div className="text-md font-medium">{title}</div>
         {sub && <div className="mt-1 text-muted">{sub}</div>}
@@ -203,8 +195,8 @@ function VehicleForm({ customerId, vehicle, onDone }: { customerId: string; vehi
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4 rounded-card border border-ink bg-card px-[22px] py-5">
-      <h3 className="font-semibold text-ink">{vehicle ? "تعديل المركبة" : "مركبة جديدة"}</h3>
+    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4 rounded-card border border-brand bg-card px-[22px] py-5">
+      <h3 className="font-semibold text-heading">{vehicle ? "تعديل المركبة" : "مركبة جديدة"}</h3>
       {formError && (
         <Note tone="danger" role="alert">
           {formError}
@@ -252,8 +244,8 @@ function PropertyForm({ customerId, property, onDone }: { customerId: string; pr
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4 rounded-card border border-ink bg-card px-[22px] py-5">
-      <h3 className="font-semibold text-ink">{property ? "تعديل العقار" : "عقار جديد"}</h3>
+    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4 rounded-card border border-brand bg-card px-[22px] py-5">
+      <h3 className="font-semibold text-heading">{property ? "تعديل العقار" : "عقار جديد"}</h3>
       {formError && (
         <Note tone="danger" role="alert">
           {formError}

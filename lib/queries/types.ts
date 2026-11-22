@@ -664,7 +664,11 @@ export type ImportResult = {
     policies: number;
     policies_in_system: number;
     excel_rows: number;
+    /** The daily update (D-47): rows the same as last time, and customers updated. */
+    unchanged?: number;
+    updated?: number;
   };
+  updates?: { rows: number; increases: number; payments: number; mismatches: { row: number; excel: string; system: string }[] } | null;
   money: Record<string, { due: ImportMoneyLine; paid: ImportMoneyLine; remaining: ImportMoneyLine }>;
 };
 
@@ -696,6 +700,10 @@ export type ImportRowItem = {
   values: Partial<Record<string, string>>;
   fixed: string[];
   match: { customerId: string; number: string; name: string; reason: string } | null;
+  /** The daily update (D-47): the customer an earlier import made, and the money's difference. */
+  update: { customerId: string; number: string | null; remaining: string | null; delta: string | null } | null;
+  /** The very same row was imported before: left out. */
+  unchanged: boolean;
   parsed: { phones: string[]; expiresOn: string | null; due: string | null; paid: string | null; currency: string; idLast4: string | null };
   createdIds: { customer_id?: string; policy_id?: string } | null;
 };
@@ -837,4 +845,27 @@ export type MergePreview = {
   merge: MergeSide;
   /** Rows per table that move to the one we keep, e.g. { policies: 2, payments: 5 }. */
   moves: Record<string, number>;
+};
+
+// --- The bell 🔔 (D-48) ---
+
+export type StaffNotification = {
+  id: string;
+  forDay: string;
+  title: string;
+  lines: { text: string; url: string }[];
+  read: boolean;
+};
+
+// --- Exchange rates (D-49) ---
+
+export type ExchangeRate = {
+  currency: "USD" | "JOD";
+  /** Shekels for one unit: the office's of today, else the latest bank rate. Null: no rate yet. */
+  rate: string | null;
+  source: "bank" | "office" | null;
+  rateOn: string | null;
+  bankRate: string | null;
+  bankOn: string | null;
+  confirmedToday: boolean;
 };

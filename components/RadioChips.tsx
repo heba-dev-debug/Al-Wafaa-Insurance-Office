@@ -52,7 +52,7 @@ export function RadioChips({
             <label
               key={option.value}
               className={`inline-flex min-h-control-sm cursor-pointer items-center rounded-small border px-3 text-sm font-medium transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50 ${
-                on ? "border-ink bg-ink text-on-ink" : "border-field-border bg-card text-text hover:bg-table-head"
+                on ? "border-brand bg-brand text-on-brand" : "border-field-border bg-card text-text hover:bg-table-head"
               }`}
             >
               <input

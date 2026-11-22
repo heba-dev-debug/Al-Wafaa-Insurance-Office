@@ -65,7 +65,7 @@ export function ChangePasswordForm({ username }: { username: string }) {
       <Field label="كلمة السر الجديدة مرة ثانية" error={tried ? errors.again : null} required>
         {(aria) => <PasswordInput aria={aria} value={again} onChange={setAgain} show={show} autoComplete="new-password" />}
       </Field>
-      <button type="button" onClick={() => setShow((s) => !s)} aria-pressed={show} className="flex items-center gap-2 self-start text-sm text-muted hover:text-ink">
+      <button type="button" onClick={() => setShow((s) => !s)} aria-pressed={show} className="flex items-center gap-2 self-start text-sm text-muted hover:text-heading">
         {show ? <Eye className="size-4" aria-hidden="true" /> : <EyeOff className="size-4" aria-hidden="true" />}
         {show ? "إخفاء كلمات السر" : "إظهار كلمات السر"}
       </button>

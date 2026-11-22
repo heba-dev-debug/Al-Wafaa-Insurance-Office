@@ -1,4 +1,4 @@
-import { ShieldCheck } from "lucide-react";
+import { BrandMark } from "@/components/BrandMark";
 import { DateText } from "@/components/DateText";
 import { MoneyText } from "@/components/MoneyText";
 import { OfficeWhatsapp } from "@/components/portal/ConfirmView";
@@ -17,9 +17,9 @@ export function PortalView({ token, portal }: { token: string; portal: Extract<P
   return (
     <div className="flex min-h-screen justify-center bg-ground">
       <div className="flex w-full max-w-[460px] flex-col">
-        <header className="bg-ink px-5 pt-6 pb-5 text-on-ink">
+        <header className="border-b border-line bg-ink px-5 pt-6 pb-5 text-on-ink">
           <div className="flex items-center gap-2.5">
-            <ShieldCheck className="size-[22px] text-gold" strokeWidth={1.7} aria-hidden="true" />
+            <BrandMark size={32} className="shrink-0" />
             <span className="font-semibold">{portal.office}</span>
           </div>
           <h1 className="mt-4 text-[22px] font-semibold">أهلًا {portal.firstName}</h1>
@@ -39,7 +39,7 @@ export function PortalView({ token, portal }: { token: string; portal: Extract<P
 
         <main className="flex flex-1 flex-col gap-6 px-4 py-5">
           <section aria-labelledby="docs" className="flex flex-col gap-3">
-            <h2 id="docs" className="font-semibold text-ink">
+            <h2 id="docs" className="font-semibold text-heading">
               وثائقك
             </h2>
             {portal.documents.length ? (
@@ -55,13 +55,13 @@ export function PortalView({ token, portal }: { token: string; portal: Extract<P
 
           {portal.payments.length > 0 && (
             <section aria-labelledby="payments" className="flex flex-col gap-3">
-              <h2 id="payments" className="font-semibold text-ink">
+              <h2 id="payments" className="font-semibold text-heading">
                 دفعاتك
               </h2>
               <ul className="divide-y divide-line rounded-card border border-line bg-card">
                 {portal.payments.map((p, i) => (
                   <li key={i} className="flex items-center justify-between gap-3 px-4 py-3">
-                    <span className="text-ink-2">
+                    <span className="text-heading-2">
                       <DateText value={p.paidAt} /> · {METHOD[p.method]}
                     </span>
                     <MoneyText value={p.amount} tone="ok" />

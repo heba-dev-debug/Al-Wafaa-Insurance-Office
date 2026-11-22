@@ -170,6 +170,7 @@ export async function getImportRows(jobId: string, filter: ImportRowFilter, page
         else values[field] = v;
       }
       const match = parsed.match as { customer_id: string; number: string; name: string; reason: string } | undefined;
+      const update = parsed.update as { customer_id: string; number?: string; remaining?: string; delta?: string } | undefined;
       return {
         id: r.id,
         rowNo: r.row_no,
@@ -179,6 +180,10 @@ export async function getImportRows(jobId: string, filter: ImportRowFilter, page
         values,
         fixed: Object.keys(fixes),
         match: match ? { customerId: match.customer_id, number: match.number, name: match.name, reason: match.reason } : null,
+        update: update
+          ? { customerId: update.customer_id, number: update.number ?? null, remaining: update.remaining ?? null, delta: update.delta ?? null }
+          : null,
+        unchanged: parsed.unchanged === true,
         parsed: {
           phones: (parsed.phones as string[] | undefined) ?? [],
           expiresOn: (parsed.expires_on as string | undefined) ?? null,

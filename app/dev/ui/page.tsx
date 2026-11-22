@@ -27,7 +27,7 @@ export default function Page({ searchParams }: PageProps<"/dev/ui">) {
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 py-8 md:px-10">
       <div>
         <p className="text-[13.5px] text-muted">للفريق بس، مش بالإنتاج</p>
-        <h1 className="mt-1 text-xl font-semibold text-ink">المكوّنات المشتركة</h1>
+        <h1 className="mt-1 text-xl font-semibold text-heading">المكوّنات المشتركة</h1>
       </div>
 
       <Section title="Button">
@@ -235,7 +235,7 @@ async function DemoTable({ searchParams }: { searchParams: PageProps<"/dev/ui">[
 function Section({ title, id, children }: { title: string; id?: string; children: ReactNode }) {
   return (
     <section id={id} className="flex scroll-mt-6 flex-col gap-3">
-      <h2 className="num self-start text-lg font-semibold text-ink">{title}</h2>
+      <h2 className="num self-start text-lg font-semibold text-heading">{title}</h2>
       {children}
     </section>
   );

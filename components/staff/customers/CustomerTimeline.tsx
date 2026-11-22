@@ -44,7 +44,7 @@ export function CustomerTimeline({ items }: { items: TimelineItem[] }) {
           <li key={i} className="flex gap-3">
             <span className={`mt-1.5 size-2.5 shrink-0 rounded-full ${l.dot}`} aria-hidden="true" />
             <div className="min-w-0">
-              <div className="font-medium text-ink">{l.title}</div>
+              <div className="font-medium text-heading">{l.title}</div>
               <div className="text-[13px] text-muted">
                 <DateText value={e.at} style="datetime" />
                 {e.staff && <> · {e.staff}</>}

@@ -88,7 +88,7 @@ function columns(onePage: boolean): Column<PaperRefRow>[] {
       header: "العميل",
       cell: (r) =>
         r.customer ? (
-          <Link href={`/customers/${r.customer.id}`} className="font-medium text-ink hover:underline">
+          <Link href={`/customers/${r.customer.id}`} className="font-medium text-heading hover:underline">
             {r.customer.name}
           </Link>
         ) : (
@@ -125,7 +125,7 @@ function SearchForm({
     <Card>
       <Form action={PATH} role="search" className="grid items-end gap-4 sm:grid-cols-[repeat(auto-fit,minmax(150px,1fr))]">
         <label className="grid gap-1.5">
-          <span className="text-sm font-medium text-ink">الدفتر</span>
+          <span className="text-sm font-medium text-heading">الدفتر</span>
           <select name="ledger" defaultValue={filters.ledgerId} className={`${inputClass} pe-3`}>
             <option value="">كل الدفاتر</option>
             {ledgers.map((l) => (
@@ -136,15 +136,15 @@ function SearchForm({
           </select>
         </label>
         <label className="grid gap-1.5">
-          <span className="text-sm font-medium text-ink">الصفحة</span>
+          <span className="text-sm font-medium text-heading">الصفحة</span>
           <input name="pg" inputMode="numeric" defaultValue={filters.ledgerPage ?? ""} className={`${inputClass} num`} />
         </label>
         <label className="grid gap-1.5">
-          <span className="text-sm font-medium text-ink">رقم السند</span>
+          <span className="text-sm font-medium text-heading">رقم السند</span>
           <input name="receipt" inputMode="numeric" placeholder="مثلًا 4418" defaultValue={filters.receiptNo} className={`${inputClass} num`} />
         </label>
         <label className="grid gap-1.5">
-          <span className="text-sm font-medium text-ink">اسم العميل أو رقمه</span>
+          <span className="text-sm font-medium text-heading">اسم العميل أو رقمه</span>
           <input name="customer" placeholder="اختياري" defaultValue={filters.customer} className={inputClass} />
         </label>
         <button type="submit" className={buttonClass("primary")}>
@@ -172,7 +172,7 @@ function LedgersCard({ ledgers }: { ledgers: Ledger[] }) {
         <ul className="divide-y divide-line border-t border-line">
           {ledgers.map((l) => (
             <li key={l.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-[22px] py-3">
-              <Link href={`${PATH}?ledger=${l.id}`} className="font-medium text-ink hover:underline">
+              <Link href={`${PATH}?ledger=${l.id}`} className="font-medium text-heading hover:underline">
                 {ledgerName(l)}
               </Link>
               <span className="text-sm text-muted">
@@ -257,7 +257,7 @@ export function ArchiveView({
           </Card>
           {onePage && (
             <Card>
-              <h2 className="mb-3 text-lg font-semibold text-ink">صورة الصفحة</h2>
+              <h2 className="mb-3 text-lg font-semibold text-heading">صورة الصفحة</h2>
               {page?.photoUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element -- a 5-minute signed link from the private bucket
                 <img

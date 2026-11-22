@@ -14,6 +14,47 @@ export type Database = {
   }
   public: {
     Tables: {
+      exchange_rates: {
+        Row: {
+          archive_reason: string | null
+          archived_at: string | null
+          archived_by: string | null
+          created_at: string
+          created_by: string | null
+          currency: string
+          id: string
+          ils_per_unit: number
+          rate_on: string
+          source: string
+          updated_at: string | null
+          updated_by: string | null
+        }
+        Insert: { currency: string; ils_per_unit: number; rate_on: string; source: string }
+        Update: { archive_reason?: string | null; archived_at?: string | null }
+        Relationships: []
+      }
+      push_subscriptions: {
+        Row: {
+          archive_reason: string | null
+          archived_at: string | null
+          archived_by: string | null
+          auth: string
+          created_at: string
+          created_by: string | null
+          device: string | null
+          endpoint: string
+          id: string
+          last_error: string | null
+          last_sent_at: string | null
+          p256dh: string
+          staff_id: string
+          updated_at: string | null
+          updated_by: string | null
+        }
+        Insert: { auth: string; device?: string | null; endpoint: string; p256dh: string; staff_id: string }
+        Update: { last_error?: string | null; last_sent_at?: string | null }
+        Relationships: []
+      }
       audit_log: {
         Row: {
           action: string
@@ -3706,6 +3747,36 @@ export type Database = {
       }
     }
     Functions: {
+      daily_notifications: { Args: never; Returns: number }
+      mark_notifications_read: { Args: never; Returns: number }
+      my_notifications: {
+        Args: never
+        Returns: { created_at: string; for_day: string; id: string; lines: Json; read_at: string | null; title: string }[]
+      }
+      notifications_unread: { Args: never; Returns: number }
+      convert_amount: { Args: { p_amount: number; p_from: string; p_to: string }; Returns: Json }
+      current_exchange_rates: {
+        Args: never
+        Returns: {
+          bank_on: string
+          bank_rate: number
+          confirmed_today: boolean
+          currency: string
+          ils_per_unit: number
+          office_rate: number
+          rate_on: string
+          source: string
+        }[]
+      }
+      push_digest: {
+        Args: never
+        Returns: { auth: string; body: string; endpoint: string; id: string; p256dh: string; title: string; url: string }[]
+      }
+      push_result: { Args: { p_error?: string; p_gone?: boolean; p_id: string; p_ok: boolean }; Returns: undefined }
+      push_subscribe: { Args: { p_auth: string; p_device?: string; p_endpoint: string; p_p256dh: string }; Returns: string }
+      push_unsubscribe: { Args: { p_endpoint: string }; Returns: boolean }
+      record_bank_rates: { Args: { p_on: string; p_rates: Json }; Returns: number }
+      set_office_rate: { Args: { p_currency: string; p_on?: string; p_rate: number }; Returns: string }
       add_document: {
         Args: {
           p_file_name: string

@@ -48,6 +48,12 @@ export function ImportReport({ result }: { result: ImportResult }) {
             ["عملاء انضافلهم", c.customers_merged],
             ["سيارات", c.vehicles],
             ["بوالص", c.policies],
+            ...(c.updated || c.unchanged
+              ? [
+                  ["عملاء تحدّثوا", c.updated ?? 0],
+                  ["ما تغيّروا", c.unchanged ?? 0],
+                ]
+              : []),
           ].map(([label, n]) => (
             <div key={label as string} className="rounded-card border border-line px-4 py-3">
               <dt className="text-sm text-muted">{label}</dt>
@@ -55,6 +61,16 @@ export function ImportReport({ result }: { result: ImportResult }) {
             </div>
           ))}
         </dl>
+
+        {result.updates && result.updates.rows > 0 && (
+          <Note tone={result.updates.mismatches.length ? "danger" : "secure"} title="التحديث اليومي">
+            {formatCount(result.updates.rows)} عميل من استيراد سابق: {formatCount(result.updates.increases)} انضافلهم ذمة بالفرق،
+            و{formatCount(result.updates.payments)} انسجّلتلهم دفعة بالفرق.{" "}
+            {result.updates.mismatches.length
+              ? `${formatCount(result.updates.mismatches.length)} عميل اللي عليه بالنظام مش زي الملف: الصفوف ${result.updates.mismatches.map((m) => m.row).join("، ")}.`
+              : "كل واحد منهم عليه بالنظام نفس اللي بالملف."}
+          </Note>
+        )}
 
         {Object.entries(result.money).map(([cur, m]) => (
           <div key={cur} className="relative max-w-full overflow-x-auto" tabIndex={0} role="region" aria-label={`المبالغ بالـ${CURRENCY[cur] ?? cur}`}>

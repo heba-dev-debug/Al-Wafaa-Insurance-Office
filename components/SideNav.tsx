@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { KeyRound, LogOut, ShieldCheck } from "lucide-react";
+import { KeyRound, LogOut } from "lucide-react";
 import { signOut } from "@/lib/actions/auth";
 import type { StaffViewer } from "@/lib/queries/types";
 import { ROLE_LABEL, isActive, visibleGroups } from "@/components/staff/nav";
+import { BrandMark } from "@/components/BrandMark";
 
-export type ShellCounts = { today: number; assignedToMe: number };
+export type ShellCounts = { today: number; assignedToMe: number; unread?: number };
 
 export function SideNav({
   viewer,
@@ -22,11 +23,9 @@ export function SideNav({
   const groups = visibleGroups(viewer.permissions);
 
   return (
-    <div className="flex min-h-full flex-col gap-[22px] bg-ink px-4 py-[26px] text-on-ink">
+    <div className="flex min-h-full flex-col gap-[22px] border-e border-line bg-ink px-4 py-[26px] text-on-ink">
       <Link href="/today" onClick={onNavigate} className="flex items-center gap-3 rounded-control px-2">
-        <span className="flex size-11 items-center justify-center rounded-[12px] bg-ink-2 text-gold">
-          <ShieldCheck className="size-[26px]" strokeWidth={1.7} aria-hidden="true" />
-        </span>
+        <BrandMark size={44} className="shrink-0" />
         <span>
           <span className="block text-lg font-bold">مكتب الوفاء</span>
           <span className="block text-sm text-on-ink-faint">للتأمين</span>
@@ -56,7 +55,7 @@ export function SideNav({
                   <Icon className="size-5 shrink-0" strokeWidth={1.7} aria-hidden="true" />
                   {label}
                   {badge === "today" && counts.today > 0 && (
-                    <span className="num ms-auto rounded-pill bg-gold px-[9px] py-0.5 text-xs font-semibold text-ink">
+                    <span className="num ms-auto rounded-pill bg-gold px-[9px] py-0.5 text-xs font-semibold text-heading">
                       {counts.today}
                     </span>
                   )}
@@ -78,8 +77,8 @@ export function SideNav({
         <Link
           href="/account"
           onClick={onNavigate}
-          aria-label="حسابي: تغيير كلمة السر"
-          title="تغيير كلمة السر"
+          aria-label="حسابي: كلمة السر والإشعارات"
+          title="حسابي: كلمة السر والإشعارات"
           className="flex size-11 items-center justify-center rounded-control text-nav-text hover:bg-nav-hover hover:text-on-ink"
         >
           <KeyRound className="size-5" strokeWidth={1.7} aria-hidden="true" />

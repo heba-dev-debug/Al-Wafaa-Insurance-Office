@@ -53,7 +53,7 @@ async function NewLicense({ searchParams }: Pick<PageProps<"/licenses/new">, "se
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="text-[12.5px] text-muted">الرخصة لـ</div>
-            <Link href={`/customers/${data.customer.id}`} className="font-medium text-ink hover:underline">
+            <Link href={`/customers/${data.customer.id}`} className="font-medium text-heading hover:underline">
               {data.customer.name}
             </Link>
             <span className="num ms-2 text-sm text-muted">{data.customer.number}</span>

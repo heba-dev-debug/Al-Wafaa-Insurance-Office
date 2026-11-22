@@ -49,7 +49,7 @@ function PasswordField({
             onClick={onToggle}
             aria-label={show ? "إخفاء كلمة السر" : "إظهار كلمة السر"}
             aria-pressed={show}
-            className="absolute inset-y-0 end-0 flex w-11 items-center justify-center rounded-control text-muted hover:text-ink"
+            className="absolute inset-y-0 end-0 flex w-11 items-center justify-center rounded-control text-muted hover:text-heading"
           >
             {show ? <Eye className="size-5" aria-hidden="true" /> : <EyeOff className="size-5" aria-hidden="true" />}
           </button>
@@ -101,10 +101,10 @@ export function ActivateView({
       }}
     >
       <div>
-        <h1 className="text-xl font-semibold text-ink">أهلا {name}</h1>
+        <h1 className="text-xl font-semibold text-heading">أهلا {name}</h1>
         <p className="mt-1.5 text-base text-muted">
           {mode === "reset" ? "اختار كلمة سر جديدة لحسابك. القديمة بتوقف، وبتفوت بعدها" : "اختار كلمة سر لحسابك. بتفوت بعدها"} باسم المستخدم{" "}
-          <span dir="ltr" className="font-semibold text-ink">
+          <span dir="ltr" className="font-semibold text-heading">
             {username}
           </span>
           .

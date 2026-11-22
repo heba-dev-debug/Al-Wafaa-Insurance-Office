@@ -6,35 +6,42 @@
  * Usage: bg-ink, text-gold-text, border-line, rounded-card, h-control, text-kpi…
  */
 @theme {
-  /* Brand */
-  --color-ink: #0e2433;
-  --color-ink-2: #16344a;
-  --color-ink-3: #1c3e56;
-  --color-gold: #c9a45c;
-  --color-gold-text: #8a6526;
+  /* Brand (white and gold, 21/11/2026). "ink" is now the panel surface (white): the side menu,
+     the customer header, the sign-in panel. Text that used the old navy uses "heading". */
+  --color-brand: #8f6d2b; /* buttons and the selected page: white text on it reads clearly */
+  --color-brand-hover: #7a5c22;
+  --color-on-brand: #ffffff;
+  --color-gold: #a8823a; /* the logo and gold accents */
+  --color-gold-text: #7a5c1f; /* gold as small text */
+  --color-gold-soft: #f8f0de; /* selected rows, soft highlights */
+  --color-heading: #2b261e;
+  --color-heading-2: #4a4237;
+  --color-ink: #ffffff;
+  --color-ink-2: #faf6ee;
+  --color-ink-3: #f8f0de;
 
   /* Surfaces */
-  --color-ground: #f6f4ef;
+  --color-ground: #fbf9f5;
   --color-card: #ffffff;
-  --color-table-head: #faf8f3;
-  --color-table-head-line: #d9d2c3;
-  --color-grid: #e6e1d5;
-  --color-line: #e8e3d8;
-  --color-line-2: #eeeae1;
-  --color-field-border: #dcd6c9;
-  --color-search-border: #e2dccf;
+  --color-table-head: #fbf8f2;
+  --color-table-head-line: #e3d9c6;
+  --color-grid: #ece5d7;
+  --color-line: #eee7da;
+  --color-line-2: #f2ece2;
+  --color-field-border: #e0d7c6;
+  --color-search-border: #e6ddcc;
 
   /* Text */
-  --color-text: #1b2733;
-  --color-muted: #5b6672;
-  --color-on-ink: #ffffff;
-  --color-on-ink-muted: #b9c6d2;
-  --color-nav-text: #c3cfd9;
-  --color-nav-group: #7f93a4;
-  --color-nav-hover: #163448;
-  --color-nav-line: #1f3f55;
-  --color-ink-border: #3b5a70;
-  --color-on-ink-faint: #9fb0bf;
+  --color-text: #2b261e;
+  --color-muted: #6f675b;
+  --color-on-ink: #2b261e;
+  --color-on-ink-muted: #6f675b;
+  --color-nav-text: #5f574b;
+  --color-nav-group: #9a9082;
+  --color-nav-hover: #faf3e3;
+  --color-nav-line: #eee7da;
+  --color-ink-border: #e3d7bd;
+  --color-on-ink-faint: #8a8172;
 
   /* Status: always paired with a text label, never color alone */
   --color-danger-bg: #fdecea;
@@ -47,16 +54,16 @@
   --color-danger-border: #f0c9c2;
   --color-neutral-bg: #f1efea;
   --color-neutral: #4a5560;
-  --color-info-bg: #e8eef4;
-  --color-info: #1c3e56;
+  --color-info-bg: #f6efe1;
+  --color-info: #5c4a2a;
   --color-note-warn-bg: #fef6ea;
   --color-note-warn-border: #f6ddb5;
   --color-note-warn-text: #6e3a06;
-  --color-note-info-bg: #eef3f7;
-  --color-note-info-border: #d3dfe9;
+  --color-note-info-bg: #fbf6ec;
+  --color-note-info-border: #ebdfc7;
 
   /* Type: the font itself comes from next/font in app/layout.tsx */
-  --font-sans: var(--font-plex-arabic), system-ui, sans-serif;
+  --font-sans: var(--font-readex), system-ui, sans-serif;
   --text-xs: 12px;
   --text-sm: 13px;
   --text-base: 14px;
@@ -73,8 +80,8 @@
   --spacing-control: 44px;
   --spacing-control-sm: 36px;
   --spacing-sidebar: 256px;
-  --shadow-soft: 0 1px 2px rgb(14 36 51 / 0.04), 0 4px 16px -6px rgb(14 36 51 / 0.08);
-  --shadow-float: 0 2px 4px rgb(14 36 51 / 0.04), 0 18px 40px -12px rgb(14 36 51 / 0.18);
+  --shadow-soft: 0 1px 2px rgb(60 45 20 / 0.04), 0 4px 16px -6px rgb(60 45 20 / 0.08);
+  --shadow-float: 0 2px 4px rgb(60 45 20 / 0.04), 0 18px 40px -12px rgb(60 45 20 / 0.18);
 }
 
 /* The bar that runs out under UndoToast. */

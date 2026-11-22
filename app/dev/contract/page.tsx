@@ -102,7 +102,7 @@ export default function Page() {
     <main className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-4 py-8 md:px-10">
       <div>
         <p className="text-[13.5px] text-muted">للفريق بس، مش بالإنتاج</p>
-        <h1 className="mt-1 text-xl font-semibold text-ink">فحص العقد والسرعة</h1>
+        <h1 className="mt-1 text-xl font-semibold text-heading">فحص العقد والسرعة</h1>
         <p className="mt-1 text-muted">
           كل دالة قراءة بـ <code>lib/queries</code> بتشتغل هون بصلاحياتك، ومعها الوقت. الأحمر أبطأ من ثانيتين أو فيه خطأ.
         </p>
@@ -111,7 +111,7 @@ export default function Page() {
         <Results />
       </Suspense>
       <section className="flex flex-col gap-3">
-        <h2 className="text-lg font-semibold text-ink">الـ actions بكل قسم</h2>
+        <h2 className="text-lg font-semibold text-heading">الـ actions بكل قسم</h2>
         <ul className="grid gap-3 sm:grid-cols-2">
           {Object.entries(ACTIONS).map(([module, mod]) => (
             <li key={module} className="rounded-card border border-line bg-card px-4 py-3">

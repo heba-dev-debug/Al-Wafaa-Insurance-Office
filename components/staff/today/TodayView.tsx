@@ -76,7 +76,7 @@ export function TodayView({
       header: "العميل",
       cell: (r) => (
         <>
-          <Link href={`/customers/${r.customer.id}`} className="font-medium text-ink hover:underline">
+          <Link href={`/customers/${r.customer.id}`} className="font-medium text-heading hover:underline">
             {r.customer.name}
           </Link>
           <div className="text-[12.5px] text-muted">{phoneText(r.customer.phone)}</div>
@@ -188,7 +188,7 @@ export function TodayView({
       <Card padded={false}>
         <div className="flex flex-col gap-3 px-[22px] pt-[18px] pb-3.5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-lg font-semibold text-ink">مين لازم نتصل فيه اليوم</h2>
+            <h2 className="text-lg font-semibold text-heading">مين لازم نتصل فيه اليوم</h2>
             <Link
               href={withQuery(PATH, query, { mine: mine ? undefined : "1", page: undefined })}
               className={buttonClass(mine ? "primary" : "secondary", "sm")}
@@ -205,12 +205,12 @@ export function TodayView({
           {data.rows.map((r) => (
             <li key={r.id} className="flex flex-col gap-1.5 px-[22px] py-4">
               <div className="flex items-start justify-between gap-3">
-                <Link href={`/customers/${r.customer.id}`} className="font-medium text-ink hover:underline">
+                <Link href={`/customers/${r.customer.id}`} className="font-medium text-heading hover:underline">
                   {r.customer.name}
                 </Link>
                 <StatusTag tone={tone(r)}>{daysLeftLabel(r.daysLeft)}</StatusTag>
               </div>
-              <Link href={subjectHref(r)} className="text-ink-2 hover:underline">
+              <Link href={subjectHref(r)} className="text-heading-2 hover:underline">
                 {r.subject.kind}
                 {r.subject.detail && (
                   <>

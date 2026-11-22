@@ -20,11 +20,11 @@ export function StatusPage({
       <div className="flex w-full max-w-md flex-col items-center gap-4 text-center">
         <LogoMark className="size-12" />
         {code && (
-          <p className="num text-[56px] leading-none font-bold text-ink/15" aria-hidden="true">
+          <p className="num text-[56px] leading-none font-bold text-heading/15" aria-hidden="true">
             {code}
           </p>
         )}
-        <h1 className="text-xl font-semibold text-ink">{title}</h1>
+        <h1 className="text-xl font-semibold text-heading">{title}</h1>
         <p className="max-w-sm text-muted">{text}</p>
         {children}
         {actions && <div className="mt-2 flex flex-wrap justify-center gap-2.5">{actions}</div>}
@@ -37,7 +37,7 @@ export function StatusPage({
 export function StatusCard({ title, text, actions, children }: { title: string; text: ReactNode; actions?: ReactNode; children?: ReactNode }) {
   return (
     <section className="flex flex-col items-center gap-3 rounded-card border border-line bg-card px-6 py-14 text-center">
-      <h1 className="text-xl font-semibold text-ink">{title}</h1>
+      <h1 className="text-xl font-semibold text-heading">{title}</h1>
       <p className="max-w-sm text-muted">{text}</p>
       {children}
       {actions && <div className="mt-2 flex flex-wrap justify-center gap-2.5">{actions}</div>}
