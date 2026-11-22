@@ -6,6 +6,9 @@
 #   Secrets:   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
 #   Variables: NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
 #   On the Worker (not here): the secret SUPABASE_SECRET_KEY
+#   For notifications and the morning job (D-48, D-49), optional until set:
+#     Variable NEXT_PUBLIC_VAPID_PUBLIC_KEY; Secrets VAPID_PRIVATE_KEY and CRON_SECRET (copied
+#     onto the Worker as secrets by this run).
 name: Deploy
 
 on:
@@ -26,6 +29,9 @@ jobs:
     env:
       NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
       NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+      NEXT_PUBLIC_VAPID_PUBLIC_KEY: ${{ vars.NEXT_PUBLIC_VAPID_PUBLIC_KEY }}
+      VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+      CRON_SECRET: ${{ secrets.CRON_SECRET }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
@@ -51,9 +57,22 @@ jobs:
         # The server reads the two public settings while it runs too (lib/env.ts), not only at
         # build time: they go on the Worker as plain variables. The secret key stays a Worker secret.
         run: |
+          extra=()
+          if [ -n "$NEXT_PUBLIC_VAPID_PUBLIC_KEY" ]; then extra+=(--var "NEXT_PUBLIC_VAPID_PUBLIC_KEY:$NEXT_PUBLIC_VAPID_PUBLIC_KEY"); fi
           npx opennextjs-cloudflare deploy -- \
             --var "NEXT_PUBLIC_SUPABASE_URL:$NEXT_PUBLIC_SUPABASE_URL" \
-            --var "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:$NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"
+            --var "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:$NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY" \
+            "${extra[@]}"
+      - name: Notification and morning-job secrets on the Worker (D-48)
+        # From GitHub Secrets straight onto the Worker, never printed. Skipped until they're set.
+        run: |
+          for name in VAPID_PRIVATE_KEY CRON_SECRET; do
+            if [ -n "${!name}" ]; then
+              printf '%s' "${!name}" | npx wrangler secret put "$name" --name wafaa >/dev/null && echo "$name set"
+            else
+              echo "$name not set yet"
+            fi
+          done
       - name: The address alwafaa.pages.dev (deploy/pages)
         working-directory: deploy/pages
         run: |
