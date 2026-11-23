@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { DateText } from "@/components/DateText";
 import { MoneyText } from "@/components/MoneyText";
 import { OUTCOME } from "@/components/staff/today/TodayView";
@@ -15,10 +16,10 @@ function line(e: TimelineItem): { dot: string; title: ReactNode } {
       return {
         dot: e.reversed ? "bg-neutral" : "bg-ok",
         title: (
-          <>
+          <Link href={`/finance/payments/${e.id}`} className="hover:underline">
             دفعة <MoneyText value={e.amount} tone={e.reversed ? undefined : "ok"} className={e.reversed ? "line-through" : ""} />
-            {e.reversed && " (انصححت)"}
-          </>
+            {e.reversed && " (انصححت)"} <span className="num text-[13px] font-normal text-muted">{e.ref}</span>
+          </Link>
         ),
       };
     case "contact":

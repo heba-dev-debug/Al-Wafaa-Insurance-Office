@@ -211,7 +211,7 @@ type DbEvent = {
 function toTimelineItem(e: DbEvent): TimelineItem {
   switch (e.kind) {
     case "payment":
-      return { kind: e.kind, at: e.at, ref: e.ref ?? "", amount: { amount: e.amount ?? "0", currency: e.currency ?? "ILS" }, reversed: e.reversed, staff: e.staff };
+      return { kind: e.kind, at: e.at, id: e.detail ?? "", ref: e.ref ?? "", amount: { amount: e.amount ?? "0", currency: e.currency ?? "ILS" }, reversed: e.reversed, staff: e.staff };
     case "contact":
       return { kind: e.kind, at: e.at, outcome: e.detail as ContactOutcome, staff: e.staff };
     case "whatsapp_message":
