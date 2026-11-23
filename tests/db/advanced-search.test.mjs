@@ -80,6 +80,9 @@ describe("payments", () => {
     assert.deepEqual(r.totals, { ILS: "600.00" });
     assert.equal((await pay(office, { amount_min: "700" })).total, 0);
     assert.equal((await pay(office, { customer: "عوده", method: "cash" })).total, 1);
+    // By the words of the name, the father's name skipped or not; the words in order.
+    assert.equal((await pay(office, { customer: "احمد  عوده" })).total, 1);
+    assert.equal((await pay(office, { customer: "عوده احمد" })).total, 0);
   });
 
   test("followup has no finance: no payments", async () => {
