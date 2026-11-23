@@ -13,6 +13,7 @@ import { Steps } from "@/components/Steps";
 import { Timeline } from "@/components/Timeline";
 import { FormDemo } from "@/components/dev/FormDemo";
 import { InteractiveDemo } from "@/components/dev/InteractiveDemo";
+import { WipeOfficeData } from "@/components/staff/import/WipeOfficeData";
 import { daysLeftLabel } from "@/lib/format";
 import { DEMO_FILTERS, countDemo, getDemoRows, type DemoRow } from "@/lib/mocks/ui";
 import { one } from "@/lib/url";
@@ -156,6 +157,10 @@ export default function Page({ searchParams }: PageProps<"/dev/ui">) {
             ]}
           />
         </Card>
+      </Section>
+
+      <Section title="مسح كل البيانات (صفحة الاستيراد)">
+        <WipeOfficeData counts={{ customers: 13, policies: 12, licenses: 4, receivables: 12, payments: 12, documents: 1, imports: 0 }} />
       </Section>
     </main>
   );

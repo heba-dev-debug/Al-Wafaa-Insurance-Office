@@ -200,3 +200,22 @@ export async function getImportRows(jobId: string, filter: ImportRowFilter, page
     pageSize: PAGE_SIZE,
   };
 }
+
+export type WipeCounts = {
+  customers: number;
+  policies: number;
+  licenses: number;
+  receivables: number;
+  payments: number;
+  documents: number;
+  imports: number;
+};
+
+/** What «مسح كل البيانات» would clear now (wipe_counts), or null for whoever may not wipe. */
+export async function getWipeCounts(): Promise<WipeCounts | null> {
+  await requirePermission("import");
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("wipe_counts");
+  if (error) return null;
+  return data as unknown as WipeCounts;
+}

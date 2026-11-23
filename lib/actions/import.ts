@@ -308,3 +308,24 @@ export async function abandonImport(jobId: string, reason: string): Promise<Acti
   revalidatePath(`/import/${jobId}`);
   return { ok: true, data: null };
 }
+
+/** The sentence the person types to wipe; the database checks it too. */
+const WIPE_SENTENCE = "امسح كل البيانات";
+
+/**
+ * «مسح كل البيانات والبدء من جديد» (23/11): the database clears the office's data, keeps a copy
+ * in wipe_backup and writes the audit line (wipe_office_data). Then a fresh import.
+ */
+export async function wipeOfficeData(sentence: string): Promise<ActionResult<null>> {
+  await requirePermission("import");
+  if (sentence.trim() !== WIPE_SENTENCE) return fail("invalid_input", `اكتبي «${WIPE_SENTENCE}» بالزبط.`, "sentence");
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("wipe_office_data", { p_confirm: sentence.trim() });
+  if (error) {
+    if (error.message === "forbidden") return fail("forbidden", "ما عندك صلاحية المسح.");
+    if (error.message === "invalid_input") return fail("invalid_input", `اكتبي «${WIPE_SENTENCE}» بالزبط.`, "sentence");
+    return fromDb(error);
+  }
+  revalidatePath("/", "layout");
+  return { ok: true, data: null };
+}
