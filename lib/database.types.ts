@@ -4627,6 +4627,9 @@ export type Database = {
         Args: { p_token: string; p_user: string }
         Returns: boolean
       }
+      wipe_counts: { Args: never; Returns: Json }
+      wipe_office_data: { Args: { p_confirm: string }; Returns: Json }
+      wipe_tables: { Args: never; Returns: string[] }
     }
     Enums: {
       [_ in never]: never
