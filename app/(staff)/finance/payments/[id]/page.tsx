@@ -60,9 +60,16 @@ async function Receipt({ params, searchParams }: Pick<PageProps<"/finance/paymen
     ],
     ["المبلغ", <MoneyText key="amount" value={p.amount} className="text-lg" />],
     ["الطريقة", methodText(p)],
-    ["التاريخ", <DateText key="date" value={p.paidAt} style="datetime" />],
+    ["تاريخ الدفع", <DateText key="date" value={p.paidAt} style="datetime" />],
     ["مين دفع", payerText(p)],
     ["مستلم", p.receivedBy ?? "—"],
+    [
+      "انسجلت بالنظام",
+      <>
+        <DateText key="entered" value={p.enteredAt} style="datetime" />
+        {p.enteredBy ? ` · ${p.enteredBy}` : ""}
+      </>,
+    ],
   ];
   if (p.paperRef) {
     const r = p.paperRef;
@@ -74,7 +81,18 @@ async function Receipt({ params, searchParams }: Pick<PageProps<"/finance/paymen
       </span>,
     ]);
   }
+  else rows.push(["المرجع الورقي", <span key="ref" className="text-muted">ما انكتب رقم سند ولا دفتر</span>]);
   if (p.note) rows.push(["ملاحظات", p.note]);
+  rows.push([
+    "صورة السند",
+    documents.length > 0 ? (
+      <a key="photo" href="#attachments" className="text-heading-2 underline print:no-underline">
+        {documents.length === 1 ? "في صورة مرفقة، تحت" : `في ${documents.length} مرفقات، تحت`}
+      </a>
+    ) : (
+      <span key="photo" className="text-muted">ما في صورة لسا. ارفعيها تحت</span>
+    ),
+  ]);
 
   return (
     <>
@@ -180,7 +198,7 @@ async function Receipt({ params, searchParams }: Pick<PageProps<"/finance/paymen
         </div>
       )}
 
-      <Card className="print:hidden">
+      <Card id="attachments" className="print:hidden">
         <DocumentsPanel
           link={{ kind: "payment", id: p.id }}
           documents={documents}

@@ -119,7 +119,7 @@ export type CustomerDoc = {
 
 /** One line of the customer's timeline (4.3). */
 export type TimelineItem =
-  | { kind: "payment"; at: string; ref: string; amount: Money; reversed: boolean; staff: string | null }
+  | { kind: "payment"; at: string; id: string; ref: string; amount: Money; reversed: boolean; staff: string | null }
   | { kind: "contact"; at: string; outcome: ContactOutcome; staff: string | null }
   | { kind: "whatsapp_message" | "whatsapp_call"; at: string; status: string; staff: string | null }
   | { kind: "policy_new" | "policy_renewed"; at: string; ref: string; type: string; staff: string | null };
@@ -204,6 +204,9 @@ export type PaymentDetail = {
   note: string | null;
   customer: { id: string; number: string; name: string };
   receivedBy: string | null;
+  /** When it was typed into the system and by whom (paidAt is when the money came in). */
+  enteredAt: string;
+  enteredBy: string | null;
   allocations: { receivableId: string; number: string; description: string; amount: Money; remainingNow: Money }[];
   paperRef: { ledgerNumber: number; ledgerLabel: string | null; page: number; line: number | null; receiptNo: string | null } | null;
   reversal: { reason: string; at: string; by: string | null } | null;

@@ -64,6 +64,8 @@ describe("customer_timeline", () => {
     const pay = t.find((e) => e.kind === "payment");
     assert.equal(pay.amount, "200.00");
     assert.equal(pay.reversed, false);
+    // The line opens the payment: it carries the payment's id.
+    assert.equal(pay.detail, await one(db, "select id::text from public.payments where number = $1", [pay.ref]));
     assert.equal(t.filter((e) => e.kind === "policy_new").length, 3);
     const times = t.map((e) => Date.parse(e.at));
     assert.deepEqual(times, [...times].sort((a, b) => b - a));

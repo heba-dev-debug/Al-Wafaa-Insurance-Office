@@ -49,6 +49,15 @@ describe("search", () => {
     assert.deepEqual(rows.map((r) => r.id), [ids.odeh]);
   });
 
+  test("by the words of the name, in order, with others between: «محمد عوده» yes, «عوده محمد» no", async () => {
+    await as(db, office, (tx) => tx.query("insert into public.customers (full_name) values ('محمد يوسف عودة')"));
+    const rows = await list(office, { q: "محمد عوده" });
+    assert.equal(rows.length, 2);
+    assert.ok(rows.some((r) => r.id === ids.odeh));
+    assert.equal((await list(office, { q: "عوده محمد" })).length, 0);
+    await as(db, office, (tx) => tx.query("update public.customers set archived_at = now(), archive_reason = 'تجربة' where full_name = 'محمد يوسف عودة'"));
+  });
+
   test("by phone written any way", async () => {
     for (const q of ["0599123456", "0599-123-456", "+970 599 123 456", "٠٥٩٩١٢٣٤٥٦"]) {
       const rows = await list(office, { q });

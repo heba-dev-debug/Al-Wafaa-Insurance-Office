@@ -44,7 +44,9 @@ export function GlobalSearch() {
       setPending(false);
       setResults(found);
       setSearched(query);
-      setActive(found.length ? 0 : -1);
+      // One result: Enter opens it. Several (similar names): nothing is picked for the person;
+      // they choose with the arrows or a click.
+      setActive(found.length === 1 ? 0 : -1);
       setOpen(true);
     }, 300);
     return () => clearTimeout(timer);
@@ -83,7 +85,7 @@ export function GlobalSearch() {
       setActive((a) => (a <= 0 ? ordered.length - 1 : a - 1));
     } else if (e.key === "Enter") {
       e.preventDefault();
-      go(ordered[Math.max(active, 0)]);
+      if (active >= 0) go(ordered[active]);
     }
   }
 

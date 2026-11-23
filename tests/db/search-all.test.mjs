@@ -83,10 +83,24 @@ describe("what it finds", () => {
     assert.ok((await search(office, "4418")).some((r) => r.kind === "payment" && r.id === ids.payment));
   });
 
-  test("nothing for an empty box, and at most 5 of a kind", async () => {
+  test("a name by its words: the father's name can be skipped", async () => {
+    await as(db, office, (tx) => tx.query("insert into public.customers (full_name) values ('خالد يوسف حمدان'), ('خالد حمدان')"));
+    const names = (await search(office, "خالد حمدان")).filter((r) => r.kind === "customer").map((r) => r.title);
+    assert.deepEqual(names.sort(), ["خالد حمدان", "خالد يوسف حمدان"]);
+  });
+
+  test("a customer's name brings their payments, each with its date and receipt", async () => {
+    const pay = (await search(office, "محمد عودة")).find((r) => r.kind === "payment" && r.id === ids.payment);
+    assert.ok(pay);
+    assert.match(pay.title, /ILS 600\.00 · \d{2}\/\d{2}\/\d{4} \d{2}:\d{2}/);
+    assert.match(pay.subtitle, /محمد عودة · P-\d+ · سند 4418/);
+  });
+
+  test("nothing for an empty box; similar names all show (up to 15 customers)", async () => {
     assert.equal((await search(office, "  ")).length, 0);
-    for (let i = 0; i < 7; i++) await as(db, office, (tx) => tx.query("insert into public.customers (full_name) values ($1)", [`محمد تجربة ${i}`]));
-    assert.ok((await search(office, "محمد")).filter((r) => r.kind === "customer").length <= 5);
+    for (let i = 0; i < 17; i++) await as(db, office, (tx) => tx.query("insert into public.customers (full_name) values ($1)", [`محمد تجربة ${i}`]));
+    const found = (await search(office, "محمد")).filter((r) => r.kind === "customer").length;
+    assert.ok(found > 5 && found <= 15);
   });
 });
 

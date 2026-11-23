@@ -115,6 +115,9 @@ describe("payment form and receipt", () => {
     assert.equal(d.allocations.length, 2);
     assert.equal(d.customer_remaining, "800.00");
     assert.equal(d.reversal, null);
+    // When it was typed in and by whom, apart from when it was paid.
+    assert.equal(d.entered_by, `Test ${office.username}`);
+    assert.ok(Date.parse(d.entered_at) > 0);
     assert.equal(await as(db, followup, (tx) => one(tx, "select public.payment_detail($1)", [pid])), null);
   });
 });

@@ -149,6 +149,8 @@ type DbPaymentDetail = {
   note: string | null;
   customer: { id: string; number: string; name: string };
   received_by: string | null;
+  entered_at: string;
+  entered_by: string | null;
   allocations: { receivable_id: string; number: string; description: string; amount: string; remaining_now: string }[];
   paper_ref: { ledger_number: number; ledger_label: string | null; page: number; line: number | null; receipt_no: string | null } | null;
   reversal: { reason: string; at: string; by: string | null } | null;
@@ -179,6 +181,8 @@ export async function getPayment(id: string): Promise<PaymentDetail | null> {
     note: d.note,
     customer: d.customer,
     receivedBy: d.received_by,
+    enteredAt: d.entered_at,
+    enteredBy: d.entered_by,
     allocations: d.allocations.map((a) => ({
       receivableId: a.receivable_id,
       number: a.number,
