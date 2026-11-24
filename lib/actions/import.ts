@@ -329,3 +329,41 @@ export async function wipeOfficeData(sentence: string): Promise<ActionResult<nul
   revalidatePath("/", "layout");
   return { ok: true, data: null };
 }
+
+/** Leaves out every row of the import that still waits for a decision (24/11). Returns how many. */
+export async function skipWaitingRows(jobId: string): Promise<ActionResult<{ count: number }>> {
+  await requirePermission("import");
+  if (!UUID.test(jobId)) return fail("not_found", "ما لقينا الاستيراد.");
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("import_skip_waiting", { p_job: jobId });
+  if (error) return fromDb(error);
+  revalidatePath(`/import/${jobId}`);
+  return { ok: true, data: { count: Number(data) || 0 } };
+}
+
+/**
+ * For the search box when it finds nobody: is the name in a file that waits for approval?
+ * Then the person is told the file isn't in the system yet (24/11). Only for whoever may import
+ * (RLS on import_rows); anyone else gets null.
+ */
+export async function findInWaitingImport(q: string): Promise<{ jobId: string; count: number } | null> {
+  const text = String(q ?? "").trim().slice(0, 100);
+  if (text.length < 2) return null;
+  const supabase = await createClient();
+  const { data: jobs } = await supabase
+    .from("import_jobs")
+    .select("id")
+    .in("status", ["review", "validating", "committing"])
+    .is("archived_at", null)
+    .order("created_at", { ascending: false })
+    .limit(1);
+  const jobId = jobs?.[0]?.id;
+  if (!jobId) return null;
+  const like = `%${text.replace(/[%_\\]/g, (c) => "\\" + c)}%`;
+  const { count } = await supabase
+    .from("import_rows")
+    .select("id", { count: "exact", head: true })
+    .eq("job_id", jobId)
+    .ilike("parsed->>name", like);
+  return { jobId, count: count ?? 0 };
+}

@@ -4169,6 +4169,7 @@ export type Database = {
         Args: { p_resolution: string; p_row: string }
         Returns: undefined
       }
+      import_skip_waiting: { Args: { p_job: string }; Returns: number }
       import_row_phones: {
         Args: { p_fixes: Json; p_mapping: Json; p_raw: Json }
         Returns: Record<string, unknown>

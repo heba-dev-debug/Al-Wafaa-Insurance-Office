@@ -160,6 +160,13 @@ export function ImportReview({
         </Note>
       )}
       {job.result && <ImportReport result={job.result} />}
+      {!closed && !job.archived && (
+        <Note tone="warn" title="لسا ولا إشي من هالملف دخل النظام">
+          الملف انقرأ: {formatCount(job.rows)} صف. بس العملاء والمبالغ ما بيطلعوا بالبحث ولا بالشاشات ولا بالأرقام إلا بعد
+          ما تضغطي «استيراد» على اليسار.
+          {job.waiting > 0 && <> قبلها في {formatCount(job.waiting)} صف بدهم قرار: صححيهم أو استبعديهم كلهم بكبسة وحدة.</>}
+        </Note>
+      )}
 
       {!closed && (
         <KpiGrid>

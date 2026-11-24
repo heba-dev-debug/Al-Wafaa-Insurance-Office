@@ -12,6 +12,7 @@ import {
   commitImportRows,
   finishImportCommit,
   setImportBalanceDate,
+  skipWaitingRows,
   startImportCommit,
   validateImport,
 } from "@/lib/actions/import";
@@ -126,7 +127,24 @@ export function ImportActions({ job, isOwner, yesterday }: { job: ImportJobDetai
 
       {inReview && (
         <>
-          {job.waiting > 0 && <Note tone="warn">في {formatCount(job.waiting)} صف لسا بدهم قرار قبل الاعتماد.</Note>}
+          {job.waiting > 0 && (
+            <>
+              <Note tone="warn">
+                في {formatCount(job.waiting)} صف لسا بدهم قرار قبل الاعتماد. صححي اللي بتعرفيه، والباقي استبعديه مرة وحدة.
+              </Note>
+              <ConfirmInline
+                label={`استبعدي الـ${formatCount(job.waiting)} صف الباقيين`}
+                confirmLabel="آه، استبعديهم"
+                variant="secondary"
+                warning="ما بيدخلوا النظام هلأ. بضلوا محفوظين هون تحت «مستبعدة» بكل خاناتهم، عشان تضيفيهم بإيدك بعدين."
+                onConfirm={async () => {
+                  const res = await skipWaitingRows(job.id);
+                  if (!res.ok) return { ok: false, message: res.error.message };
+                  router.refresh();
+                }}
+              />
+            </>
+          )}
           {isOwner ? (
             <ConfirmInline
               label={`استيراد ${formatCount(Math.max(ready, 0))} صف`}
