@@ -64,6 +64,9 @@ export function ImportList({ jobs }: { jobs: ImportJobRow[] }) {
                     <td className="num px-4 py-3">{formatCount(j.rows)}</td>
                     <td className="px-4 py-3">
                       {j.archived ? <StatusTag tone="neutral">ملغي</StatusTag> : <StatusTag tone={TONE[j.status]}>{JOB_STATUS_LABEL[j.status]}</StatusTag>}
+                      {!j.archived && (j.status === "review" || j.status === "validating") && (
+                        <div className="mt-1 text-sm text-warn">لسا ما دخل النظام: افتحيه واعتمديه</div>
+                      )}
                     </td>
                     <td className="px-4 py-3">{j.createdBy ?? "—"}</td>
                     <td className="whitespace-nowrap px-4 py-3">

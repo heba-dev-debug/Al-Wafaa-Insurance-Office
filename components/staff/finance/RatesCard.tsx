@@ -27,7 +27,8 @@ export function RatesCard({ rates, canSet }: { rates: ExchangeRate[]; canSet: bo
   const [amount, setAmount] = useState("");
   const [from, setFrom] = useState("JOD");
   const [to, setTo] = useState("ILS");
-  const [result, setResult] = useState<string | null>(null);
+  // Each currency on its own line with its amount (24/11): mixed in one line, RTL scrambled them.
+  const [result, setResult] = useState<{ currency: string; amount: string }[] | null>(null);
   const [convertError, setConvertError] = useState<string | null>(null);
   const [converting, setConverting] = useState(false);
 
@@ -48,7 +49,11 @@ export function RatesCard({ rates, canSet }: { rates: ExchangeRate[]; canSet: bo
     const res = await convertAmount(amount, from, to);
     setConverting(false);
     if (!res.ok) setConvertError(res.error.message);
-    else setResult(`${formatAmount(amount)} ${NAME[from]} = ${formatAmount(res.data.amount)} ${NAME[to]}`);
+    else
+      setResult([
+        { currency: from, amount: formatAmount(amount) },
+        { currency: to, amount: formatAmount(res.data.amount) },
+      ]);
   }
 
   const missing = rates.filter((r) => !r.confirmedToday);
@@ -142,9 +147,16 @@ export function RatesCard({ rates, canSet }: { rates: ExchangeRate[]; canSet: bo
           </Button>
         </form>
         {result && (
-          <p className="num m-0 text-lg font-semibold" role="status">
-            {result}
-          </p>
+          <dl className="m-0 flex max-w-xs flex-col gap-1.5" role="status">
+            {result.map((r, i) => (
+              <div key={i} className="flex items-baseline justify-between gap-4 border-b border-line pb-1.5 last:border-0">
+                <dt className="text-muted">{i === 0 ? `المبلغ بالـ${NAME[r.currency]}` : `بالـ${NAME[r.currency]}`}</dt>
+                <dd className="num m-0 text-lg font-semibold" dir="ltr">
+                  {r.amount}
+                </dd>
+              </div>
+            ))}
+          </dl>
         )}
         {convertError && <p className="m-0 text-sm text-danger">{convertError}</p>}
         <p className="m-0 text-sm text-muted">الذمة والدفعة بيضلّوا بعملتهم. هاد الحساب للمعرفة بس، وما بينحفظ.</p>

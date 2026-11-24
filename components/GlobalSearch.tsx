@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
 import { LoaderCircle, Search } from "lucide-react";
+import { findInWaitingImport } from "@/lib/actions/import";
 import { searchAll } from "@/lib/actions/search";
 import type { SearchKind, SearchResult } from "@/lib/queries/types";
 
@@ -28,6 +29,8 @@ export function GlobalSearch() {
   const [active, setActive] = useState(-1);
   const [pending, setPending] = useState(false);
   const [searched, setSearched] = useState("");
+  // Nothing found but the name is in a file not approved yet (24/11).
+  const [waiting, setWaiting] = useState<{ jobId: string; count: number } | null>(null);
   const box = useRef<HTMLDivElement>(null);
   const latest = useRef("");
 
@@ -39,8 +42,10 @@ export function GlobalSearch() {
       latest.current = query;
       setPending(true);
       const found = await searchAll(query);
+      const inFile = found.length === 0 ? await findInWaitingImport(query) : null;
       // Only the answer to the last thing typed.
       if (latest.current !== query) return;
+      setWaiting(inFile);
       setPending(false);
       setResults(found);
       setSearched(query);
@@ -128,7 +133,19 @@ export function GlobalSearch() {
           className="absolute inset-x-0 top-[calc(100%+6px)] z-30 max-h-[70vh] overflow-y-auto rounded-card border border-line bg-card py-2 shadow-lg"
         >
           {ordered.length === 0 ? (
-            <p className="px-4 py-3 text-muted">ما في نتائج لـ «{searched}». جرّبي الاسم، الهاتف، اللوحة، أو «دفتر 7 ص 32».</p>
+            waiting ? (
+              <div className="px-4 py-3">
+                <p className="text-muted">ما في نتائج لـ «{searched}» بالنظام.</p>
+                <p className="mt-1 font-medium text-warn">
+                  {waiting.count > 0 ? `«${searched}» موجود بملف Excel لسا ما اعتمدتيه.` : "في ملف Excel لسا ما اعتمدتيه."}{" "}
+                  <a href={`/import/${waiting.jobId}`} className="underline" onClick={() => setOpen(false)}>
+                    افتحيه واعتمديه
+                  </a>
+                </p>
+              </div>
+            ) : (
+              <p className="px-4 py-3 text-muted">ما في نتائج لـ «{searched}». جرّبي الاسم، الهاتف، اللوحة، أو «دفتر 7 ص 32».</p>
+            )
           ) : (
             GROUPS.map((g) => {
               const items = ordered.filter((r) => g.kinds.includes(r.kind));

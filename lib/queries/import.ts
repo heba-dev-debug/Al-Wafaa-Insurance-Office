@@ -219,3 +219,21 @@ export async function getWipeCounts(): Promise<WipeCounts | null> {
   if (error) return null;
   return data as unknown as WipeCounts;
 }
+
+/**
+ * A file read but not approved yet (24/11): every staff screen says so, since nothing in it is
+ * in the system until the commit. Null for anyone without the import permission (RLS).
+ */
+export async function getWaitingImport(): Promise<{ id: string; fileName: string; rows: number } | null> {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("import_jobs")
+    .select("id, file_name, totals")
+    .in("status", ["validating", "review", "committing"])
+    .is("archived_at", null)
+    .order("created_at", { ascending: false })
+    .limit(1);
+  const j = data?.[0];
+  if (!j) return null;
+  return { id: j.id, fileName: j.file_name, rows: Number((j.totals as { rows?: number } | null)?.rows ?? 0) };
+}
