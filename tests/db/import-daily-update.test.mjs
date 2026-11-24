@@ -94,14 +94,11 @@ describe("checking the updated ledger", () => {
     assert.equal(r.parsed.match, undefined);
   });
 
-  test("an amount that went down waits for the manager", () => {
+  test("an amount that went down is a payment of the difference, decided on its own (24/11: Excel is the source)", () => {
     const r = day2rows[2];
     assert.equal(r.status, "conflict");
     assert.equal(r.parsed.update.delta, "-200.00");
-  });
-
-  test("the commit refuses until the drop is decided", async () => {
-    await assert.rejects(as(db, owner, (tx) => tx.query("select public.import_commit_start($1)", [day2])), (e) => /need a decision/.test(e.detail));
+    assert.equal(r.resolution, "pay");
   });
 
   test("pay is only for a drop; clearing the unchanged row's skip is refused", async () => {

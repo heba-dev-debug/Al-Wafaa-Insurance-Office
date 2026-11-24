@@ -30,6 +30,9 @@ test("the waiting rows are skipped, the ready ones stay, and the commit can star
     await as(db, importer, (tx) => tx.query("insert into public.import_rows (job_id, row_no, raw) values ($1, $2, $3)", [job, i + 2, raw]));
   }
   await as(db, importer, (tx) => one(tx, "select public.import_validate($1, 0, 500)", [job]));
+  // Since 20261124110000 the database decides these rows itself; put them back as a person left
+  // them, for the button that leaves out whatever still waits.
+  await db.query("update public.import_rows set status = 'error', resolution = null where job_id = $1 and row_no > 2", [job]);
 
   await assert.rejects(as(db, followup, (tx) => one(tx, "select public.import_skip_waiting($1)", [job])), /forbidden/);
 

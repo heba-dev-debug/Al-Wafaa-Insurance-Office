@@ -52,28 +52,37 @@ describe("the currency of a ledger row", () => {
     assert.equal(b.parsed.currency, "USD");
   });
 
-  test("a plain number with «دينار» in the name cell stops for a person", async () => {
+  // 24/11: the Excel is the source. The import no longer stops: the row takes the currency it
+  // names (dinar first), never shekels by default, and says so (a warning and a note line).
+  const autoCurrency = (r) => r.issues.find((i) => i.field === "currency" && i.message.startsWith("اتصلّح لحاله"));
+  const fixesOf = (r) => one(db, "select fixes from public.import_rows where id = $1", [r.id]);
+
+  test("a plain number with «دينار» in the name cell is a dinar debt, said", async () => {
     const [r] = await check([{ "الأسم للمؤمن": "زبون الملاحظة 1596ص4 باقي عليه دينار", المبلغ: "1600" }]);
-    assert.equal(r.status, "error");
-    assert.equal(currencyIssue(r).level, "error");
-    assert.match(currencyIssue(r).message, /دينار/);
+    assert.equal(r.status, "valid");
+    assert.equal(r.parsed.currency, "JOD");
+    assert.match(autoCurrency(r).message, /دينار/);
+    assert.match((await fixesOf(r)).notes, /العملة من Excel: دينار/);
   });
 
-  test("«دينار» in a notes column stops it too", async () => {
+  test("«دينار» in a notes column makes it dinars too", async () => {
     const [r] = await check([{ "الأسم للمؤمن": "زبون الدفتر", المبلغ: "900", "تاريخ الدفعة": "دفع 100 دينار" }]);
-    assert.equal(r.status, "error");
+    assert.equal(r.status, "valid");
+    assert.equal(r.parsed.currency, "JOD");
   });
 
-  test("two currencies in the amount cell stop for a person", async () => {
+  test("two currencies in the amount cell: the dinar, said", async () => {
     const [r] = await check([{ "الأسم للمؤمن": "زبون العملتين", المبلغ: "500 دينار 200 شيكل" }]);
-    assert.equal(r.status, "error");
+    assert.notEqual(r.status, "error");
+    assert.equal(r.parsed.currency, "JOD");
+    assert.ok(autoCurrency(r));
   });
 
   test("a person's choice of currency stands, and the row is checked again", async () => {
     const [r] = await check([{ "الأسم للمؤمن": "زبون التصحيح دينار", المبلغ: "700" }]);
-    assert.equal(r.status, "error");
-    const res = await as(db, importer, (tx) => one(tx, "select public.import_fix_row($1, $2)", [r.id, { currency: "دينار" }]));
-    assert.equal(res.parsed.currency, "JOD");
+    assert.equal(r.parsed.currency, "JOD");
+    const res = await as(db, importer, (tx) => one(tx, "select public.import_fix_row($1, $2)", [r.id, { currency: "شيكل" }]));
+    assert.equal(res.parsed.currency, "ILS");
     assert.equal(res.status, "valid");
   });
 
@@ -84,13 +93,14 @@ describe("the currency of a ledger row", () => {
     assert.equal(r.status, "valid");
   });
 
-  test("the currency column against the amount cell: a person decides", async () => {
+  test("the currency column against the amount cell: the currency the amount names", async () => {
     const [r] = await check([{ الاسم: "زبون العمود", المبلغ: "400 دينار", العملة: "شيكل" }], {
       الاسم: "name",
       المبلغ: "premium",
       العملة: "currency",
     });
-    assert.equal(r.status, "error");
+    assert.equal(r.status, "valid");
+    assert.equal(r.parsed.currency, "JOD");
   });
 
   test("the file's money totals count the dinar row as dinars", async () => {

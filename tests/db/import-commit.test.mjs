@@ -189,8 +189,15 @@ describe("decisions and failures", () => {
   });
 
   test("rows that still need a decision block the commit", async () => {
-    const job = await reviewedJob([row({ جوال: "059" })]);
+    const job = await reviewedJob([row()]);
+    // 24/11: the database decides every row itself; a person can still take a decision back.
+    await db.query("update public.import_rows set status = 'error', resolution = null where job_id = $1", [job]);
     await assert.rejects(as(db, owner, (tx) => tx.query("select public.import_commit_start($1)", [job])), /invalid_input/);
+  });
+
+  test("a bad phone doesn't stop the commit: imported without it (24/11)", async () => {
+    const job = await reviewedJob([row({ جوال: "059" })]);
+    await as(db, owner, (tx) => tx.query("select public.import_commit_start($1)", [job]));
   });
 
   test("money needs a balance date before today", async () => {

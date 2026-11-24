@@ -35,7 +35,7 @@ async function Review({ params, searchParams }: Pick<PageProps<"/import/[id]">, 
   if (!job) notFound();
   const closed = job.status === "done" || job.status === "failed";
   const asked = one(query.filter) as ImportRowFilter | undefined;
-  const filter: ImportRowFilter = asked && FILTERS.includes(asked) ? asked : closed ? "imported" : "decide";
+  const filter: ImportRowFilter = asked && FILTERS.includes(asked) ? asked : closed ? "imported" : job.waiting ? "decide" : "all";
   const rows = await getImportRows(id, filter, Number(one(query.page)) || 1);
   return (
     <ImportReview job={job} rows={rows} filter={filter} query={query} isOwner={viewer.role === "owner"} yesterday={yesterdayHebron()} />

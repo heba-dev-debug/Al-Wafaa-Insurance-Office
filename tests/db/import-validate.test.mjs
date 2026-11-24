@@ -140,7 +140,7 @@ describe("checking rows", () => {
     assert.equal(await one(db, "select status from public.import_jobs where id = $1", [job]), "review");
   });
 
-  test("errors say what and where, in Arabic", async () => {
+  test("errors say what and where, in Arabic; the database fixes what it can and leaves out the rest (24/11)", async () => {
     const job = await check([
       row({ "اسم الزبون": "", جوال: "059912" }),
       row({ ينتهي: "31/02/2027" }),
@@ -149,14 +149,25 @@ describe("checking rows", () => {
       row({ المدفوع: "-5" }),
     ]);
     const rs = await rowsOf(job);
-    assert.ok(rs.every((r) => r.status === "error"));
-    assert.deepEqual(messages(rs[0]), ["الاسم فاضي", "رقم الموبايل ناقص أو غلط"]);
-    assert.equal(rs[0].issues[1].value, "059912");
+    // Fixed on its own: a placeholder name, no phone, and what was wrong still said.
+    assert.equal(rs[0].status, "valid");
+    assert.equal(rs[0].resolution, null);
+    assert.equal(rs[0].parsed.name, "بدون اسم (صف 2)");
+    assert.ok(messages(rs[0]).includes("اتصلّح لحاله: الاسم فاضي"));
+    const phone = rs[0].issues.find((i) => i.message === "اتصلّح لحاله: رقم الموبايل ناقص أو غلط");
+    assert.equal(phone.value, "059912");
+    // Can't be fixed: the error as it was, left out, and said so.
+    for (const r of rs.slice(1, 4)) {
+      assert.equal(r.status, "error");
+      assert.equal(r.resolution, "skip");
+      assert.match(messages(r).at(-1), /^انستبعد لحاله/);
+    }
     assert.equal(rs[1].issues[0].field, "expires_on");
     assert.match(messages(rs[1])[0], /تاريخ مش موجود/);
-    assert.deepEqual(messages(rs[2]), ["نوع التأمين مش موجود بالإعدادات"]);
-    assert.deepEqual(messages(rs[3]), ["هالنوع بدّه رقم سيارة"]);
-    assert.deepEqual(messages(rs[4]), ["المبلغ سالب"]);
+    assert.equal(messages(rs[2])[0], "نوع التأمين مش موجود بالإعدادات");
+    assert.equal(messages(rs[3])[0], "هالنوع بدّه رقم سيارة");
+    assert.equal(rs[4].status, "valid");
+    assert.ok(messages(rs[4]).includes("اتصلّح لحاله: المبلغ سالب"));
   });
 
   test("the money's three numbers disagree: a conflict with all three, nothing guessed", async () => {
@@ -169,8 +180,10 @@ describe("checking rows", () => {
     assert.equal(rs[0].status, "conflict");
     assert.equal(rs[0].issues[0].value, "المطلوب 1000.00، المدفوع 300.00، الباقي 800.00");
     assert.equal(rs[0].parsed.due, null);
-    assert.deepEqual(messages(rs[1]), ["المدفوع أكثر من المستحق"]);
-    assert.deepEqual(messages(rs[2]), ["في مدفوع بدون مطلوب"]);
+    // Left out on its own (24/11), and said so after the reason.
+    const reasons = (r) => messages(r).filter((m) => !m.startsWith("انستبعد لحاله"));
+    assert.deepEqual(reasons(rs[1]), ["المدفوع أكثر من المستحق"]);
+    assert.deepEqual(reasons(rs[2]), ["في مدفوع بدون مطلوب"]);
   });
 
   test("what is worked out is said: paid from what's left, the start a year before the end", async () => {
@@ -242,21 +255,24 @@ describe("checking rows", () => {
 
 describe("a person's corrections and decisions", () => {
   test("a correction wins over the cell, raw stays, the row is checked again and logged", async () => {
-    const job = await check([row({ جوال: "059912" })]);
+    const job = await check([row({ ينتهي: "31/02/2027" })]);
     const [r] = await rowsOf(job);
     assert.equal(r.status, "error");
-    const res = await as(db, importer, (tx) => one(tx, "select public.import_fix_row($1, $2)", [r.id, { phone: "0599 555 444" }]));
+    assert.equal(r.resolution, "skip");
+    const logCount = () =>
+      one(db, "select count(*)::int from public.audit_log where table_name = 'import_rows' and record_id = $1 and staff_id = $2", [r.id, importer.staffId]);
+    // The database's own decision is logged too (D-17).
+    const logBefore = await logCount();
+    const res = await as(db, importer, (tx) => one(tx, "select public.import_fix_row($1, $2)", [r.id, { expires_on: "01/03/2027" }]));
     assert.equal(res.status, "valid");
     const after = await one(db, "select row_to_json(x) from public.import_rows x where id = $1", [r.id]);
-    assert.equal(after.raw["جوال"], "059912");
-    assert.deepEqual(after.parsed.phones, ["+970599555444"]);
-    const logged = await one(db, "select count(*)::int from public.audit_log where table_name = 'import_rows' and record_id = $1 and staff_id = $2", [
-      r.id,
-      importer.staffId,
-    ]);
-    assert.equal(logged, 1);
+    assert.equal(after.raw["ينتهي"], "31/02/2027");
+    assert.equal(after.parsed.expires_on ?? after.parsed.expiresOn, "2027-03-01");
+    // The database had left it out; the person's correction brings it back.
+    assert.equal(after.resolution, null);
+    assert.ok((await logCount()) > logBefore);
     // A null takes the correction back to Excel.
-    const back = await as(db, importer, (tx) => one(tx, "select public.import_fix_row($1, $2)", [r.id, { phone: null }]));
+    const back = await as(db, importer, (tx) => one(tx, "select public.import_fix_row($1, $2)", [r.id, { expires_on: null }]));
     assert.equal(back.status, "error");
   });
 
@@ -390,15 +406,18 @@ describe("an old receivables ledger", () => {
     assert.ok(messages(b).some((m) => m.startsWith("تاريخ الذمة")));
   });
 
-  test("a phone that is meant as one but is wrong is still an error", async () => {
+  test("a phone that is meant as one but is wrong: imported without it, the text in the notes (24/11)", async () => {
     const job = await check([{ "الأسم للمؤمن": "هاني جمال", الهاتف: "05991112" }], importer, LEDGER);
     const [r] = await rowsOf(job);
-    assert.equal(r.status, "error");
-    assert.deepEqual(messages(r), ["رقم الموبايل ناقص أو غلط"]);
+    assert.equal(r.status, "valid");
+    assert.ok(messages(r).includes("اتصلّح لحاله: رقم الموبايل ناقص أو غلط"));
+    const fixes = await one(db, "select fixes from public.import_rows where id = $1", [r.id]);
+    assert.equal(fixes.phone, "");
+    assert.match(fixes.notes, /الهاتف من Excel \(ما انقرأ\): 05991112/);
   });
 
   test("a person's correction of the name is kept as written", async () => {
-    const job = await check([{ "الأسم للمؤمن": "عماد سعيد 12ص3" }], importer, LEDGER);
+    const job = await check([{ "الأسم للمؤمن": "عماد سعيد 12ص3" }], importer, { "الأسم للمؤمن": "name", المبلغ: "premium", الهاتف: "phone", "رقم الصفحة": "notes" });
     const [r] = await rowsOf(job);
     const res = await as(db, importer, (tx) => one(tx, "select public.import_fix_row($1, $2)", [r.id, { name: "عماد سعيد يوسف" }]));
     assert.equal(res.parsed.name, "عماد سعيد يوسف");
