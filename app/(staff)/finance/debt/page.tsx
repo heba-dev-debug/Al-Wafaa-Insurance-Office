@@ -1,14 +1,15 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/PageHeader";
 import { DebtForm } from "@/components/staff/finance/DebtForm";
+import { PickCustomer } from "@/components/staff/finance/PickCustomer";
 import { getPaymentCustomer } from "@/lib/queries/finance";
 import { requirePermission } from "@/lib/queries/session";
 import { one } from "@/lib/url";
 
-// «إضافة دين» on a customer: opened from their file, so the customer is always given.
+// «دين على عميل»: from the customer's file (the customer given), or from «جديد» (search first).
 
 export const metadata: Metadata = { title: "إضافة دين · مكتب الوفاء" };
 
@@ -34,8 +35,20 @@ export default function Page({ searchParams }: PageProps<"/finance/debt">) {
 
 async function Debt({ searchParams }: Pick<PageProps<"/finance/debt">, "searchParams">) {
   await requirePermission("finance");
-  const customerId = one((await searchParams).customer);
-  if (!customerId) redirect("/customers");
+  const query = await searchParams;
+  const customerId = one(query.customer);
+  if (!customerId) {
+    return (
+      <PickCustomer
+        q={one(query.q)?.trim().slice(0, 100) ?? ""}
+        action="/finance/debt"
+        placeholder="على مين الدين؟ الاسم، الهاتف، رقم العميل، أو رقم اللوحة"
+        linkLabel="دين على هالعميل"
+        emptyTitle="على مين الدين؟"
+        emptyText="دوّري على العميل، وبعدين اكتبي المبلغ وعلى شو."
+      />
+    );
+  }
   const customer = await getPaymentCustomer(customerId);
   if (!customer) notFound();
   return <DebtForm customer={customer} />;
