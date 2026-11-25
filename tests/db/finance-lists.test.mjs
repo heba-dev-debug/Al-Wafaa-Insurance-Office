@@ -120,4 +120,42 @@ describe("payment form and receipt", () => {
     assert.ok(Date.parse(d.entered_at) > 0);
     assert.equal(await as(db, followup, (tx) => one(tx, "select public.payment_detail($1)", [pid])), null);
   });
+
+  test("receivable_detail: the debt, its notes word for word, who added it, and the payments on it", async () => {
+    const NOTES = ["اتفقنا يدفع أول الشهر", "حكى مع أخوه"].join("\n");
+    const id = await as(db, office, (tx) =>
+      one(
+        tx,
+        "insert into public.receivables (customer_id, description, amount, due_on, notes) values ($1, 'فرق تأمين', '75.50', '2099-05-01', $2) returning id",
+        [other, NOTES],
+      ),
+    );
+    const d = await as(db, office, (tx) => one(tx, "select public.receivable_detail($1)", [id]));
+    assert.equal(d.number.startsWith("R-"), true);
+    assert.equal(d.description, "فرق تأمين");
+    assert.equal(d.amount, "75.50");
+    assert.equal(d.remaining, "75.50");
+    assert.equal(d.notes, NOTES);
+    assert.equal(d.created_by, `Test ${office.username}`);
+    assert.equal(d.customer.name, "ليلى حمدان");
+    assert.equal(d.from_import, false);
+    assert.deepEqual(d.payments, []);
+
+    const p = await as(db, office, (tx) => one(tx, "select public.receivable_detail($1)", [partial]));
+    assert.equal(p.paid, "200.00");
+    assert.equal(p.remaining, "800.00");
+    assert.equal(p.payments.length, 1);
+    assert.equal(p.payments[0].amount, "200.00");
+    assert.equal(p.payments[0].reversed, false);
+
+    assert.equal(await as(db, followup, (tx) => one(tx, "select public.receivable_detail($1)", [id])), null);
+  });
+
+  test("the customer's timeline shows each debt with its id, so it opens", async () => {
+    const t = await as(db, office, (tx) => one(tx, "select public.customer_timeline($1)", [other]));
+    const debts = t.filter((e) => e.kind === "receivable");
+    assert.ok(debts.some((e) => e.detail === partial && e.amount === "1000.00"));
+    const hidden = await as(db, followup, (tx) => one(tx, "select public.customer_timeline($1)", [other]));
+    assert.equal(hidden.filter((e) => e.kind === "receivable").length, 0);
+  });
 });

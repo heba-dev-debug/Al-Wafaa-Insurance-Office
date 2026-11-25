@@ -180,7 +180,9 @@ async function Receipt({ params, searchParams }: Pick<PageProps<"/finance/paymen
               {p.allocations.map((a) => (
                 <tr key={a.receivableId} className="border-b border-line">
                   <td className="py-2">
-                    <span className="num">{a.number}</span> · {a.description}
+                    <Link href={`/finance/receivables/${a.receivableId}`} className="hover:underline print:no-underline">
+                      <span className="num">{a.number}</span> · {a.description}
+                    </Link>
                   </td>
                   <td className="py-2">
                     <MoneyText value={a.amount} className="font-normal" />

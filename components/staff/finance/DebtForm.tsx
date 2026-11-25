@@ -46,7 +46,7 @@ export function DebtForm({ customer }: { customer: { id: string; number: string;
     setFormError(null);
     const result = await addDebt({ customerId: customer.id, amount, currency, description, dueOn: dueOn || null, notes: notes || null });
     if (result.ok) {
-      router.push(`/customers/${customer.id}?debt=${encodeURIComponent(result.data.number)}`);
+      router.push(`/finance/receivables/${result.data.id}?saved=1`);
       router.refresh();
       return;
     }
