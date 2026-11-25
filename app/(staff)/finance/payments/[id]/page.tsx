@@ -11,7 +11,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { StatusTag } from "@/components/StatusTag";
 import { DocumentsPanel } from "@/components/staff/archive/DocumentsPanel";
 import { PrintButton, ReverseButton } from "@/components/staff/finance/PaymentActions";
-import { getDocuments } from "@/lib/queries/archive";
+import { getDocumentUrl, getDocuments } from "@/lib/queries/archive";
 import { getPayment } from "@/lib/queries/finance";
 import { requirePermission } from "@/lib/queries/session";
 import type { PaymentDetail, PaymentMethod } from "@/lib/queries/types";
@@ -49,6 +49,14 @@ async function Receipt({ params, searchParams }: Pick<PageProps<"/finance/paymen
   const p = await getPayment(id);
   if (!p) notFound();
   const documents = await getDocuments({ kind: "payment", id: p.id });
+  // Photos show whole on the page (the receipt, the cheque); a PDF stays a tile with «فتح».
+  const previews = Object.fromEntries(
+    (
+      await Promise.all(
+        documents.filter((d) => d.mime !== "application/pdf").map(async (d) => [d.id, await getDocumentUrl(d.id)] as const),
+      )
+    ).filter((e): e is readonly [string, string] => Boolean(e[1])),
+  );
   const canCorrect = viewer.permissions.includes("finance_correct") && !p.reversal;
 
   const rows: [string, ReactNode][] = [
@@ -127,6 +135,13 @@ async function Receipt({ params, searchParams }: Pick<PageProps<"/finance/paymen
           <Note tone="secure" role="status">
             انحفظت الدفعة. المتبقي على العميل هلّق <MoneyText value={p.customerRemaining} />.
           </Note>
+          {one(query.photo) === "failed" && (
+            <div className="mt-3">
+              <Note tone="warn" role="alert">
+                الدفعة انحفظت، بس الصورة ما ارتفعت. ارفعيها من «صورة السند والمرفقات» تحت.
+              </Note>
+            </div>
+          )}
         </div>
       )}
 
@@ -203,6 +218,7 @@ async function Receipt({ params, searchParams }: Pick<PageProps<"/finance/paymen
           link={{ kind: "payment", id: p.id }}
           documents={documents}
           title="صورة السند والمرفقات"
+          previews={previews}
           canUpload={viewer.role !== "followup"}
           canArchive={viewer.permissions.includes("archive") && viewer.role !== "followup"}
         />

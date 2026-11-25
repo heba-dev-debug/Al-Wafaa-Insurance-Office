@@ -165,7 +165,7 @@ function FileRow({ file, onRemove }: { file: File; onRemove: () => void }) {
     <li className="flex items-center gap-3 rounded-control border border-line bg-card p-2 pe-1">
       {url ? (
         // eslint-disable-next-line @next/next/no-img-element -- a local preview of a picked file
-        <img src={url} alt="" className="size-11 shrink-0 rounded-small object-cover" />
+        <img src={url} alt="" className="size-11 shrink-0 rounded-small bg-ground object-contain" />
       ) : (
         <span className="flex size-11 shrink-0 items-center justify-center rounded-small bg-note-info-bg text-heading-2">
           <FileText className="size-5" aria-hidden="true" />
