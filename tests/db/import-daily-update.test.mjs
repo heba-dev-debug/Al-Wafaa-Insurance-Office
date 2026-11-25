@@ -259,3 +259,32 @@ describe("what was entered on the site and also in the Excel", () => {
     assert.equal(await owes("رامي الثاني"), "0.00");
   });
 });
+
+// 25/11: the file is the source. The check decides every row already; auto-decide is the
+// backstop before the commit (a row a person reopened is decided again the way the file says).
+describe("one go: the waiting rows decided by the file", () => {
+  test("a drop is paid, an empty row left out, a known name updated, and it commits", async () => {
+    const j = await job(
+      [
+        { "الأسم للمؤمن": "محمد المكرر", المبلغ: "777" }, // the one on this row last time: updated
+        { "الأسم للمؤمن": "هاني الثالث", المبلغ: "50", ملاحظة: "دفع كاش" }, // 100 → 50
+        { "الأسم للمؤمن": "", المبلغ: "", ملاحظة: "صفحة 3" }, // nothing to import
+      ],
+      "كشف 8.xlsx",
+    );
+    const before = await customersNamed("محمد المكرر");
+    let rows = await rowsOf(j);
+    assert.equal(rows[0].status, "valid");
+    assert.equal(rows[1].resolution, "pay");
+    assert.equal(rows[2].resolution, "skip");
+    await db.query("update public.import_rows set resolution = null where id = $1", [rows[1].id]);
+    const d = await as(db, owner, (tx) => one(tx, "select public.import_auto_decide($1)", [j]));
+    assert.deepEqual(d, { merged: 0, paid: 1, skipped: 0 });
+    rows = await rowsOf(j);
+    assert.equal(rows[1].resolution, "pay");
+    const r = await commit(j);
+    assert.equal(r.ok, true, JSON.stringify(r));
+    assert.equal(await customersNamed("محمد المكرر"), before);
+    assert.equal(await owes("هاني الثالث"), "50.00");
+  });
+});

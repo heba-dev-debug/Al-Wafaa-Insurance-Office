@@ -12,11 +12,15 @@ import { Steps } from "@/components/Steps";
 import { ColumnMapper } from "@/components/staff/import/ColumnMapper";
 import { readSheet, readWorkbook, sha256Hex, type SheetData } from "@/components/staff/import/readWorkbook";
 import {
+  autoDecideImport,
+  commitImportRows,
   confirmImportFile,
   createImportJob,
+  finishImportCommit,
   lookupColumnMapping,
   pushImportRows,
   saveColumnMapping,
+  startImportCommit,
   validateImport,
 } from "@/lib/actions/import";
 import { formatCount } from "@/lib/format";
@@ -34,7 +38,8 @@ import { createClient } from "@/lib/supabase/client";
 
 // «استيراد من Excel» (8.2, 8.3): pick the file, the sheet, match the columns, look at the first
 // rows, then send: the original to the private bucket, the rows 500 at a time, and the database
-// checks them. Nothing touches the real data until the review and the manager's commit (8.5, 8.6).
+// checks them. Then (25/11, the file is the source) the manager's upload decides every row the
+// way the file says and commits on its own; anyone else lands on the review (8.5, 8.6).
 
 const STEPS = ["رفع الملف", "مطابقة الأعمدة", "التحقق والمعاينة", "الاعتماد"];
 const CONTENT_TYPE: Record<string, string> = {
@@ -45,7 +50,7 @@ const CONTENT_TYPE: Record<string, string> = {
 
 type Progress = { label: string; done: number; total: number };
 
-export function ImportWizard({ yesterday }: { yesterday: string }) {
+export function ImportWizard({ yesterday, isOwner }: { yesterday: string; isOwner: boolean }) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const stopRef = useRef(false);
@@ -177,6 +182,26 @@ export function ImportWizard({ yesterday }: { yesterday: string }) {
       if (!res.ok) return fail(res.error.message);
       if (res.data.done) break;
       after = res.data.lastRow;
+    }
+
+    // 4. The file is the source (25/11): every row decided the way it says, and in it goes.
+    //    Only the manager commits (the database checks); anyone else lands on the review.
+    if (isOwner) {
+      setProgress({ label: "عم نقرّر الصفوف حسب الملف…", done: data.rows.length, total: data.rows.length });
+      const decided = await autoDecideImport(jobId);
+      if (!decided.ok) return fail(decided.error.message);
+      const start = await startImportCommit(jobId);
+      if (!start.ok) return fail(start.error.message);
+      let last = 0;
+      for (;;) {
+        setProgress({ label: "عم نستورد…", done: last ? data.rows.findIndex((r) => r.rowNo > last) : 0, total: data.rows.length });
+        const res = await commitImportRows(jobId, last);
+        if (!res.ok) return fail(`${res.error.message} اللي انستورد بضل، وبتكمّلي من صفحة الاستيراد.`);
+        if (res.data.done) break;
+        last = res.data.lastRow;
+      }
+      setProgress({ label: "عم نطابق العدد والمبالغ…", done: data.rows.length, total: data.rows.length });
+      await finishImportCommit(jobId);
     }
     router.push(`/import/${jobId}`);
   }

@@ -4115,6 +4115,7 @@ export type Database = {
       has_permission: { Args: { p: string }; Returns: boolean }
       identity_hash: { Args: { p_number: string }; Returns: string }
       identity_key: { Args: never; Returns: string }
+      import_auto_decide: { Args: { p_job: string }; Returns: Json }
       import_check_access: { Args: never; Returns: undefined }
       import_check_row: {
         Args: {
