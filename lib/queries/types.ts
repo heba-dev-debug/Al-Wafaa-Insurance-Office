@@ -120,6 +120,7 @@ export type CustomerDoc = {
 /** One line of the customer's timeline (4.3). */
 export type TimelineItem =
   | { kind: "payment"; at: string; id: string; ref: string; amount: Money; reversed: boolean; staff: string | null }
+  | { kind: "receivable"; at: string; id: string; ref: string; amount: Money; staff: string | null }
   | { kind: "contact"; at: string; outcome: ContactOutcome; staff: string | null }
   | { kind: "whatsapp_message" | "whatsapp_call"; at: string; status: string; staff: string | null }
   | { kind: "policy_new" | "policy_renewed"; at: string; ref: string; type: string; staff: string | null };
@@ -200,6 +201,29 @@ export type PaymentPreview = {
   remainingAfter: Money;
   credit: Money;
   allocations: { receivableId: string; number: string; amount: Money; remainingAfter: Money }[];
+};
+
+/** One receivable (a debt on the customer) with everything its page shows. */
+export type ReceivableDetail = {
+  id: string;
+  number: string;
+  description: string;
+  due: Money;
+  paid: Money;
+  remaining: Money;
+  dueOn: string;
+  status: ReceivableStatus;
+  overdueDays: number | null;
+  notes: string | null;
+  customer: { id: string; number: string; name: string };
+  policy: { id: string; number: string } | null;
+  createdAt: string;
+  createdBy: string | null;
+  responsible: string | null;
+  fromImport: boolean;
+  archived: { at: string; by: string | null; reason: string | null } | null;
+  paperRef: { ledgerNumber: number; page: number; line: number | null; receiptNo: string | null } | null;
+  payments: { paymentId: string; number: string; paidAt: string; amount: Money; reversed: boolean }[];
 };
 
 export type PaymentDetail = {
