@@ -330,6 +330,19 @@ export async function wipeOfficeData(sentence: string): Promise<ActionResult<nul
   return { ok: true, data: null };
 }
 
+/**
+ * Decides every row still waiting the way the file says (25/11): a known name updates that
+ * customer, a drop is a payment, the unreadable rest is left out (kept under «مستبعدة»).
+ */
+export async function autoDecideImport(jobId: string): Promise<ActionResult<{ merged: number; paid: number; skipped: number }>> {
+  await requirePermission("import");
+  if (!UUID.test(jobId)) return fail("not_found", "ما لقينا الاستيراد.");
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("import_auto_decide", { p_job: jobId });
+  if (error) return fromDb(error);
+  return { ok: true, data: data as { merged: number; paid: number; skipped: number } };
+}
+
 /** Leaves out every row of the import that still waits for a decision (24/11). Returns how many. */
 export async function skipWaitingRows(jobId: string): Promise<ActionResult<{ count: number }>> {
   await requirePermission("import");

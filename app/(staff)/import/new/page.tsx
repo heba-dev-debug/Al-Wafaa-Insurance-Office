@@ -23,7 +23,7 @@ function yesterdayHebron() {
 }
 
 async function NewImport() {
-  await requirePermission("import");
+  const viewer = await requirePermission("import");
   await connection();
   const yesterday = yesterdayHebron();
   return (
@@ -36,7 +36,7 @@ async function NewImport() {
           </Link>
         }
       />
-      <ImportWizard yesterday={yesterday} />
+      <ImportWizard yesterday={yesterday} isOwner={viewer.role === "owner"} />
     </>
   );
 }

@@ -9,6 +9,7 @@ import { DateField } from "@/components/Field";
 import { Note } from "@/components/Note";
 import {
   abandonImport,
+  autoDecideImport,
   commitImportRows,
   finishImportCommit,
   setImportBalanceDate,
@@ -53,6 +54,13 @@ export function ImportActions({ job, isOwner, yesterday }: { job: ImportJobDetai
   async function commit(resume: boolean) {
     setError(null);
     if (!resume) {
+      // The file is the source: whatever still waits is decided the way it says, then in it goes.
+      setBusy("عم نقرّر الصفوف حسب الملف…");
+      const decided = await autoDecideImport(job.id);
+      if (!decided.ok) {
+        setBusy(null);
+        return setError(decided.error.message);
+      }
       setBusy("عم نبدأ الاعتماد…");
       const start = await startImportCommit(job.id);
       if (!start.ok) {
