@@ -201,3 +201,61 @@ describe("two customers of the same name", () => {
     assert.ok(rows[3].parsed.match.customer_id);
   });
 });
+
+// 25/11: the Excel and the site are the same book. A debt or a payment entered on the site and
+// also written in the Excel moves nothing on the next import; the debt's notes stay as written.
+describe("what was entered on the site and also in the Excel", () => {
+  let res, debt;
+  const NOTE = "سجّلتها اليوم: تجديد التأمين، بيدفع أول الشهر";
+  before(async () => {
+    const id = (name) => one(db, "select id from public.customers where full_name = $1", [name]);
+    const rami = await id("رامي الثاني");
+    const sami = await id("سامي الأول");
+    debt = await as(db, owner, (tx) =>
+      one(
+        tx,
+        "insert into public.receivables (customer_id, description, amount, due_on, notes) values ($1, 'تجديد التأمين', '250.00', public.today_hebron(), $2) returning id",
+        [rami, NOTE],
+      ),
+    );
+    const oldest = await one(db, "select id from public.receivables where customer_id = $1 order by created_at limit 1", [sami]);
+    await as(db, owner, (tx) =>
+      tx.query(
+        "select public.record_payment(p_customer => $1, p_amount => '400.00', p_currency => 'ILS', p_method => 'cash', p_allocations => $2)",
+        [sami, JSON.stringify([{ receivable_id: oldest, amount: "400.00" }])],
+      ),
+    );
+    const j = await job(
+      [
+        { "الأسم للمؤمن": "سامي الأول", المبلغ: "600" }, // 1000 - the 400 paid on the site
+        { "الأسم للمؤمن": "رامي الثاني", المبلغ: "1050", الهاتف: "0599111001 / 0569222002" }, // 800 + the 250 added on the site
+      ],
+      "كشف 6.xlsx",
+    );
+    const rows = await rowsOf(j);
+    assert.equal(rows[0].parsed.update.delta, "0.00");
+    assert.equal(rows[1].parsed.update.delta, "0.00");
+    res = await commit(j);
+  });
+
+  test("nothing is added or paid twice", async () => {
+    assert.equal(res.ok, true, JSON.stringify(res));
+    assert.equal(res.updates.increases, 0);
+    assert.equal(res.updates.payments, 0);
+    assert.equal(await owes("سامي الأول"), "600.00");
+    assert.equal(await owes("رامي الثاني"), "1050.00");
+  });
+
+  test("the debt entered on the site keeps its notes word for word", async () => {
+    assert.equal(await one(db, "select notes from public.receivables where id = $1", [debt]), NOTE);
+    assert.equal(await one(db, "select remaining::text from public.receivable_balances where id = $1", [debt]), "250.00");
+  });
+
+  test("a real drop is paid on the oldest debts, the site's ones too", async () => {
+    const j = await job([{ "الأسم للمؤمن": "رامي الثاني", المبلغ: "0", الهاتف: "0599111001 / 0569222002" }], "كشف 7.xlsx");
+    assert.equal((await rowsOf(j))[0].parsed.update.delta, "-1050.00");
+    const r = await commit(j);
+    assert.equal(r.ok, true, JSON.stringify(r));
+    assert.equal(await owes("رامي الثاني"), "0.00");
+  });
+});
