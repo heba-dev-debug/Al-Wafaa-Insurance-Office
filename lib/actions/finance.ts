@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import type { ActionErrorCode, ActionResult } from "@/lib/actions/types";
 import { cashAmounts, type DbAmounts } from "@/lib/cash";
 import { requirePermission } from "@/lib/queries/session";
-import type { CashAmount, CashCount, Money, PaymentInput, PaymentPreview } from "@/lib/queries/types";
+import type { CashAmount, CashCount, DebtInput, Money, PaymentInput, PaymentPreview } from "@/lib/queries/types";
 import { createClient } from "@/lib/supabase/server";
 import { hebronLocalToIso } from "@/lib/time";
 
@@ -160,6 +160,49 @@ export async function recordPayment(input: PaymentInput): Promise<ActionResult<{
   revalidatePath("/finance");
   revalidatePath(`/customers/${input.customerId}`);
   return { ok: true, data: { id: d.payment_id ?? "", number: d.number ?? "", ...toPreview(d) } };
+}
+
+/**
+ * A new debt on a customer, by hand: money they owe the office, on top of what they owe already
+ * (a receivable without a policy). It shows in their balance, statement and the receivables list
+ * as open until it's paid. The database's own rules decide (RLS on finance, column grants, audit).
+ */
+export async function addDebt(input: DebtInput): Promise<ActionResult<{ id: string; number: string }>> {
+  await requirePermission("finance");
+  const bad = (field: string, message: string) => ({ ok: false as const, error: { code: "invalid_input" as const, message, field } });
+  if (!/^\d{1,12}\.\d{2}$/.test(input.amount) || /^0+\.00$/.test(input.amount)) return bad("amount", "اكتبي المبلغ.");
+  if (!["ILS", "JOD", "USD"].includes(input.currency)) return bad("currency", "اختاري العملة.");
+  const description = input.description.trim();
+  if (description.length < 2 || description.length > 300) return bad("description", "اكتبي على شو الدين (حرفين على الأقل).");
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Hebron" }).format(new Date());
+  const dueOn = input.dueOn || today;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dueOn) || Number.isNaN(Date.parse(dueOn))) return bad("dueOn", "التاريخ مش مفهوم.");
+  const notes = input.notes?.trim() || null;
+  if (notes && notes.length > 1000) return bad("notes", "الملاحظات أطول من 1000 حرف.");
+
+  const supabase = await createClient();
+  const { data: customer } = await supabase.from("customers").select("id").eq("id", input.customerId).is("archived_at", null).maybeSingle();
+  if (!customer) return fail("not_found");
+  const { data, error } = await supabase
+    .from("receivables")
+    .insert({
+      customer_id: customer.id,
+      description,
+      amount: input.amount as unknown as number, // text on purpose: PostgREST hands it to numeric as is (D-15)
+      currency: input.currency,
+      due_on: dueOn,
+      notes,
+    })
+    .select("id, number")
+    .single();
+  if (error || !data) {
+    if (error?.code === "42501") return fail("forbidden");
+    console.error("addDebt failed", { code: error?.code, message: error?.message, details: error?.details });
+    return fail("unknown", "ما انحفظ الدين. ممكن يزبط من المحاولة الثانية.");
+  }
+  revalidatePath("/finance");
+  revalidatePath(`/customers/${customer.id}`);
+  return { ok: true, data: { id: data.id, number: data.number } };
 }
 
 /** The correction (5.4): the payment stays, marked as no longer counting, with the reason. */

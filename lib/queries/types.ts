@@ -185,6 +185,16 @@ export type PaymentInput = {
   paperRef?: { ledgerId: string; page: number; line?: number | null; receiptNo?: string | null } | null;
 };
 
+/** A debt added by hand to a customer: money they owe the office (a receivable without a policy). */
+export type DebtInput = {
+  customerId: string;
+  amount: string; // "700.00", from MoneyField
+  currency: Money["currency"];
+  description: string; // what it's for, shown in the statement
+  dueOn?: string | null; // "2026-11-25"; empty = today in Palestine
+  notes?: string | null;
+};
+
 export type PaymentPreview = {
   remainingBefore: Money;
   remainingAfter: Money;

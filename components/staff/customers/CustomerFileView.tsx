@@ -95,6 +95,12 @@ export function CustomerFileView({
                 تسجيل دفعة
               </Link>
             )}
+            {canPay && (
+              <Link href={`/finance/debt?customer=${customer.id}`} className={heroButton}>
+                <Plus className="size-4" aria-hidden="true" />
+                إضافة دين
+              </Link>
+            )}
             {canAddPolicy && (
               <Link
                 href={`/policies/new?customer=${customer.id}`}
