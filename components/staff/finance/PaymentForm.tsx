@@ -5,12 +5,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button, buttonClass } from "@/components/Button";
 import { CheckboxField, DateField, SelectField, TextArea, TextField } from "@/components/Field";
+import { FileDrop } from "@/components/FileDrop";
 import { FormActions, FormGrid, FormSection } from "@/components/FormSection";
 import { MoneyField } from "@/components/MoneyField";
 import { MoneyText } from "@/components/MoneyText";
 import { Note } from "@/components/Note";
 import { PhoneInput } from "@/components/PhoneInput";
 import { RadioChips } from "@/components/RadioChips";
+import { uploadDocument } from "@/lib/actions/archive";
 import { previewPayment, recordPayment } from "@/lib/actions/finance";
 import { formatCount, formatDate } from "@/lib/format";
 import type { LedgerOption, Money, OpenReceivable, PaymentInput, PaymentMethod, PaymentPreview } from "@/lib/queries/types";
@@ -79,6 +81,7 @@ export function PaymentForm({
   const [line, setLine] = useState("");
   const [receiptNo, setReceiptNo] = useState("");
   const [note, setNote] = useState("");
+  const [photo, setPhoto] = useState<File[]>([]); // optional: the receipt or the cheque, uploaded after the save
 
   const [preview, setPreview] = useState<PaymentPreview | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -159,7 +162,16 @@ export function PaymentForm({
     setFormError(null);
     const result = await recordPayment(buildInput());
     if (result.ok) {
-      router.push(`/finance/payments/${result.data.id}?saved=1`);
+      // The payment is saved either way; a photo that didn't go up can be added on the payment's page.
+      let photoFailed = false;
+      if (photo[0]) {
+        const form = new FormData();
+        form.set("file", photo[0]);
+        form.set("kind", "payment");
+        form.set("id", result.data.id);
+        photoFailed = !(await uploadDocument(form)).ok;
+      }
+      router.push(`/finance/payments/${result.data.id}?saved=1${photoFailed ? "&photo=failed" : ""}`);
       router.refresh();
       return;
     }
@@ -392,6 +404,15 @@ export function PaymentForm({
         )}
 
         <TextArea label="ملاحظات" value={note} onChange={(e) => setNote(e.target.value)} placeholder="اختياري" maxLength={1000} />
+
+        <FileDrop
+          label="صورة الدفعة (اختياري)"
+          hint="صورة السند أو الشيك أو التحويل. بتنحفظ مع الدفعة كاملة، بدون قص."
+          files={photo}
+          onChange={setPhoto}
+          multiple={false}
+          camera
+        />
 
         {formError && (
           <Note tone="danger" role="alert">

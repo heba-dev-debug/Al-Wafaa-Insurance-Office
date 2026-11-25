@@ -23,6 +23,7 @@ export function DocumentsPanel({
   canArchive,
   title = "المرفقات",
   camera = true,
+  previews,
 }: {
   link: DocumentLink;
   documents: DocumentItem[];
@@ -30,6 +31,8 @@ export function DocumentsPanel({
   canArchive: boolean;
   title?: string;
   camera?: boolean;
+  /** Short-lived links to show photos whole on the page (by document id); others stay as tiles. */
+  previews?: Record<string, string>;
 }) {
   const router = useRouter();
   const [files, setFiles] = useState<File[]>([]);
@@ -87,8 +90,18 @@ export function DocumentsPanel({
         <ul className="grid gap-3 sm:grid-cols-[repeat(auto-fill,minmax(220px,1fr))]">
           {documents.map((d) => {
             const Icon = d.mime === "application/pdf" ? FileText : ImageIcon;
+            const preview = d.mime !== "application/pdf" ? previews?.[d.id] : undefined;
             return (
-              <li key={d.id} className="flex flex-col gap-3 rounded-[12px] border border-line bg-card p-3">
+              <li key={d.id} className={`flex flex-col gap-3 rounded-[12px] border border-line bg-card p-3 ${preview ? "col-span-full" : ""}`}>
+                {preview && (
+                  // The whole photo, never cropped: as wide as it fits, its own height, at most most of the screen.
+                  // eslint-disable-next-line @next/next/no-img-element -- a signed link from the private bucket
+                  <img
+                    src={preview}
+                    alt={d.fileName}
+                    className="mx-auto block h-auto max-h-[80vh] w-auto max-w-full rounded-small bg-ground object-contain"
+                  />
+                )}
                 <div className="flex items-start gap-3">
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-small bg-note-info-bg text-heading-2">
                     <Icon className="size-5" aria-hidden="true" />
