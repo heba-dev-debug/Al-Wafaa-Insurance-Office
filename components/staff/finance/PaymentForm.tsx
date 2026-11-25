@@ -93,8 +93,16 @@ export function PaymentForm({
   const localErrors: Record<string, string | undefined> = {
     amount: amount ? undefined : "اكتبي المبلغ.",
     payerName: payerKind === "other" && payerName.trim().length < 2 ? "اكتبي اسم اللي دفع عن العميل." : undefined,
-    page: hasPaperRef && !/^\d{1,5}$/.test(page) ? "رقم الصفحة لازم ينكتب مع المرجع الورقي." : undefined,
-    line: line && !/^\d{1,4}$/.test(line) ? "السطر رقم بس." : undefined,
+    page: !hasPaperRef
+      ? undefined
+      : !/^\d{1,5}$/.test(page)
+        ? "رقم الصفحة لازم ينكتب مع المرجع الورقي."
+        : Number(page) < 1 || Number(page) > 10000
+          ? "رقم الصفحة لازم يكون بين 1 و10000."
+          : undefined,
+    line: !line ? undefined : !/^\d{1,4}$/.test(line) ? "السطر رقم بس." : Number(line) < 1 || Number(line) > 1000 ? "رقم السطر لازم يكون بين 1 و1000." : undefined,
+    payerPhone:
+      payerKind === "other" && payerPhone && !/^\+[1-9]\d{7,14}$/.test(payerPhone) ? "رقم الموبايل ناقص. اكتبيه كامل أو امسحيه." : undefined,
   };
   const errorFor = (key: string) => errors[key] ?? (touched[key] ? localErrors[key] : undefined);
   const touch = (key: string) => () => setTouched((t) => ({ ...t, [key]: true }));
@@ -127,7 +135,7 @@ export function PaymentForm({
 
   // The summary updates a moment after typing stops. Only the latest answer counts.
   const ask = useRef(0);
-  const previewKey = JSON.stringify([target, amount, currency, asCredit, paidAt, ledgerId, receiptNo, payerKind, payerName.trim().length > 1]);
+  const previewKey = JSON.stringify([target, amount, currency, asCredit, paidAt, ledgerId, receiptNo, page, line, payerKind, payerName.trim().length > 1, payerPhone]);
   useEffect(() => {
     if (!amount) return;
     const id = ++ask.current;
@@ -150,7 +158,7 @@ export function PaymentForm({
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     if (pending) return;
-    setTouched({ amount: true, payerName: true, page: true, line: true });
+    setTouched({ amount: true, payerName: true, page: true, line: true, payerPhone: true });
     if (Object.values(localErrors).some(Boolean)) {
       setFormError("في خانات بدها تتعبّى قبل الحفظ.");
       return;
@@ -306,7 +314,7 @@ export function PaymentForm({
                 options={RELATIONS}
                 placeholder="اختاري"
               />
-              <PhoneInput label="موبايل الدافع" hint="اختياري" value={payerPhone} onChange={setPayerPhone} />
+              <PhoneInput label="موبايل الدافع" hint="اختياري" value={payerPhone} onChange={setPayerPhone} error={errorFor("payerPhone")} />
             </>
           )}
 
