@@ -289,3 +289,30 @@ describe("random totals", () => {
     assert.equal(check.negative, 0);
   });
 });
+
+describe("a debt added by hand («إضافة دين»)", () => {
+  test("a customer who paid everything owes again: the new debt is open and the balance goes up", async () => {
+    const cust = await as(db, office, (tx) => one(tx, "insert into public.customers (full_name) values ('زبون خالص') returning id"));
+    const first = await addReceivable(cust, "300.00");
+    await pay(office, { p_customer: cust, p_amount: "300.00", p_currency: "ILS", p_method: "cash" });
+    const bal = () => one(db, "select remaining::text from public.customer_balances where customer_id = $1 and currency = 'ILS'", [cust]);
+    assert.equal(await bal(), "0.00");
+    assert.equal((await balance(first)).status, "paid");
+
+    const debt = await as(db, office, (tx) =>
+      one(
+        tx,
+        "insert into public.receivables (customer_id, description, amount, currency, due_on, notes) values ($1, 'فرق تأمين', '450.00', 'ILS', '2026-11-25', 'بالإيد') returning id",
+        [cust],
+      ),
+    );
+    assert.equal(await bal(), "450.00");
+    const b = await balance(debt);
+    assert.notEqual(b.status, "paid");
+    assert.equal(Number(b.paid), 0);
+    // Saved with who added it, and in the audit log.
+    const row = await one(db, "select row_to_json(r) from public.receivables r where id = $1", [debt]);
+    assert.equal(row.created_by, office.staffId);
+    assert.equal(await one(db, "select count(*)::int from public.audit_log where table_name = 'receivables' and record_id = $1", [debt]), 1);
+  });
+});

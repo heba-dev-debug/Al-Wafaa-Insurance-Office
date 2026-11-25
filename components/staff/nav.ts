@@ -5,6 +5,7 @@ import {
   CalendarClock,
   ChartColumn,
   FileText,
+  HandCoins,
   House,
   IdCard,
   KeyRound,
@@ -80,7 +81,8 @@ export const NEW_ITEMS: NavItem[] = [
   { href: "/customers/new", label: "عميل", icon: Users, permission: "customers" },
   { href: "/policies/new", label: "بوليصة", icon: FileText, permission: "policies" },
   { href: "/licenses/new", label: "رخصة", icon: IdCard, permission: "licenses" },
-  { href: "/finance/pay", label: "دفعة", icon: Receipt, permission: "finance" },
+  { href: "/finance/pay", label: "دفعة من عميل", icon: Receipt, permission: "finance" },
+  { href: "/finance/debt", label: "دين على عميل", icon: HandCoins, permission: "finance" },
 ];
 
 export const ROLE_LABEL: Record<StaffRole, string> = {
