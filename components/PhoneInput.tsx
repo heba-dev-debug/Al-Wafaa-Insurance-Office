@@ -24,7 +24,8 @@ function split(value: string) {
 export function joinPhone(code: string, local: string) {
   const digits = toLatinDigits(local).replace(/[\s\-.()]/g, "");
   if (!digits) return "";
-  if (digits.startsWith("+") || digits.startsWith("00")) return digits; // already has its own code
+  if (digits.startsWith("+")) return digits; // already has its own code
+  if (digits.startsWith("00")) return `+${digits.slice(2)}`; // 00970… is the same as +970…
   return `+${code}${digits.replace(/^0/, "")}`;
 }
 

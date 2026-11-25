@@ -38,9 +38,23 @@ function fail(code: ActionErrorCode, message?: string): { ok: false; error: { co
   return { ok: false, error: { code, message: message ?? MESSAGES[code] ?? "صار خطأ. جرّبي كمان مرة.", field: FIELD[code] } };
 }
 
-function fromDb(error: { message: string; details?: string | null }) {
+// A table rule the function doesn't check itself (23514): name the box instead of "try again".
+const CHECKS: [string, string, string][] = [
+  ["payments_payer_phone_check", "payerPhone", "رقم موبايل الدافع ناقص أو مش صحيح."],
+  ["paper_refs_page_check", "page", "رقم الصفحة لازم يكون بين 1 و10000."],
+  ["paper_refs_line_check", "line", "رقم السطر لازم يكون بين 1 و1000."],
+  ["paper_refs_receipt_no_check", "receiptNo", "رقم السند أطول من 30 خانة."],
+];
+
+function fromDb(error: { message: string; details?: string | null; code?: string }) {
   const code = KNOWN.find((c) => c === error.message);
-  if (!code) return fail("unknown", "ما انحفظت الدفعة. ممكن تزبط من المحاولة الثانية.");
+  if (!code) {
+    const check = CHECKS.find(([name]) => error.message.includes(name));
+    if (check) return { ok: false as const, error: { code: "invalid_input" as const, message: check[2], field: check[1] } };
+    // Anything else is unexpected: keep it in the server log, so the cause can be found later.
+    console.error("record_payment failed", { code: error.code, message: error.message, details: error.details });
+    return fail("unknown", "ما انحفظت الدفعة. ممكن تزبط من المحاولة الثانية.");
+  }
   // invalid_input covers several cases: the database's detail says which (in English, for the log).
   if (code === "invalid_input" && error.details?.includes("needs their name")) {
     return { ok: false as const, error: { code, message: "اكتبي اسم اللي دفع عن العميل.", field: "payerName" } };
@@ -108,6 +122,17 @@ function checkInput(input: PaymentInput) {
   }
   if (input.paidAt && !hebronLocalToIso(input.paidAt)) {
     return { ok: false as const, error: { code: "invalid_input" as const, message: "التاريخ والوقت مش مفهومين.", field: "paidAt" } };
+  }
+  // The same limits as the tables (payments, paper_refs), checked here so the summary says so
+  // before saving, and the save never ends in "try again".
+  const bad = (field: string, message: string) => ({ ok: false as const, error: { code: "invalid_input" as const, message, field } });
+  const phone = input.payer?.kind === "other" ? input.payer.phone : null;
+  if (phone && !/^\+[1-9]\d{7,14}$/.test(phone)) return bad("payerPhone", "رقم موبايل الدافع ناقص أو مش صحيح.");
+  const ref = input.paperRef;
+  if (ref) {
+    if (!Number.isInteger(ref.page) || ref.page < 1 || ref.page > 10000) return bad("page", "رقم الصفحة لازم يكون بين 1 و10000.");
+    if (ref.line != null && (!Number.isInteger(ref.line) || ref.line < 1 || ref.line > 1000)) return bad("line", "رقم السطر لازم يكون بين 1 و1000.");
+    if (ref.receiptNo && ref.receiptNo.length > 30) return bad("receiptNo", "رقم السند أطول من 30 خانة.");
   }
   return null;
 }
