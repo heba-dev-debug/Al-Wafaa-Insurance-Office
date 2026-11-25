@@ -54,7 +54,15 @@ function statusTag(r: ReceivableRow) {
 }
 
 const COLUMNS: Column<ReceivableRow>[] = [
-  { key: "number", header: "رقم الذمة", cell: (r) => <span className="num font-semibold">{r.number}</span> },
+  {
+    key: "number",
+    header: "رقم الذمة",
+    cell: (r) => (
+      <Link href={`/finance/receivables/${r.id}`} className="num font-semibold text-heading hover:underline">
+        {r.number}
+      </Link>
+    ),
+  },
   {
     key: "customer",
     header: "العميل",
@@ -63,7 +71,9 @@ const COLUMNS: Column<ReceivableRow>[] = [
         <Link href={`/customers/${r.customer.id}`} className="font-medium text-heading hover:underline">
           {r.customer.name}
         </Link>
-        <div className="max-w-[260px] truncate text-[12.5px] text-muted">{r.description}</div>
+        <Link href={`/finance/receivables/${r.id}`} className="block max-w-[260px] truncate text-[12.5px] text-muted hover:underline">
+          {r.description}
+        </Link>
       </>
     ),
   },

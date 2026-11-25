@@ -34,7 +34,9 @@ function what(l: StatementLine) {
     case "receivable":
       return (
         <>
-          <span className="font-medium">ذمة</span> <span className="num">{l.ref}</span>
+          <Link href={`/finance/receivables/${l.id}`} className="font-medium hover:underline">
+            ذمة <span className="num">{l.ref}</span>
+          </Link>
           {l.description && <div className="text-[12.5px] text-muted">{l.description}</div>}
         </>
       );

@@ -4422,6 +4422,7 @@ export type Database = {
         Args: { p_id: string; p_kind: string; p_token: string }
         Returns: Json
       }
+      receivable_detail: { Args: { p_receivable: string }; Returns: Json }
       receivable_left: {
         Args: { p_ignore_payment?: string; p_receivable: string }
         Returns: number

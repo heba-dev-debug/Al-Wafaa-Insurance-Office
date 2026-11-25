@@ -22,6 +22,15 @@ function line(e: TimelineItem): { dot: string; title: ReactNode } {
           </Link>
         ),
       };
+    case "receivable":
+      return {
+        dot: "bg-danger",
+        title: (
+          <Link href={`/finance/receivables/${e.id}`} className="hover:underline">
+            دين <MoneyText value={e.amount} tone="danger" /> <span className="num text-[13px] font-normal text-muted">{e.ref}</span>
+          </Link>
+        ),
+      };
     case "contact":
       return { dot: "bg-info", title: <>اتصال: {OUTCOME[e.outcome] ?? e.outcome}</> };
     case "whatsapp_message":

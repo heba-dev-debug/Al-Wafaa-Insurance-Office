@@ -11,6 +11,7 @@ import type {
   OpenReceivable,
   Page,
   PaymentDetail,
+  ReceivableDetail,
   PaymentMethod,
   ReceivableFilter,
   ReceivableRow,
@@ -201,6 +202,69 @@ export async function getPayment(id: string): Promise<PaymentDetail | null> {
       : null,
     reversal: d.reversal,
     customerRemaining: money(d.customer_remaining ?? "0.00", d.currency),
+  };
+}
+
+type DbReceivableDetail = {
+  id: string;
+  number: string;
+  description: string;
+  amount: string;
+  currency: Money["currency"];
+  due_on: string;
+  notes: string | null;
+  paid: string;
+  remaining: string;
+  status: ReceivableStatus;
+  overdue_days: number | null;
+  customer: { id: string; number: string; name: string };
+  policy: { id: string; number: string } | null;
+  created_at: string;
+  created_by: string | null;
+  responsible: string | null;
+  from_import: boolean;
+  archived: { at: string; by: string | null; reason: string | null } | null;
+  paper_ref: { ledger_number: number; page: number; line: number | null; receipt_no: string | null } | null;
+  payments: { payment_id: string; number: string; paid_at: string; amount: string; reversed: boolean }[];
+};
+
+/** One receivable with its notes, who added it, and the payments on it, or null. */
+export async function getReceivable(id: string): Promise<ReceivableDetail | null> {
+  await requirePermission("finance");
+  if (!UUID.test(id)) return null;
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("receivable_detail", { p_receivable: id });
+  if (error) throw new Error(`receivable_detail: ${error.message}`);
+  const d = data as DbReceivableDetail | null;
+  if (!d) return null;
+  return {
+    id: d.id,
+    number: d.number,
+    description: d.description,
+    due: money(d.amount, d.currency),
+    paid: money(d.paid, d.currency),
+    remaining: money(d.remaining, d.currency),
+    dueOn: d.due_on,
+    status: d.status,
+    overdueDays: d.overdue_days,
+    notes: d.notes,
+    customer: d.customer,
+    policy: d.policy,
+    createdAt: d.created_at,
+    createdBy: d.created_by,
+    responsible: d.responsible,
+    fromImport: d.from_import,
+    archived: d.archived,
+    paperRef: d.paper_ref
+      ? { ledgerNumber: d.paper_ref.ledger_number, page: d.paper_ref.page, line: d.paper_ref.line, receiptNo: d.paper_ref.receipt_no }
+      : null,
+    payments: d.payments.map((p) => ({
+      paymentId: p.payment_id,
+      number: p.number,
+      paidAt: p.paid_at,
+      amount: money(p.amount, d.currency),
+      reversed: p.reversed,
+    })),
   };
 }
 
